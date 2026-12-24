@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
-import { CheckCircle2, ChevronLeft, ChevronRight, Eye, MessageSquare, Pencil } from 'lucide-react';
-import { Button, DataTable } from '@/components/common';
+import { CheckCircle2, Eye, MessageSquare, Pencil } from 'lucide-react';
+import { DataTable, Pagination } from '@/components/common';
 import { EnvironmentBadge } from '@/components/registry';
 import { IncidentSeverityBadge } from './IncidentSeverityBadge';
 import { IncidentStatusBadge } from './IncidentStatusBadge';
@@ -14,7 +14,6 @@ export function IncidentTable({ incidents, onSelectIncident, onEditIncident, onR
     setPage(1);
   }, [incidents.length]);
 
-  const totalPages = Math.max(1, Math.ceil(incidents.length / pageSize));
   const paginated = useMemo(
     () => incidents.slice((page - 1) * pageSize, page * pageSize),
     [incidents, page]
@@ -147,34 +146,13 @@ export function IncidentTable({ incidents, onSelectIncident, onEditIncident, onR
         emptyTitle="No incidents match your filters"
         emptyDescription="Try clearing active filters or report a new simulated incident."
       />
-      {incidents.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-100 bg-silver-50/60 px-5 py-3 text-xs">
-          <span className="text-silver-700 tabular-nums">
-            Page <strong className="text-navy-900">{page}</strong> of {totalPages} ·{' '}
-            {incidents.length} incidents
-          </span>
-          <div className="flex items-center gap-1.5">
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={ChevronLeft}
-              disabled={page <= 1}
-              onClick={() => setPage(page - 1)}
-            >
-              Prev
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              rightIcon={ChevronRight}
-              disabled={page >= totalPages}
-              onClick={() => setPage(page + 1)}
-            >
-              Next
-            </Button>
-          </div>
-        </div>
-      )}
+      <Pagination
+        page={page}
+        totalItems={incidents.length}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        itemLabel="incidents"
+      />
     </div>
   );
 }
