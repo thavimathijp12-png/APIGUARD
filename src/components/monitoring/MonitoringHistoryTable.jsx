@@ -1,6 +1,6 @@
 import { useState, useMemo, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Eye } from 'lucide-react';
-import { Button, DataTable, Modal, SearchInput, Select } from '@/components/common';
+import { Eye } from 'lucide-react';
+import { Button, DataTable, Modal, Pagination, SearchInput, Select } from '@/components/common';
 import { MonitoringStatusBadge } from './MonitoringStatusBadge';
 import { formatLatency, formatRelativeTime } from '@/utils/formatters';
 
@@ -43,7 +43,6 @@ export function MonitoringHistoryTable({ history }) {
 
   useEffect(() => setPage(1), [search, apiFilter, statusFilter, dateRange]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const paginated = filtered.slice((page - 1) * pageSize, page * pageSize);
 
   const columns = [
@@ -190,34 +189,13 @@ export function MonitoringHistoryTable({ history }) {
           emptyTitle="No monitoring history found"
           emptyDescription="Try widening your filters or trigger a simulated probe."
         />
-        {filtered.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-100 bg-silver-50/60 px-5 py-3 text-xs">
-            <span className="text-silver-700 tabular-nums">
-              Page <strong className="text-navy-900">{page}</strong> of {totalPages} ·{' '}
-              {filtered.length} checks
-            </span>
-            <div className="flex items-center gap-1.5">
-              <Button
-                variant="secondary"
-                size="sm"
-                leftIcon={ChevronLeft}
-                disabled={page <= 1}
-                onClick={() => setPage(page - 1)}
-              >
-                Prev
-              </Button>
-              <Button
-                variant="secondary"
-                size="sm"
-                rightIcon={ChevronRight}
-                disabled={page >= totalPages}
-                onClick={() => setPage(page + 1)}
-              >
-                Next
-              </Button>
-            </div>
-          </div>
-        )}
+        <Pagination
+          page={page}
+          totalItems={filtered.length}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          itemLabel="checks"
+        />
       </div>
 
       <Modal
