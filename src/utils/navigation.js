@@ -16,7 +16,13 @@ export const NAV_SECTIONS = [
     items: [
       { id: 'testing', label: 'Test Management', path: '/testing', icon: 'FlaskConical' },
       { id: 'monitoring', label: 'Monitoring', path: '/monitoring', icon: 'Activity' },
-      { id: 'incidents', label: 'Incidents', path: '/incidents', icon: 'AlertTriangle', badge: '3' },
+      {
+        id: 'incidents',
+        label: 'Incidents',
+        path: '/incidents',
+        icon: 'AlertTriangle',
+        badge: '3',
+      },
     ],
   },
   {

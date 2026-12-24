@@ -55,12 +55,7 @@ export function RequestBodyEditor({
         {(bodyType === 'json' || bodyType === 'text') && (
           <div className="flex items-center gap-1.5">
             {bodyType === 'json' && (
-              <Button
-                variant="subtle"
-                size="sm"
-                leftIcon={Sparkles}
-                onClick={onFormatJson}
-              >
+              <Button variant="subtle" size="sm" leftIcon={Sparkles} onClick={onFormatJson}>
                 Format JSON
               </Button>
             )}

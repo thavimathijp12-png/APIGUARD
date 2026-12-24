@@ -32,9 +32,7 @@ export class ErrorBoundary extends Component {
             <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-50 text-rose-600 ring-1 ring-rose-200">
               <AlertCircle className="h-6 w-6" aria-hidden="true" />
             </div>
-            <h1 className="mt-4 text-lg font-bold text-navy-900">
-              Something went wrong
-            </h1>
+            <h1 className="mt-4 text-lg font-bold text-navy-900">Something went wrong</h1>
             <p className="mt-2 text-xs leading-relaxed text-silver-700">
               {this.state.errorMessage}
             </p>

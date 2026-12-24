@@ -19,12 +19,36 @@ export const INITIAL_COLLECTIONS = [
         url: 'https://api.apiguardian-demo.internal/v2/accounts/ACC-10492/balance',
         environment: 'Production',
         params: [
-          { id: 'p-1', key: 'includePending', value: 'true', description: 'Include pending holds', enabled: true },
-          { id: 'p-2', key: 'currency', value: 'USD', description: 'Display currency code', enabled: false },
+          {
+            id: 'p-1',
+            key: 'includePending',
+            value: 'true',
+            description: 'Include pending holds',
+            enabled: true,
+          },
+          {
+            id: 'p-2',
+            key: 'currency',
+            value: 'USD',
+            description: 'Display currency code',
+            enabled: false,
+          },
         ],
         headers: [
-          { id: 'h-1', key: 'Accept', value: 'application/json', description: 'Preferred response format', enabled: true },
-          { id: 'h-2', key: 'X-Correlation-Id', value: 'req-demo-balance-01', description: 'Trace identifier', enabled: true },
+          {
+            id: 'h-1',
+            key: 'Accept',
+            value: 'application/json',
+            description: 'Preferred response format',
+            enabled: true,
+          },
+          {
+            id: 'h-2',
+            key: 'X-Correlation-Id',
+            value: 'req-demo-balance-01',
+            description: 'Trace identifier',
+            enabled: true,
+          },
         ],
         bodyType: 'none',
         bodyText: '',
@@ -39,7 +63,13 @@ export const INITIAL_COLLECTIONS = [
         environment: 'Staging',
         params: [],
         headers: [
-          { id: 'h-3', key: 'Content-Type', value: 'application/json', description: 'JSON request payload', enabled: true },
+          {
+            id: 'h-3',
+            key: 'Content-Type',
+            value: 'application/json',
+            description: 'JSON request payload',
+            enabled: true,
+          },
         ],
         bodyType: 'json',
         bodyText: JSON.stringify(
@@ -70,8 +100,20 @@ export const INITIAL_COLLECTIONS = [
         environment: 'Production',
         params: [],
         headers: [
-          { id: 'h-4', key: 'Content-Type', value: 'application/json', description: 'JSON request payload', enabled: true },
-          { id: 'h-5', key: 'Idempotency-Key', value: 'idem-capture-2026-01', description: 'Prevents duplicate capture', enabled: true },
+          {
+            id: 'h-4',
+            key: 'Content-Type',
+            value: 'application/json',
+            description: 'JSON request payload',
+            enabled: true,
+          },
+          {
+            id: 'h-5',
+            key: 'Idempotency-Key',
+            value: 'idem-capture-2026-01',
+            description: 'Prevents duplicate capture',
+            enabled: true,
+          },
         ],
         bodyType: 'json',
         bodyText: JSON.stringify(
@@ -120,8 +162,18 @@ export const INITIAL_HISTORY = [
     durationMs: 92,
     timestamp: '2026-12-24T04:41:00Z',
     snapshot: {
-      params: [{ id: 'hp-1', key: 'includePending', value: 'true', description: 'Include pending holds', enabled: true }],
-      headers: [{ id: 'hh-1', key: 'Accept', value: 'application/json', description: '', enabled: true }],
+      params: [
+        {
+          id: 'hp-1',
+          key: 'includePending',
+          value: 'true',
+          description: 'Include pending holds',
+          enabled: true,
+        },
+      ],
+      headers: [
+        { id: 'hh-1', key: 'Accept', value: 'application/json', description: '', enabled: true },
+      ],
       bodyType: 'none',
       bodyText: '',
       formData: [],
@@ -138,9 +190,21 @@ export const INITIAL_HISTORY = [
     timestamp: '2026-12-24T04:36:00Z',
     snapshot: {
       params: [],
-      headers: [{ id: 'hh-2', key: 'Content-Type', value: 'application/json', description: '', enabled: true }],
+      headers: [
+        {
+          id: 'hh-2',
+          key: 'Content-Type',
+          value: 'application/json',
+          description: '',
+          enabled: true,
+        },
+      ],
       bodyType: 'json',
-      bodyText: JSON.stringify({ authorizationId: 'AUTH-99301', amount: 245.5, currency: 'USD' }, null, 2),
+      bodyText: JSON.stringify(
+        { authorizationId: 'AUTH-99301', amount: 245.5, currency: 'USD' },
+        null,
+        2
+      ),
       formData: [],
     },
   },
@@ -155,7 +219,15 @@ export const INITIAL_HISTORY = [
     timestamp: '2026-12-24T04:18:00Z',
     snapshot: {
       params: [],
-      headers: [{ id: 'hh-3', key: 'Content-Type', value: 'application/json', description: '', enabled: true }],
+      headers: [
+        {
+          id: 'hh-3',
+          key: 'Content-Type',
+          value: 'application/json',
+          description: '',
+          enabled: true,
+        },
+      ],
       bodyType: 'json',
       bodyText: JSON.stringify({ active: true, events: ['payment.captured'] }, null, 2),
       formData: [],
@@ -223,8 +295,7 @@ export function buildSimulatedResponse({ method, url, environment, scenario = 'a
       body: JSON.stringify(
         {
           error: 'NETWORK_UNREACHABLE',
-          message:
-            'Simulated network failure: could not reach the target upstream service.',
+          message: 'Simulated network failure: could not reach the target upstream service.',
           note: 'In production, requests execute securely via the Spring Boot backend proxy.',
         },
         null,

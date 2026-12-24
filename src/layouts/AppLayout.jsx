@@ -40,9 +40,7 @@ export function AppLayout() {
               <strong className="font-semibold text-navy-900">APIGUARD</strong> · API Quality &
               Monitoring Platform
             </span>
-            <span className="tabular-nums">
-              Phase 1 Frontend Foundation · Mock Data Mode
-            </span>
+            <span className="tabular-nums">Phase 1 Frontend Foundation · Mock Data Mode</span>
           </div>
         </footer>
       </div>

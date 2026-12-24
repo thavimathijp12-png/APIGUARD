@@ -23,12 +23,29 @@ export function ThroughputChart({ data = [], mode = 'rps' }) {
           <ResponsiveContainer width="100%" height="100%">
             <BarChart data={data} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
               <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-              <XAxis dataKey="label" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+              <XAxis
+                dataKey="label"
+                tick={{ fill: '#64748B', fontSize: 11 }}
+                axisLine={false}
+                tickLine={false}
+              />
               <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
               <Tooltip />
               <Legend wrapperStyle={{ fontSize: 11 }} />
-              <Bar dataKey="successful" name="Successful" fill="#162246" radius={[4, 4, 0, 0]} maxBarSize={30} />
-              <Bar dataKey="failed" name="Failed" fill="#EF4444" radius={[4, 4, 0, 0]} maxBarSize={20} />
+              <Bar
+                dataKey="successful"
+                name="Successful"
+                fill="#162246"
+                radius={[4, 4, 0, 0]}
+                maxBarSize={30}
+              />
+              <Bar
+                dataKey="failed"
+                name="Failed"
+                fill="#EF4444"
+                radius={[4, 4, 0, 0]}
+                maxBarSize={20}
+              />
             </BarChart>
           </ResponsiveContainer>
         </div>
@@ -51,10 +68,22 @@ export function ThroughputChart({ data = [], mode = 'rps' }) {
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-            <XAxis dataKey="label" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+            <XAxis
+              dataKey="label"
+              tick={{ fill: '#64748B', fontSize: 11 }}
+              axisLine={false}
+              tickLine={false}
+            />
             <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
             <Tooltip />
-            <Area type="monotone" dataKey="rps" name="RPS" stroke="#7C3AED" strokeWidth={2.2} fill="url(#rpsGrad)" />
+            <Area
+              type="monotone"
+              dataKey="rps"
+              name="RPS"
+              stroke="#7C3AED"
+              strokeWidth={2.2}
+              fill="url(#rpsGrad)"
+            />
           </AreaChart>
         </ResponsiveContainer>
       </div>

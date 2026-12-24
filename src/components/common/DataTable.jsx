@@ -41,13 +41,7 @@ export function DataTable({
   }, [data, columns, sortConfig]);
 
   if (!data.length) {
-    return (
-      <EmptyState
-        title={emptyTitle}
-        description={emptyDescription}
-        className="py-10"
-      />
-    );
+    return <EmptyState title={emptyTitle} description={emptyDescription} className="py-10" />;
   }
 
   return (

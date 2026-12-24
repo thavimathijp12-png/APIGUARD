@@ -54,9 +54,7 @@ export function KpiCard({
             <span
               className={cn(
                 'inline-flex items-center gap-0.5 rounded-full px-2 py-0.5 font-semibold tabular-nums',
-                isPositive
-                  ? 'bg-emerald-50 text-emerald-700'
-                  : 'bg-rose-50 text-rose-700'
+                isPositive ? 'bg-emerald-50 text-emerald-700' : 'bg-rose-50 text-rose-700'
               )}
             >
               {showDownArrow ? (

@@ -28,12 +28,18 @@ export function RolePermissionMatrix({ permissions = {}, onSaveRole }) {
         <div className="flex items-start gap-2">
           <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" />
           <span>
-            <strong>Frontend Simulation Only:</strong> Role permissions shown here are mock UI controls. Real RBAC enforcement must be implemented in the Spring Boot backend.
+            <strong>Frontend Simulation Only:</strong> Role permissions shown here are mock UI
+            controls. Real RBAC enforcement must be implemented in the Spring Boot backend.
           </span>
         </div>
         <div className="flex items-center gap-2">
           <div className="w-36">
-            <Select aria-label="Select role to edit" value={selectedRole} onChange={(e) => setSelectedRole(e.target.value)} options={TEAM_ROLES.map((r) => ({ value: r, label: r }))} />
+            <Select
+              aria-label="Select role to edit"
+              value={selectedRole}
+              onChange={(e) => setSelectedRole(e.target.value)}
+              options={TEAM_ROLES.map((r) => ({ value: r, label: r }))}
+            />
           </div>
           <Button variant="primary" size="sm" leftIcon={Save} onClick={() => setConfirmOpen(true)}>
             Save Matrix
@@ -47,7 +53,9 @@ export function RolePermissionMatrix({ permissions = {}, onSaveRole }) {
             <tr className="border-b border-silver-200 bg-silver-50/80 text-[11px] font-semibold uppercase tracking-wider text-silver-700">
               <th className="px-5 py-3">Module</th>
               {PERMISSION_ACTIONS.map((action) => (
-                <th key={action} className="px-4 py-3 text-center capitalize">{action}</th>
+                <th key={action} className="px-4 py-3 text-center capitalize">
+                  {action}
+                </th>
               ))}
             </tr>
           </thead>

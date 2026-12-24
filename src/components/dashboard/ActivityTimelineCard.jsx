@@ -56,9 +56,7 @@ export function ActivityTimelineCard({ items }) {
                     {item.time}
                   </span>
                 </div>
-                <p className="mt-1 text-[11px] leading-relaxed text-silver-600">
-                  {item.detail}
-                </p>
+                <p className="mt-1 text-[11px] leading-relaxed text-silver-600">{item.detail}</p>
               </div>
             </li>
           );

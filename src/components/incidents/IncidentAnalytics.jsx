@@ -1,12 +1,4 @@
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-} from 'recharts';
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { ChartCard, Select } from '@/components/common';
 import { ANALYTICS_METRICS_BY_RANGE, INCIDENT_TREND_BY_RANGE } from '@/data/incidentData';
 
@@ -28,10 +20,12 @@ export function IncidentAnalytics({ incidents, range, onRangeChange }) {
     count: incidents.filter((i) => i.severity === name).length,
   }));
 
-  const byStatus = ['Open', 'Investigating', 'Identified', 'Monitoring', 'Resolved'].map((name) => ({
-    name,
-    count: incidents.filter((i) => i.status === name).length,
-  }));
+  const byStatus = ['Open', 'Investigating', 'Identified', 'Monitoring', 'Resolved'].map(
+    (name) => ({
+      name,
+      count: incidents.filter((i) => i.status === name).length,
+    })
+  );
 
   const apiCounts = {};
   incidents.forEach((i) => {
@@ -49,18 +43,27 @@ export function IncidentAnalytics({ incidents, range, onRangeChange }) {
           Simulated reliability metrics (MTTA, MTTR, and resolution performance).
         </p>
         <div className="w-40">
-          <Select aria-label="Analytics time range" value={range} onChange={(e) => onRangeChange(e.target.value)} options={RANGE_OPTIONS} />
+          <Select
+            aria-label="Analytics time range"
+            value={range}
+            onChange={(e) => onRangeChange(e.target.value)}
+            options={RANGE_OPTIONS}
+          />
         </div>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
         <div className="surface-card p-5">
           <p className="text-xs font-medium text-silver-600">Mean Time to Acknowledge (MTTA)</p>
-          <p className="mt-2 text-2xl font-bold text-navy-900 tabular-nums">{metrics.mttaMinutes} min</p>
+          <p className="mt-2 text-2xl font-bold text-navy-900 tabular-nums">
+            {metrics.mttaMinutes} min
+          </p>
         </div>
         <div className="surface-card p-5">
           <p className="text-xs font-medium text-silver-600">Mean Time to Resolve (MTTR)</p>
-          <p className="mt-2 text-2xl font-bold text-violet-700 tabular-nums">{metrics.mttrMinutes} min</p>
+          <p className="mt-2 text-2xl font-bold text-violet-700 tabular-nums">
+            {metrics.mttrMinutes} min
+          </p>
         </div>
         <div className="surface-card p-5">
           <p className="text-xs font-medium text-silver-600">Resolution Rate</p>
@@ -74,25 +77,66 @@ export function IncidentAnalytics({ incidents, range, onRangeChange }) {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={trend} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="label" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
+                <XAxis
+                  dataKey="label"
+                  tick={{ fill: '#64748B', fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis
+                  tick={{ fill: '#64748B', fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                  allowDecimals={false}
+                />
                 <Tooltip />
-                <Bar dataKey="opened" name="Opened" fill="#EF4444" radius={[4, 4, 0, 0]} maxBarSize={28} />
-                <Bar dataKey="resolved" name="Resolved" fill="#10B981" radius={[4, 4, 0, 0]} maxBarSize={28} />
+                <Bar
+                  dataKey="opened"
+                  name="Opened"
+                  fill="#EF4444"
+                  radius={[4, 4, 0, 0]}
+                  maxBarSize={28}
+                />
+                <Bar
+                  dataKey="resolved"
+                  name="Resolved"
+                  fill="#10B981"
+                  radius={[4, 4, 0, 0]}
+                  maxBarSize={28}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </ChartCard>
 
-        <ChartCard title="Incidents by Severity" subtitle="Total simulated incidents per severity tier">
+        <ChartCard
+          title="Incidents by Severity"
+          subtitle="Total simulated incidents per severity tier"
+        >
           <div className="h-[240px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={bySeverity} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="name" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
+                <XAxis
+                  dataKey="name"
+                  tick={{ fill: '#64748B', fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis
+                  tick={{ fill: '#64748B', fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                  allowDecimals={false}
+                />
                 <Tooltip />
-                <Bar dataKey="count" name="Incidents" fill="#7C3AED" radius={[5, 5, 0, 0]} maxBarSize={42} />
+                <Bar
+                  dataKey="count"
+                  name="Incidents"
+                  fill="#7C3AED"
+                  radius={[5, 5, 0, 0]}
+                  maxBarSize={42}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -103,10 +147,26 @@ export function IncidentAnalytics({ incidents, range, onRangeChange }) {
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={byStatus} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="name" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} allowDecimals={false} />
+                <XAxis
+                  dataKey="name"
+                  tick={{ fill: '#64748B', fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis
+                  tick={{ fill: '#64748B', fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                  allowDecimals={false}
+                />
                 <Tooltip />
-                <Bar dataKey="count" name="Incidents" fill="#162246" radius={[5, 5, 0, 0]} maxBarSize={36} />
+                <Bar
+                  dataKey="count"
+                  name="Incidents"
+                  fill="#162246"
+                  radius={[5, 5, 0, 0]}
+                  maxBarSize={36}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -123,7 +183,9 @@ export function IncidentAnalytics({ incidents, range, onRangeChange }) {
                 <div className="h-2 w-full rounded-full bg-silver-100 overflow-hidden">
                   <div
                     className="h-full rounded-full bg-violet-600"
-                    style={{ width: `${Math.min(100, (item.count / Math.max(1, mostAffected[0]?.count || 1)) * 100)}%` }}
+                    style={{
+                      width: `${Math.min(100, (item.count / Math.max(1, mostAffected[0]?.count || 1)) * 100)}%`,
+                    }}
                   />
                 </div>
               </div>

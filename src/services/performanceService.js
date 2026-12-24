@@ -47,11 +47,7 @@ export const performanceService = {
       if (method !== 'ALL' && ep.method !== method) return false;
       if (environment !== 'ALL' && ep.environment !== environment) return false;
       if (status !== 'ALL' && ep.status !== status) return false;
-      if (
-        q &&
-        !ep.name.toLowerCase().includes(q) &&
-        !ep.endpoint.toLowerCase().includes(q)
-      ) {
+      if (q && !ep.name.toLowerCase().includes(q) && !ep.endpoint.toLowerCase().includes(q)) {
         return false;
       }
       return true;

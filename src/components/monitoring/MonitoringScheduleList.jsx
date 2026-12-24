@@ -61,7 +61,8 @@ export function MonitoringScheduleList({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-violet-200 bg-violet-50/50 px-4 py-3 text-xs text-violet-900">
         <span>
-          <strong>Simulated Schedules:</strong> Backend cron execution will be managed by Spring Boot in production. No background browser timers are created here.
+          <strong>Simulated Schedules:</strong> Backend cron execution will be managed by Spring
+          Boot in production. No background browser timers are created here.
         </span>
         <Button variant="primary" size="sm" leftIcon={Plus} onClick={openCreate}>
           New Schedule
@@ -74,13 +75,16 @@ export function MonitoringScheduleList({
             <div className="flex items-start justify-between gap-3">
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[11px] font-semibold text-silver-500">{sch.id}</span>
+                  <span className="font-mono text-[11px] font-semibold text-silver-500">
+                    {sch.id}
+                  </span>
                   <EnvironmentBadge environment={sch.environment} size="xs" />
                 </div>
                 <h3 className="mt-2 text-sm font-bold text-navy-900">{sch.name}</h3>
                 <p className="mt-1 inline-flex items-center gap-1.5 text-xs text-silver-700">
                   <CalendarClock className="h-3.5 w-3.5 text-violet-600" />
-                  Every <strong className="text-navy-900">{sch.interval}</strong> · {sch.apiCount} APIs
+                  Every <strong className="text-navy-900">{sch.interval}</strong> · {sch.apiCount}{' '}
+                  APIs
                 </p>
               </div>
               <label className="relative inline-flex cursor-pointer items-center shrink-0">
@@ -96,7 +100,9 @@ export function MonitoringScheduleList({
             </div>
 
             <div className="flex items-center justify-between border-t border-silver-100 pt-3 text-[11px] text-silver-600">
-              <span>Next simulated check: {sch.enabled ? formatRelativeTime(sch.nextRunAt) : 'Paused'}</span>
+              <span>
+                Next simulated check: {sch.enabled ? formatRelativeTime(sch.nextRunAt) : 'Paused'}
+              </span>
               <div className="flex items-center gap-1">
                 <button
                   type="button"
@@ -127,16 +133,46 @@ export function MonitoringScheduleList({
         title={editing ? 'Edit Monitoring Schedule' : 'Create Monitoring Schedule'}
         footer={
           <>
-            <Button variant="secondary" size="sm" onClick={() => setModalOpen(false)}>Cancel</Button>
-            <Button variant="primary" size="sm" type="submit" form="schedule-form">Save Schedule</Button>
+            <Button variant="secondary" size="sm" onClick={() => setModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="primary" size="sm" type="submit" form="schedule-form">
+              Save Schedule
+            </Button>
           </>
         }
       >
         <form id="schedule-form" onSubmit={handleSubmit} className="space-y-4">
-          <Input label="Schedule Name" required value={name} onChange={(e) => { setName(e.target.value); setError(''); }} error={error} placeholder="e.g. Critical APIs Heartbeat" />
-          <Select label="Environment" value={environment} onChange={(e) => setEnvironment(e.target.value)} options={ENVIRONMENT_OPTIONS} />
-          <Select label="Check Interval" value={interval} onChange={(e) => setInterval(e.target.value)} options={CHECK_INTERVAL_OPTIONS} />
-          <Input label="Assigned APIs Count" type="number" min={1} value={apiCount} onChange={(e) => setApiCount(e.target.value)} />
+          <Input
+            label="Schedule Name"
+            required
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value);
+              setError('');
+            }}
+            error={error}
+            placeholder="e.g. Critical APIs Heartbeat"
+          />
+          <Select
+            label="Environment"
+            value={environment}
+            onChange={(e) => setEnvironment(e.target.value)}
+            options={ENVIRONMENT_OPTIONS}
+          />
+          <Select
+            label="Check Interval"
+            value={interval}
+            onChange={(e) => setInterval(e.target.value)}
+            options={CHECK_INTERVAL_OPTIONS}
+          />
+          <Input
+            label="Assigned APIs Count"
+            type="number"
+            min={1}
+            value={apiCount}
+            onChange={(e) => setApiCount(e.target.value)}
+          />
         </form>
       </Modal>
 

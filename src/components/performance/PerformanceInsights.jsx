@@ -1,11 +1,4 @@
-import {
-  Activity,
-  AlertOctagon,
-  CheckCircle2,
-  Gauge,
-  Sparkles,
-  TrendingUp,
-} from 'lucide-react';
+import { Activity, AlertOctagon, CheckCircle2, Gauge, Sparkles, TrendingUp } from 'lucide-react';
 import { cn } from '@/utils/cn';
 
 const CATEGORY_META = {
@@ -33,7 +26,12 @@ export function PerformanceInsights({ insights = [] }) {
           const Icon = meta.icon;
           return (
             <div key={item.id} className="surface-card p-5 flex items-start gap-3.5">
-              <div className={cn('flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border', meta.cls)}>
+              <div
+                className={cn(
+                  'flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border',
+                  meta.cls
+                )}
+              >
                 <Icon className="h-5 w-5" aria-hidden="true" />
               </div>
               <div className="min-w-0">

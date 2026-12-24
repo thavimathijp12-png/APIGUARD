@@ -21,13 +21,20 @@ export function TeamActivity({ items = [] }) {
           const Icon = meta.icon;
           return (
             <li key={item.id} className="relative flex items-start gap-3">
-              <div className={cn('relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ring-1 bg-white', meta.cls)}>
+              <div
+                className={cn(
+                  'relative z-10 flex h-7 w-7 shrink-0 items-center justify-center rounded-full ring-1 bg-white',
+                  meta.cls
+                )}
+              >
                 <Icon className="h-3.5 w-3.5" aria-hidden="true" />
               </div>
               <div className="min-w-0 flex-1 pt-0.5 text-xs">
                 <div className="flex flex-wrap items-baseline justify-between gap-2">
                   <span className="font-semibold text-navy-900">{item.actor}</span>
-                  <span className="text-[10px] text-silver-500">{formatRelativeTime(item.timestamp)}</span>
+                  <span className="text-[10px] text-silver-500">
+                    {formatRelativeTime(item.timestamp)}
+                  </span>
                 </div>
                 <p className="mt-0.5 text-silver-700">{item.message}</p>
               </div>

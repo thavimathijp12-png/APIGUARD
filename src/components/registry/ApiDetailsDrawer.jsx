@@ -103,12 +103,8 @@ export function ApiDetailsDrawer({
                   <EnvironmentBadge environment={api.environment} />
                   <ApiStatusBadge status={api.status} />
                 </div>
-                <h2 className="mt-3 text-lg font-bold tracking-tight text-navy-900">
-                  {api.name}
-                </h2>
-                <p className="mt-1 text-xs leading-relaxed text-silver-700">
-                  {api.description}
-                </p>
+                <h2 className="mt-3 text-lg font-bold tracking-tight text-navy-900">{api.name}</h2>
+                <p className="mt-1 text-xs leading-relaxed text-silver-700">{api.description}</p>
               </div>
               <button
                 type="button"
@@ -242,18 +238,14 @@ export function ApiDetailsDrawer({
                     <Calendar className="h-3.5 w-3.5" />
                     Created Date
                   </span>
-                  <span className="font-medium text-navy-900">
-                    {formatDateTime(api.createdAt)}
-                  </span>
+                  <span className="font-medium text-navy-900">{formatDateTime(api.createdAt)}</span>
                 </div>
                 <div className="flex items-center justify-between px-4 py-3 text-xs bg-silver-50/40">
                   <span className="inline-flex items-center gap-1.5 text-silver-600">
                     <Calendar className="h-3.5 w-3.5" />
                     Updated Date
                   </span>
-                  <span className="font-medium text-navy-900">
-                    {formatDateTime(api.updatedAt)}
-                  </span>
+                  <span className="font-medium text-navy-900">{formatDateTime(api.updatedAt)}</span>
                 </div>
               </div>
 
@@ -282,24 +274,14 @@ export function ApiDetailsDrawer({
 
             {/* Footer Action Bar */}
             <div className="flex flex-wrap items-center justify-between gap-2.5 border-t border-silver-200 bg-silver-50/70 px-6 py-4">
-              <Button
-                variant="danger"
-                size="sm"
-                leftIcon={Trash2}
-                onClick={() => onDelete(api)}
-              >
+              <Button variant="danger" size="sm" leftIcon={Trash2} onClick={() => onDelete(api)}>
                 Delete API
               </Button>
               <div className="flex items-center gap-2">
                 <Button variant="secondary" size="sm" onClick={onClose}>
                   Close
                 </Button>
-                <Button
-                  variant="primary"
-                  size="sm"
-                  leftIcon={Pencil}
-                  onClick={() => onEdit(api)}
-                >
+                <Button variant="primary" size="sm" leftIcon={Pencil} onClick={() => onEdit(api)}>
                   Edit API
                 </Button>
               </div>

@@ -1,12 +1,5 @@
 import { useState, useMemo } from 'react';
-import {
-  ChevronDown,
-  ChevronRight,
-  Folder,
-  FolderPlus,
-  Pencil,
-  Trash2,
-} from 'lucide-react';
+import { ChevronDown, ChevronRight, Folder, FolderPlus, Pencil, Trash2 } from 'lucide-react';
 import { Button, ConfirmDialog, Input, Modal, SearchInput } from '@/components/common';
 import { ApiMethodBadge } from '@/components/registry';
 
@@ -19,9 +12,7 @@ export function SavedCollections({
   onMoveRequest,
 }) {
   const [search, setSearch] = useState('');
-  const [expandedIds, setExpandedIds] = useState(() =>
-    new Set(collections.map((c) => c.id))
-  );
+  const [expandedIds, setExpandedIds] = useState(() => new Set(collections.map((c) => c.id)));
   const [isCreateOpen, setIsCreateOpen] = useState(false);
   const [newCollectionName, setNewCollectionName] = useState('');
   const [renamingCol, setRenamingCol] = useState(null);
@@ -120,9 +111,7 @@ export function SavedCollections({
                       <ChevronRight className="h-3.5 w-3.5 shrink-0 text-silver-500" />
                     )}
                     <Folder className="h-3.5 w-3.5 shrink-0 text-violet-600" />
-                    <span className="truncate text-xs font-semibold text-navy-900">
-                      {col.name}
-                    </span>
+                    <span className="truncate text-xs font-semibold text-navy-900">{col.name}</span>
                     <span className="ml-1 text-[10px] font-medium text-silver-500 tabular-nums">
                       ({col.requests.length})
                     </span>
@@ -220,12 +209,7 @@ export function SavedCollections({
             <Button variant="secondary" size="sm" onClick={() => setIsCreateOpen(false)}>
               Cancel
             </Button>
-            <Button
-              variant="primary"
-              size="sm"
-              type="submit"
-              form="create-collection-form"
-            >
+            <Button variant="primary" size="sm" type="submit" form="create-collection-form">
               Create
             </Button>
           </>
@@ -253,12 +237,7 @@ export function SavedCollections({
             <Button variant="secondary" size="sm" onClick={() => setRenamingCol(null)}>
               Cancel
             </Button>
-            <Button
-              variant="primary"
-              size="sm"
-              type="submit"
-              form="rename-collection-form"
-            >
+            <Button variant="primary" size="sm" type="submit" form="rename-collection-form">
               Save Name
             </Button>
           </>

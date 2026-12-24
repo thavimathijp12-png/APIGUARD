@@ -75,7 +75,10 @@ export function TestExecutionDetails({ execution, isOpen, onClose }) {
               <div className="rounded-xl border border-silver-200 divide-y divide-silver-100 overflow-hidden text-xs">
                 <div className="flex items-center justify-between px-4 py-2.5 bg-white">
                   <span className="text-silver-600">API Endpoint</span>
-                  <span className="font-mono text-[11px] text-navy-900 max-w-[300px] truncate" title={execution.apiEndpoint}>
+                  <span
+                    className="font-mono text-[11px] text-navy-900 max-w-[300px] truncate"
+                    title={execution.apiEndpoint}
+                  >
                     {execution.apiEndpoint}
                   </span>
                 </div>
@@ -87,7 +90,9 @@ export function TestExecutionDetails({ execution, isOpen, onClose }) {
                   <span className="inline-flex items-center gap-1.5 text-silver-600">
                     <Clock className="h-3.5 w-3.5" /> Start Time
                   </span>
-                  <span className="font-medium text-navy-900">{formatTime(execution.startedAt)}</span>
+                  <span className="font-medium text-navy-900">
+                    {formatTime(execution.startedAt)}
+                  </span>
                 </div>
                 <div className="flex items-center justify-between px-4 py-2.5 bg-silver-50/40">
                   <span className="text-silver-600">Duration</span>

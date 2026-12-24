@@ -4,13 +4,7 @@ import { Button, Input, Modal, Select } from '@/components/common';
 import { ENVIRONMENT_OPTIONS } from '@/data/registryEnvironments';
 import { PROJECT_OPTIONS } from '@/data/registryProjects';
 
-export function TestSuiteForm({
-  isOpen,
-  onClose,
-  onSave,
-  initialData = null,
-  allTestCases = [],
-}) {
+export function TestSuiteForm({ isOpen, onClose, onSave, initialData = null, allTestCases = [] }) {
   const isEditing = Boolean(initialData);
   const [name, setName] = useState('');
   const [description, setDescription] = useState('');

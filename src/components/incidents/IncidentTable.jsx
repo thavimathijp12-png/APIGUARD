@@ -6,12 +6,7 @@ import { IncidentSeverityBadge } from './IncidentSeverityBadge';
 import { IncidentStatusBadge } from './IncidentStatusBadge';
 import { formatRelativeTime } from '@/utils/formatters';
 
-export function IncidentTable({
-  incidents,
-  onSelectIncident,
-  onEditIncident,
-  onResolveRequest,
-}) {
+export function IncidentTable({ incidents, onSelectIncident, onEditIncident, onResolveRequest }) {
   const [page, setPage] = useState(1);
   const pageSize = 6;
 
@@ -54,7 +49,9 @@ export function IncidentTable({
       key: 'affectedApi',
       header: 'Affected API',
       sortable: true,
-      render: (row) => <span className="text-xs text-navy-800 whitespace-nowrap">{row.affectedApi}</span>,
+      render: (row) => (
+        <span className="text-xs text-navy-800 whitespace-nowrap">{row.affectedApi}</span>
+      ),
     },
     {
       key: 'severity',
@@ -72,21 +69,31 @@ export function IncidentTable({
       key: 'assigneeName',
       header: 'Assigned To',
       sortable: true,
-      render: (row) => <span className="text-xs text-silver-800 whitespace-nowrap">{row.assigneeName}</span>,
+      render: (row) => (
+        <span className="text-xs text-silver-800 whitespace-nowrap">{row.assigneeName}</span>
+      ),
     },
     {
       key: 'createdAt',
       header: 'Created',
       sortable: true,
       sortValue: (row) => new Date(row.createdAt).getTime(),
-      render: (row) => <span className="text-xs text-silver-600 whitespace-nowrap">{formatRelativeTime(row.createdAt)}</span>,
+      render: (row) => (
+        <span className="text-xs text-silver-600 whitespace-nowrap">
+          {formatRelativeTime(row.createdAt)}
+        </span>
+      ),
     },
     {
       key: 'updatedAt',
       header: 'Last Updated',
       sortable: true,
       sortValue: (row) => new Date(row.updatedAt).getTime(),
-      render: (row) => <span className="text-xs text-silver-600 whitespace-nowrap">{formatRelativeTime(row.updatedAt)}</span>,
+      render: (row) => (
+        <span className="text-xs text-silver-600 whitespace-nowrap">
+          {formatRelativeTime(row.updatedAt)}
+        </span>
+      ),
     },
     {
       key: 'actions',
@@ -143,11 +150,28 @@ export function IncidentTable({
       {incidents.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-100 bg-silver-50/60 px-5 py-3 text-xs">
           <span className="text-silver-700 tabular-nums">
-            Page <strong className="text-navy-900">{page}</strong> of {totalPages} · {incidents.length} incidents
+            Page <strong className="text-navy-900">{page}</strong> of {totalPages} ·{' '}
+            {incidents.length} incidents
           </span>
           <div className="flex items-center gap-1.5">
-            <Button variant="secondary" size="sm" leftIcon={ChevronLeft} disabled={page <= 1} onClick={() => setPage(page - 1)}>Prev</Button>
-            <Button variant="secondary" size="sm" rightIcon={ChevronRight} disabled={page >= totalPages} onClick={() => setPage(page + 1)}>Next</Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              leftIcon={ChevronLeft}
+              disabled={page <= 1}
+              onClick={() => setPage(page - 1)}
+            >
+              Prev
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              rightIcon={ChevronRight}
+              disabled={page >= totalPages}
+              onClick={() => setPage(page + 1)}
+            >
+              Next
+            </Button>
           </div>
         </div>
       )}

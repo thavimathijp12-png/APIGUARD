@@ -207,9 +207,7 @@ export function ApiRegistryPage() {
       )
     );
 
-    showFeedback(
-      `Monitoring ${nextEnabled ? 'enabled' : 'disabled'} for "${api.name}".`
-    );
+    showFeedback(`Monitoring ${nextEnabled ? 'enabled' : 'disabled'} for "${api.name}".`);
   };
 
   const handleCopyUrl = async (api) => {
@@ -267,9 +265,7 @@ export function ApiRegistryPage() {
           <h1 className="text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">
             API Registry
           </h1>
-          <p className="mt-1 text-sm text-silver-700">
-            Manage and organize your API endpoints.
-          </p>
+          <p className="mt-1 text-sm text-silver-700">Manage and organize your API endpoints.</p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
@@ -282,12 +278,7 @@ export function ApiRegistryPage() {
           >
             Refresh
           </Button>
-          <Button
-            variant="primary"
-            size="md"
-            leftIcon={Plus}
-            onClick={handleOpenCreate}
-          >
+          <Button variant="primary" size="md" leftIcon={Plus} onClick={handleOpenCreate}>
             Register New API
           </Button>
         </div>
@@ -300,18 +291,8 @@ export function ApiRegistryPage() {
             Array.from({ length: 5 }).map((_, i) => <KpiCardSkeleton key={i} />)
           ) : (
             <>
-              <KpiCard
-                label="Total APIs"
-                value={summary.total}
-                tone="navy"
-                icon={Database}
-              />
-              <KpiCard
-                label="Active APIs"
-                value={summary.active}
-                tone="violet"
-                icon={Activity}
-              />
+              <KpiCard label="Total APIs" value={summary.total} tone="navy" icon={Database} />
+              <KpiCard label="Active APIs" value={summary.active} tone="violet" icon={Activity} />
               <KpiCard
                 label="Inactive APIs"
                 value={summary.inactive}
@@ -324,12 +305,7 @@ export function ApiRegistryPage() {
                 tone="emerald"
                 icon={ShieldCheck}
               />
-              <KpiCard
-                label="Failed APIs"
-                value={summary.failed}
-                tone="rose"
-                icon={AlertOctagon}
-              />
+              <KpiCard label="Failed APIs" value={summary.failed} tone="rose" icon={AlertOctagon} />
             </>
           )}
         </div>

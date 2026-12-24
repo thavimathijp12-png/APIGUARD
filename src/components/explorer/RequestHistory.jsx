@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Clock, Trash2 } from 'lucide-react';
-import { Button, ConfirmDialog, SearchInput, Select } from '@/components/common';
+import { ConfirmDialog, SearchInput, Select } from '@/components/common';
 import { ApiMethodBadge } from '@/components/registry';
 import { formatLatency, formatRelativeTime } from '@/utils/formatters';
 import { cn } from '@/utils/cn';
@@ -120,10 +120,7 @@ export function RequestHistory({ history = [], onSelectRecord, onClearHistory })
                   <span className="text-silver-500">{formatLatency(item.durationMs)}</span>
                 </div>
               </div>
-              <p
-                className="mt-1.5 truncate font-mono text-[11px] text-navy-900"
-                title={item.url}
-              >
+              <p className="mt-1.5 truncate font-mono text-[11px] text-navy-900" title={item.url}>
                 {item.url}
               </p>
               <div className="mt-1 flex items-center justify-between text-[10px] text-silver-500">

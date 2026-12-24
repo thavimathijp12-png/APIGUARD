@@ -9,20 +9,25 @@ export function SecuritySettings({ overview }) {
       <div className="flex items-start gap-2.5 rounded-xl border border-violet-200 bg-violet-50/50 px-4 py-3 text-xs text-violet-900">
         <ShieldAlert className="mt-0.5 h-4 w-4 shrink-0 text-violet-600" />
         <span>
-          <strong>Frontend Display Only:</strong> Security enforcement, JWT/OAuth2 validation, session revocation, and RBAC checks will be enforced server-side by Spring Boot Security.
+          <strong>Frontend Display Only:</strong> Security enforcement, JWT/OAuth2 validation,
+          session revocation, and RBAC checks will be enforced server-side by Spring Boot Security.
         </span>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
         <div className="surface-card p-5 space-y-2">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-silver-500">Authentication Status</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-silver-500">
+            Authentication Status
+          </p>
           <div className="flex items-center gap-2">
             <ShieldCheck className="h-5 w-5 text-emerald-600" />
             <span className="text-sm font-bold text-navy-900">{overview.authStatus}</span>
           </div>
         </div>
         <div className="surface-card p-5 space-y-2">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-silver-500">Current Role</p>
+          <p className="text-[11px] font-semibold uppercase tracking-wider text-silver-500">
+            Current Role
+          </p>
           <StatusBadge status="investigating" label={overview.role} />
         </div>
       </div>
@@ -31,7 +36,10 @@ export function SecuritySettings({ overview }) {
         <h3 className="text-sm font-bold text-navy-900">Active Sessions (Mock Data)</h3>
         <div className="divide-y divide-silver-100">
           {overview.sessions.map((s) => (
-            <div key={s.id} className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs">
+            <div
+              key={s.id}
+              className="flex flex-wrap items-center justify-between gap-2 py-2.5 text-xs"
+            >
               <div>
                 <p className="font-semibold text-navy-900">{s.device}</p>
                 <p className="text-[11px] text-silver-600">{s.location}</p>

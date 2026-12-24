@@ -1,11 +1,5 @@
 import { useState, useMemo } from 'react';
-import {
-  Check,
-  Copy,
-  Download,
-  Send,
-  Trash2,
-} from 'lucide-react';
+import { Check, Copy, Download, Send, Trash2 } from 'lucide-react';
 import { Button, EmptyState, Skeleton } from '@/components/common';
 import { ResponseStatusBar } from './ResponseStatusBar';
 import { ResponseHeaders } from './ResponseHeaders';
@@ -22,13 +16,7 @@ const BODY_VIEW_MODES = [
   { id: 'preview', label: 'Preview' },
 ];
 
-export function ResponseViewer({
-  response,
-  isSending,
-  onClear,
-  onCopy,
-  onDownload,
-}) {
+export function ResponseViewer({ response, isSending, onClear, onCopy, onDownload }) {
   const [activeTab, setActiveTab] = useState('body');
   const [bodyMode, setBodyMode] = useState('pretty');
   const [copied, setCopied] = useState(false);
@@ -90,8 +78,8 @@ export function ResponseViewer({
 
       {/* Notice Banner */}
       <div className="border-b border-violet-100 bg-violet-50/40 px-4 py-2 text-[11px] text-violet-900">
-        This response is simulated frontend mock data for Phase 3. Actual upstream execution
-        will run securely through the Spring Boot backend proxy.
+        This response is simulated frontend mock data for Phase 3. Actual upstream execution will
+        run securely through the Spring Boot backend proxy.
       </div>
 
       {/* Tabs & Actions */}
@@ -144,12 +132,7 @@ export function ResponseViewer({
           >
             Download
           </Button>
-          <Button
-            variant="ghost"
-            size="sm"
-            leftIcon={Trash2}
-            onClick={onClear}
-          >
+          <Button variant="ghost" size="sm" leftIcon={Trash2} onClick={onClear}>
             Clear
           </Button>
         </div>

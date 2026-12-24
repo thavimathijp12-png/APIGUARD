@@ -46,13 +46,28 @@ export function PerformanceFilters({
         </div>
         <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-3 lg:flex">
           <div className="lg:w-36">
-            <Select aria-label="Filter by HTTP method" value={methodFilter} onChange={(e) => onMethodChange(e.target.value)} options={METHOD_OPTIONS} />
+            <Select
+              aria-label="Filter by HTTP method"
+              value={methodFilter}
+              onChange={(e) => onMethodChange(e.target.value)}
+              options={METHOD_OPTIONS}
+            />
           </div>
           <div className="lg:w-40">
-            <Select aria-label="Filter by environment" value={envFilter} onChange={(e) => onEnvChange(e.target.value)} options={[{ value: 'ALL', label: 'All Environments' }, ...ENVIRONMENT_OPTIONS]} />
+            <Select
+              aria-label="Filter by environment"
+              value={envFilter}
+              onChange={(e) => onEnvChange(e.target.value)}
+              options={[{ value: 'ALL', label: 'All Environments' }, ...ENVIRONMENT_OPTIONS]}
+            />
           </div>
           <div className="lg:w-36">
-            <Select aria-label="Filter by performance status" value={statusFilter} onChange={(e) => onStatusChange(e.target.value)} options={STATUS_OPTIONS} />
+            <Select
+              aria-label="Filter by performance status"
+              value={statusFilter}
+              onChange={(e) => onStatusChange(e.target.value)}
+              options={STATUS_OPTIONS}
+            />
           </div>
         </div>
       </div>

@@ -7,14 +7,11 @@ const VARIANT_CLASSES = {
     'bg-violet-600 text-white hover:bg-violet-700 active:bg-violet-800 shadow-sm hover:shadow-violet-glow border border-violet-600',
   secondary:
     'bg-white text-navy-900 border border-silver-200 hover:bg-silver-50 hover:border-silver-300 shadow-sm',
-  navy:
-    'bg-navy-900 text-white hover:bg-navy-800 border border-navy-900 shadow-sm',
+  navy: 'bg-navy-900 text-white hover:bg-navy-800 border border-navy-900 shadow-sm',
   ghost:
     'bg-transparent text-silver-800 hover:bg-silver-100 hover:text-navy-900 border border-transparent',
-  danger:
-    'bg-rose-600 text-white hover:bg-rose-700 border border-rose-600 shadow-sm',
-  subtle:
-    'bg-violet-50 text-violet-700 hover:bg-violet-100 border border-violet-200/70',
+  danger: 'bg-rose-600 text-white hover:bg-rose-700 border border-rose-600 shadow-sm',
+  subtle: 'bg-violet-50 text-violet-700 hover:bg-violet-100 border border-violet-200/70',
 };
 
 const SIZE_CLASSES = {
@@ -61,9 +58,7 @@ export const Button = forwardRef(function Button(
         LeftIcon && <LeftIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
       )}
       {children}
-      {!isLoading && RightIcon && (
-        <RightIcon className="h-4 w-4 shrink-0" aria-hidden="true" />
-      )}
+      {!isLoading && RightIcon && <RightIcon className="h-4 w-4 shrink-0" aria-hidden="true" />}
     </button>
   );
 });

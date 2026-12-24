@@ -1,13 +1,5 @@
 import { useState, useMemo, useEffect } from 'react';
-import {
-  ChevronLeft,
-  ChevronRight,
-  Eye,
-  Pencil,
-  Play,
-  RotateCcw,
-  Trash2,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Eye, Pencil, Play, RotateCcw, Trash2 } from 'lucide-react';
 import { Button, DataTable, SearchInput, Select, StatusBadge } from '@/components/common';
 import { ApiMethodBadge } from '@/components/registry';
 import { TestResultBadge } from './TestResultBadge';
@@ -98,7 +90,9 @@ export function TestCaseTable({
       key: 'testType',
       header: 'Test Type',
       sortable: true,
-      render: (row) => <span className="text-xs text-silver-700 whitespace-nowrap">{row.testType}</span>,
+      render: (row) => (
+        <span className="text-xs text-silver-700 whitespace-nowrap">{row.testType}</span>
+      ),
     },
     {
       key: 'priority',
@@ -122,10 +116,7 @@ export function TestCaseTable({
       header: 'Result',
       sortable: true,
       render: (row) => (
-        <TestResultBadge
-          result={runningTestId === row.id ? 'Running' : row.result}
-          size="xs"
-        />
+        <TestResultBadge result={runningTestId === row.id ? 'Running' : row.result} size="xs" />
       ),
     },
     {
@@ -234,7 +225,8 @@ export function TestCaseTable({
         {hasFilters && (
           <div className="flex items-center justify-between border-t border-silver-100 pt-2 text-xs">
             <span className="text-silver-700">
-              Showing <strong className="text-navy-900">{filtered.length}</strong> of {testCases.length}
+              Showing <strong className="text-navy-900">{filtered.length}</strong> of{' '}
+              {testCases.length}
             </span>
             <Button
               variant="ghost"
@@ -266,7 +258,8 @@ export function TestCaseTable({
         {filtered.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-100 bg-silver-50/60 px-5 py-3 text-xs">
             <span className="text-silver-700 tabular-nums">
-              Page <strong className="text-navy-900">{page}</strong> of {totalPages} · {filtered.length} total
+              Page <strong className="text-navy-900">{page}</strong> of {totalPages} ·{' '}
+              {filtered.length} total
             </span>
             <div className="flex items-center gap-1.5">
               <Button

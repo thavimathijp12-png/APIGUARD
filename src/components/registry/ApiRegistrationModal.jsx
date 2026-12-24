@@ -43,10 +43,7 @@ function createSchema(existingApis, editingId) {
         .string()
         .trim()
         .min(1, 'Endpoint URL is required.')
-        .refine(
-          isValidUrlOrPath,
-          'Enter a valid http:// or https:// endpoint URL.'
-        ),
+        .refine(isValidUrlOrPath, 'Enter a valid http:// or https:// endpoint URL.'),
       project: z.string().min(1, 'Please select a project.'),
       environment: z.enum(['Development', 'Testing', 'Staging', 'Production'], {
         required_error: 'Please select an environment.',
@@ -310,11 +307,7 @@ export function ApiRegistrationModal({
             </p>
           </div>
           <label className="relative inline-flex cursor-pointer items-center">
-            <input
-              type="checkbox"
-              className="peer sr-only"
-              {...register('monitoringEnabled')}
-            />
+            <input type="checkbox" className="peer sr-only" {...register('monitoringEnabled')} />
             <div className="h-6 w-11 rounded-full bg-silver-300 transition-colors after:absolute after:left-[2px] after:top-[2px] after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow-sm after:transition-transform peer-checked:bg-violet-600 peer-checked:after:translate-x-5 peer-focus-visible:ring-2 peer-focus-visible:ring-violet-500/40" />
             <span className="sr-only">Enable monitoring</span>
           </label>

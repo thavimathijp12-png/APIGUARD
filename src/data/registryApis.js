@@ -25,7 +25,8 @@ export const INITIAL_REGISTERED_APIS = [
   {
     id: 'api-002',
     name: 'Get Account Balance Summary',
-    description: 'Returns real-time ledger and available balance figures for a given customer account.',
+    description:
+      'Returns real-time ledger and available balance figures for a given customer account.',
     method: 'GET',
     url: 'https://api.apiguardian-demo.internal/v2/accounts/{accountId}/balance',
     project: 'Core Banking',
@@ -63,7 +64,8 @@ export const INITIAL_REGISTERED_APIS = [
   {
     id: 'api-004',
     name: 'Issue OAuth2 Access Token',
-    description: 'Exchanges client credentials or refresh assertions for scoped JWT session tokens.',
+    description:
+      'Exchanges client credentials or refresh assertions for scoped JWT session tokens.',
     method: 'POST',
     url: 'https://auth.apiguardian-demo.internal/oauth2/token',
     project: 'Identity & Access',
@@ -139,7 +141,8 @@ export const INITIAL_REGISTERED_APIS = [
   {
     id: 'api-008',
     name: 'Process Order Refund',
-    description: 'Initiates a full or partial refund back to the original customer payment instrument.',
+    description:
+      'Initiates a full or partial refund back to the original customer payment instrument.',
     method: 'POST',
     url: 'https://api.apiguardian-demo.internal/v2/payments/refunds',
     project: 'Payments & Checkout',

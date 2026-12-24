@@ -89,7 +89,11 @@ export const reportService = {
     const now = new Date().toISOString();
     const id = `RPT-${4022 + historyStore.length}`;
     const filteredRows = ENDPOINT_PERFORMANCE_DATA.filter((ep) => {
-      if (config.environment && config.environment !== 'All' && ep.environment !== config.environment) {
+      if (
+        config.environment &&
+        config.environment !== 'All' &&
+        ep.environment !== config.environment
+      ) {
         return false;
       }
       if (config.project && config.project !== 'All' && ep.project !== config.project) {

@@ -12,13 +12,7 @@ function getInitials(name) {
     .toUpperCase();
 }
 
-export function TeamMemberTable({
-  members = [],
-  onView,
-  onEdit,
-  onToggleStatus,
-  onRemove,
-}) {
+export function TeamMemberTable({ members = [], onView, onEdit, onToggleStatus, onRemove }) {
   const [page, setPage] = useState(1);
   const pageSize = 6;
 
@@ -47,22 +41,108 @@ export function TeamMemberTable({
         </div>
       ),
     },
-    { key: 'email', header: 'Email', sortable: true, render: (r) => <span className="font-mono text-[11px] text-silver-800">{r.email}</span> },
-    { key: 'role', header: 'Role', sortable: true, render: (r) => <span className="rounded-full bg-violet-50 border border-violet-200 px-2.5 py-0.5 text-[11px] font-semibold text-violet-700 whitespace-nowrap">{r.role}</span> },
-    { key: 'workspace', header: 'Workspace', sortable: true, render: (r) => <span className="text-xs text-navy-800 whitespace-nowrap">{r.workspace}</span> },
-    { key: 'status', header: 'Status', sortable: true, render: (r) => <StatusBadge status={r.status === 'Active' ? 'healthy' : 'staging'} label={r.status} size="xs" /> },
-    { key: 'joinedDate', header: 'Joined', sortable: true, sortValue: (r) => new Date(r.joinedDate).getTime(), render: (r) => <span className="text-xs text-silver-600 whitespace-nowrap">{new Date(r.joinedDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}</span> },
-    { key: 'lastActive', header: 'Last Active', sortable: true, sortValue: (r) => new Date(r.lastActive).getTime(), render: (r) => <span className="text-xs text-silver-600 whitespace-nowrap">{formatRelativeTime(r.lastActive)}</span> },
+    {
+      key: 'email',
+      header: 'Email',
+      sortable: true,
+      render: (r) => <span className="font-mono text-[11px] text-silver-800">{r.email}</span>,
+    },
+    {
+      key: 'role',
+      header: 'Role',
+      sortable: true,
+      render: (r) => (
+        <span className="rounded-full bg-violet-50 border border-violet-200 px-2.5 py-0.5 text-[11px] font-semibold text-violet-700 whitespace-nowrap">
+          {r.role}
+        </span>
+      ),
+    },
+    {
+      key: 'workspace',
+      header: 'Workspace',
+      sortable: true,
+      render: (r) => <span className="text-xs text-navy-800 whitespace-nowrap">{r.workspace}</span>,
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      sortable: true,
+      render: (r) => (
+        <StatusBadge
+          status={r.status === 'Active' ? 'healthy' : 'staging'}
+          label={r.status}
+          size="xs"
+        />
+      ),
+    },
+    {
+      key: 'joinedDate',
+      header: 'Joined',
+      sortable: true,
+      sortValue: (r) => new Date(r.joinedDate).getTime(),
+      render: (r) => (
+        <span className="text-xs text-silver-600 whitespace-nowrap">
+          {new Date(r.joinedDate).toLocaleDateString('en-US', {
+            month: 'short',
+            day: 'numeric',
+            year: 'numeric',
+          })}
+        </span>
+      ),
+    },
+    {
+      key: 'lastActive',
+      header: 'Last Active',
+      sortable: true,
+      sortValue: (r) => new Date(r.lastActive).getTime(),
+      render: (r) => (
+        <span className="text-xs text-silver-600 whitespace-nowrap">
+          {formatRelativeTime(r.lastActive)}
+        </span>
+      ),
+    },
     {
       key: 'actions',
       header: 'Actions',
       align: 'right',
       render: (r) => (
         <div className="inline-flex items-center gap-1" onClick={(e) => e.stopPropagation()}>
-          <button type="button" onClick={() => onView(r)} title="View details" aria-label={`View ${r.name}`} className="rounded-lg p-1.5 text-silver-600 hover:bg-violet-50 hover:text-violet-700"><Eye className="h-4 w-4" /></button>
-          <button type="button" onClick={() => onEdit(r)} title="Edit member" aria-label={`Edit ${r.name}`} className="rounded-lg p-1.5 text-silver-600 hover:bg-silver-100 hover:text-navy-900"><Pencil className="h-4 w-4" /></button>
-          <button type="button" onClick={() => onToggleStatus(r)} title={r.status === 'Active' ? 'Deactivate' : 'Activate'} aria-label={`Toggle status for ${r.name}`} className="rounded-lg p-1.5 text-silver-600 hover:bg-amber-50 hover:text-amber-700"><Power className="h-4 w-4" /></button>
-          <button type="button" onClick={() => onRemove(r)} title="Remove member" aria-label={`Remove ${r.name}`} className="rounded-lg p-1.5 text-silver-600 hover:bg-rose-50 hover:text-rose-600"><Trash2 className="h-4 w-4" /></button>
+          <button
+            type="button"
+            onClick={() => onView(r)}
+            title="View details"
+            aria-label={`View ${r.name}`}
+            className="rounded-lg p-1.5 text-silver-600 hover:bg-violet-50 hover:text-violet-700"
+          >
+            <Eye className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onEdit(r)}
+            title="Edit member"
+            aria-label={`Edit ${r.name}`}
+            className="rounded-lg p-1.5 text-silver-600 hover:bg-silver-100 hover:text-navy-900"
+          >
+            <Pencil className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onToggleStatus(r)}
+            title={r.status === 'Active' ? 'Deactivate' : 'Activate'}
+            aria-label={`Toggle status for ${r.name}`}
+            className="rounded-lg p-1.5 text-silver-600 hover:bg-amber-50 hover:text-amber-700"
+          >
+            <Power className="h-4 w-4" />
+          </button>
+          <button
+            type="button"
+            onClick={() => onRemove(r)}
+            title="Remove member"
+            aria-label={`Remove ${r.name}`}
+            className="rounded-lg p-1.5 text-silver-600 hover:bg-rose-50 hover:text-rose-600"
+          >
+            <Trash2 className="h-4 w-4" />
+          </button>
         </div>
       ),
     },
@@ -70,15 +150,38 @@ export function TeamMemberTable({
 
   return (
     <div className="surface-card overflow-hidden">
-      <DataTable columns={columns} data={paginated} onRowClick={onView} emptyTitle="No team members found" emptyDescription="Adjust filters or add a new team member." />
+      <DataTable
+        columns={columns}
+        data={paginated}
+        onRowClick={onView}
+        emptyTitle="No team members found"
+        emptyDescription="Adjust filters or add a new team member."
+      />
       {members.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-100 bg-silver-50/60 px-5 py-3 text-xs">
           <span className="text-silver-700 tabular-nums">
-            Page <strong className="text-navy-900">{page}</strong> of {totalPages} · {members.length} members
+            Page <strong className="text-navy-900">{page}</strong> of {totalPages} ·{' '}
+            {members.length} members
           </span>
           <div className="flex items-center gap-1.5">
-            <Button variant="secondary" size="sm" leftIcon={ChevronLeft} disabled={page <= 1} onClick={() => setPage(page - 1)}>Prev</Button>
-            <Button variant="secondary" size="sm" rightIcon={ChevronRight} disabled={page >= totalPages} onClick={() => setPage(page + 1)}>Next</Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              leftIcon={ChevronLeft}
+              disabled={page <= 1}
+              onClick={() => setPage(page - 1)}
+            >
+              Prev
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              rightIcon={ChevronRight}
+              disabled={page >= totalPages}
+              onClick={() => setPage(page + 1)}
+            >
+              Next
+            </Button>
           </div>
         </div>
       )}

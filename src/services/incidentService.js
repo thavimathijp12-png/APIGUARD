@@ -164,7 +164,7 @@ export const incidentService = {
             ...item,
             status,
             updatedAt: now,
-            resolutionMinutes: status === 'Resolved' ? item.resolutionMinutes ?? 38 : null,
+            resolutionMinutes: status === 'Resolved' ? (item.resolutionMinutes ?? 38) : null,
             timeline: addTimelineEntry(
               item,
               status === 'Resolved' ? 'resolved' : 'status',
@@ -177,7 +177,12 @@ export const incidentService = {
     return this.getIncidentById(id);
   },
 
-  async addIncidentComment(id, commentText, author = 'Thavisha Perera', role = 'Lead Frontend Engineer') {
+  async addIncidentComment(
+    id,
+    commentText,
+    author = 'Thavisha Perera',
+    role = 'Lead Frontend Engineer'
+  ) {
     const now = new Date().toISOString();
     const comment = {
       id: `cmt-${Date.now().toString(36)}`,
@@ -210,7 +215,12 @@ export const incidentService = {
             status: 'Resolved',
             updatedAt: now,
             resolutionMinutes: item.resolutionMinutes ?? 41,
-            timeline: addTimelineEntry(item, 'resolved', 'Thavisha Perera', 'Incident marked as Resolved.'),
+            timeline: addTimelineEntry(
+              item,
+              'resolved',
+              'Thavisha Perera',
+              'Incident marked as Resolved.'
+            ),
           }
         : item
     );
@@ -226,7 +236,12 @@ export const incidentService = {
             status: 'Investigating',
             updatedAt: now,
             resolutionMinutes: null,
-            timeline: addTimelineEntry(item, 'reopened', 'Thavisha Perera', 'Incident reopened and moved to Investigating.'),
+            timeline: addTimelineEntry(
+              item,
+              'reopened',
+              'Thavisha Perera',
+              'Incident reopened and moved to Investigating.'
+            ),
           }
         : item
     );
@@ -253,10 +268,12 @@ export const incidentService = {
       count: list.filter((i) => i.severity === name).length,
     }));
 
-    const byStatus = ['Open', 'Investigating', 'Identified', 'Monitoring', 'Resolved'].map((name) => ({
-      name,
-      count: list.filter((i) => i.status === name).length,
-    }));
+    const byStatus = ['Open', 'Investigating', 'Identified', 'Monitoring', 'Resolved'].map(
+      (name) => ({
+        name,
+        count: list.filter((i) => i.status === name).length,
+      })
+    );
 
     return {
       range,

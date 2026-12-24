@@ -23,10 +23,7 @@ export const Select = forwardRef(function Select(
   return (
     <div className={cn('w-full', className)}>
       {label && (
-        <label
-          htmlFor={selectId}
-          className="mb-1.5 block text-xs font-medium text-navy-900"
-        >
+        <label htmlFor={selectId} className="mb-1.5 block text-xs font-medium text-navy-900">
           {label}
           {required && <span className="ml-0.5 text-rose-500">*</span>}
         </label>
@@ -40,7 +37,9 @@ export const Select = forwardRef(function Select(
             'h-9 w-full appearance-none rounded-[10px] border bg-white pl-3 pr-9 text-sm text-navy-900',
             'transition-colors duration-150 focus:border-violet-500 focus:outline-none focus:ring-2 focus:ring-violet-500/20',
             'disabled:bg-silver-100 disabled:text-silver-500 disabled:cursor-not-allowed',
-            error ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20' : 'border-silver-200 hover:border-silver-300',
+            error
+              ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+              : 'border-silver-200 hover:border-silver-300',
             selectClassName
           )}
           {...props}

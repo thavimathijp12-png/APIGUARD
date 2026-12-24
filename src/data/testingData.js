@@ -29,7 +29,8 @@ export const INITIAL_TEST_CASES = [
   {
     id: 'TC-1001',
     name: 'Verify Account Balance Returns 200 OK',
-    description: 'Confirms balance summary endpoint returns HTTP 200 with currency and availableBalance fields.',
+    description:
+      'Confirms balance summary endpoint returns HTTP 200 with currency and availableBalance fields.',
     apiEndpoint: 'https://api.apiguardian-demo.internal/v2/accounts/{accountId}/balance',
     apiName: 'Get Account Balance Summary',
     method: 'GET',
@@ -59,7 +60,11 @@ export const INITIAL_TEST_CASES = [
     priority: 'Critical',
     expectedStatusCode: 200,
     expectedResponseTimeMs: 400,
-    requestBody: JSON.stringify({ authorizationId: 'AUTH-99301', amount: 245.5, currency: 'USD' }, null, 2),
+    requestBody: JSON.stringify(
+      { authorizationId: 'AUTH-99301', amount: 245.5, currency: 'USD' },
+      null,
+      2
+    ),
     enabled: true,
     lastExecution: '2026-12-24T04:36:00Z',
     result: 'Failed',
@@ -93,7 +98,8 @@ export const INITIAL_TEST_CASES = [
   {
     id: 'TC-1004',
     name: 'KYC Document Verification Created Status',
-    description: 'Verifies onboarding document submission returns 201 Created with verification ID.',
+    description:
+      'Verifies onboarding document submission returns 201 Created with verification ID.',
     apiEndpoint: 'https://api.apiguardian-demo.internal/v2/accounts/verify-kyc',
     apiName: 'Verify Customer KYC Document',
     method: 'POST',
@@ -128,7 +134,12 @@ export const INITIAL_TEST_CASES = [
     result: 'Passed',
     environment: 'Production',
     assertions: [
-      { id: 'as-10', field: 'headers.content-type', operator: 'Contains', expected: 'application/json' },
+      {
+        id: 'as-10',
+        field: 'headers.content-type',
+        operator: 'Contains',
+        expected: 'application/json',
+      },
     ],
   },
   {
@@ -155,7 +166,8 @@ export const INITIAL_TEST_CASES = [
   {
     id: 'TC-1007',
     name: 'Delete Expired Session Returns 204',
-    description: 'Confirms revoking an expired session succeeds with empty 204 No Content response.',
+    description:
+      'Confirms revoking an expired session succeeds with empty 204 No Content response.',
     apiEndpoint: 'https://auth.apiguardian-demo.internal/v1/sessions/{sessionId}',
     apiName: 'Delete Expired API Session',
     method: 'DELETE',
@@ -168,9 +180,7 @@ export const INITIAL_TEST_CASES = [
     lastExecution: '2026-12-24T03:45:00Z',
     result: 'Passed',
     environment: 'Production',
-    assertions: [
-      { id: 'as-13', field: 'status_code', operator: 'Equals', expected: '204' },
-    ],
+    assertions: [{ id: 'as-13', field: 'status_code', operator: 'Equals', expected: '204' }],
   },
   {
     id: 'TC-1008',
@@ -188,9 +198,7 @@ export const INITIAL_TEST_CASES = [
     lastExecution: null,
     result: 'Pending',
     environment: 'Testing',
-    assertions: [
-      { id: 'as-14', field: 'body.emailAlerts', operator: 'Equals', expected: 'true' },
-    ],
+    assertions: [{ id: 'as-14', field: 'body.emailAlerts', operator: 'Equals', expected: 'true' }],
   },
   {
     id: 'TC-1009',
@@ -273,8 +281,20 @@ export const INITIAL_EXECUTION_HISTORY = [
     errorDetails: null,
     assertionResults: [
       { field: 'status_code', operator: 'Equals', expected: '200', actual: '200', passed: true },
-      { field: 'body.currency', operator: 'Exists', expected: 'present', actual: 'USD', passed: true },
-      { field: 'response_time_ms', operator: 'Less Than', expected: '250', actual: '118', passed: true },
+      {
+        field: 'body.currency',
+        operator: 'Exists',
+        expected: 'present',
+        actual: 'USD',
+        passed: true,
+      },
+      {
+        field: 'response_time_ms',
+        operator: 'Less Than',
+        expected: '250',
+        actual: '118',
+        passed: true,
+      },
     ],
   },
   {
@@ -288,10 +308,17 @@ export const INITIAL_EXECUTION_HISTORY = [
     durationMs: 642,
     result: 'Failed',
     simulated: true,
-    errorDetails: 'Simulated assertion failure: response_time_ms (642 ms) exceeded threshold (400 ms).',
+    errorDetails:
+      'Simulated assertion failure: response_time_ms (642 ms) exceeded threshold (400 ms).',
     assertionResults: [
       { field: 'status_code', operator: 'Equals', expected: '200', actual: '200', passed: true },
-      { field: 'response_time_ms', operator: 'Less Than', expected: '400', actual: '642', passed: false },
+      {
+        field: 'response_time_ms',
+        operator: 'Less Than',
+        expected: '400',
+        actual: '642',
+        passed: false,
+      },
     ],
   },
   {
@@ -307,8 +334,20 @@ export const INITIAL_EXECUTION_HISTORY = [
     simulated: true,
     errorDetails: null,
     assertionResults: [
-      { field: 'body.access_token', operator: 'Exists', expected: 'present', actual: 'eyJ...mock', passed: true },
-      { field: 'body.token_type', operator: 'Equals', expected: 'Bearer', actual: 'Bearer', passed: true },
+      {
+        field: 'body.access_token',
+        operator: 'Exists',
+        expected: 'present',
+        actual: 'eyJ...mock',
+        passed: true,
+      },
+      {
+        field: 'body.token_type',
+        operator: 'Equals',
+        expected: 'Bearer',
+        actual: 'Bearer',
+        passed: true,
+      },
     ],
   },
   {
@@ -322,10 +361,17 @@ export const INITIAL_EXECUTION_HISTORY = [
     durationMs: 785,
     result: 'Failed',
     simulated: true,
-    errorDetails: 'Simulated assertion failure: expected body.refundStatus to equal COMPLETED, received PENDING_REVIEW.',
+    errorDetails:
+      'Simulated assertion failure: expected body.refundStatus to equal COMPLETED, received PENDING_REVIEW.',
     assertionResults: [
       { field: 'status_code', operator: 'Equals', expected: '200', actual: '200', passed: true },
-      { field: 'body.refundStatus', operator: 'Equals', expected: 'COMPLETED', actual: 'PENDING_REVIEW', passed: false },
+      {
+        field: 'body.refundStatus',
+        operator: 'Equals',
+        expected: 'COMPLETED',
+        actual: 'PENDING_REVIEW',
+        passed: false,
+      },
     ],
   },
   {
@@ -342,7 +388,13 @@ export const INITIAL_EXECUTION_HISTORY = [
     errorDetails: null,
     assertionResults: [
       { field: 'status_code', operator: 'Equals', expected: '201', actual: '201', passed: true },
-      { field: 'body.status', operator: 'Contains', expected: 'ACCEPTED', actual: 'ACCEPTED_VERIFIED', passed: true },
+      {
+        field: 'body.status',
+        operator: 'Contains',
+        expected: 'ACCEPTED',
+        actual: 'ACCEPTED_VERIFIED',
+        passed: true,
+      },
     ],
   },
   {
@@ -358,7 +410,13 @@ export const INITIAL_EXECUTION_HISTORY = [
     simulated: true,
     errorDetails: null,
     assertionResults: [
-      { field: 'headers.content-type', operator: 'Contains', expected: 'application/json', actual: 'application/json; charset=utf-8', passed: true },
+      {
+        field: 'headers.content-type',
+        operator: 'Contains',
+        expected: 'application/json',
+        actual: 'application/json; charset=utf-8',
+        passed: true,
+      },
     ],
   },
 ];

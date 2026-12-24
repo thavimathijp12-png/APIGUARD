@@ -23,7 +23,10 @@ export function ProfileSettings({ initialData, onSave }) {
     <form onSubmit={handleSubmit} className="surface-card p-6 space-y-5">
       <div>
         <h2 className="text-base font-bold text-navy-900">Profile Settings</h2>
-        <p className="mt-1 text-xs text-silver-700">Update your display profile information. Passwords are managed externally via the identity provider.</p>
+        <p className="mt-1 text-xs text-silver-700">
+          Update your display profile information. Passwords are managed externally via the identity
+          provider.
+        </p>
       </div>
 
       <div className="flex items-center gap-4 rounded-xl border border-silver-200 bg-silver-50/70 p-4">
@@ -37,10 +40,25 @@ export function ProfileSettings({ initialData, onSave }) {
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-        <Input label="Display Name" required value={form.displayName || ''} onChange={(e) => setForm({ ...form, displayName: e.target.value })} error={error} />
+        <Input
+          label="Display Name"
+          required
+          value={form.displayName || ''}
+          onChange={(e) => setForm({ ...form, displayName: e.target.value })}
+          error={error}
+        />
         <Input label="Email Address (Read-Only)" value={form.email || ''} disabled />
-        <Input label="Job Title" value={form.jobTitle || ''} onChange={(e) => setForm({ ...form, jobTitle: e.target.value })} />
-        <Select label="Time Zone" value={form.timezone || 'Asia/Colombo'} onChange={(e) => setForm({ ...form, timezone: e.target.value })} options={TIMEZONE_OPTIONS} />
+        <Input
+          label="Job Title"
+          value={form.jobTitle || ''}
+          onChange={(e) => setForm({ ...form, jobTitle: e.target.value })}
+        />
+        <Select
+          label="Time Zone"
+          value={form.timezone || 'Asia/Colombo'}
+          onChange={(e) => setForm({ ...form, timezone: e.target.value })}
+          options={TIMEZONE_OPTIONS}
+        />
       </div>
 
       <div className="flex justify-end border-t border-silver-100 pt-4">

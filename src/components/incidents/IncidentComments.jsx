@@ -22,7 +22,10 @@ export function IncidentComments({ comments = [], onAddComment }) {
   return (
     <div className="space-y-4">
       <form onSubmit={handleSubmit} className="space-y-2">
-        <label htmlFor="incident-comment-input" className="block text-xs font-semibold text-navy-900">
+        <label
+          htmlFor="incident-comment-input"
+          className="block text-xs font-semibold text-navy-900"
+        >
           Add Internal Comment
         </label>
         <textarea
@@ -52,7 +55,10 @@ export function IncidentComments({ comments = [], onAddComment }) {
       ) : (
         <div className="space-y-2.5">
           {comments.map((cmt) => (
-            <div key={cmt.id} className="rounded-xl border border-silver-200 bg-silver-50/60 p-3.5 text-xs">
+            <div
+              key={cmt.id}
+              className="rounded-xl border border-silver-200 bg-silver-50/60 p-3.5 text-xs"
+            >
               <div className="flex items-center justify-between gap-2">
                 <div>
                   <span className="font-semibold text-navy-900">{cmt.author}</span>

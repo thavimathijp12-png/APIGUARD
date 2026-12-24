@@ -6,13 +6,7 @@
 
 export const INCIDENT_SEVERITIES = ['Critical', 'High', 'Medium', 'Low'];
 
-export const INCIDENT_STATUSES = [
-  'Open',
-  'Investigating',
-  'Identified',
-  'Monitoring',
-  'Resolved',
-];
+export const INCIDENT_STATUSES = ['Open', 'Investigating', 'Identified', 'Monitoring', 'Resolved'];
 
 export const INCIDENT_TEAM_MEMBERS = [
   { id: 'usr-1', name: 'Dinithi Jayawardena', role: 'SRE Lead', initials: 'DJ' },
@@ -49,7 +43,8 @@ export const INITIAL_INCIDENTS = [
     relatedExecutionId: 'EXE-9040',
     errorDetails: {
       statusCode: 504,
-      message: 'Simulated Gateway Timeout: upstream exceeded 500 ms alert threshold (actual: 684 ms).',
+      message:
+        'Simulated Gateway Timeout: upstream exceeded 500 ms alert threshold (actual: 684 ms).',
       sampleResponse: JSON.stringify(
         {
           error: 'GATEWAY_TIMEOUT',
@@ -99,7 +94,8 @@ export const INITIAL_INCIDENTS = [
         id: 'cmt-2044-1',
         author: 'Dinithi Jayawardena',
         role: 'SRE Lead',
-        message: 'Reviewing simulated pool metrics. Capture retries spiked briefly during peak batch settlement.',
+        message:
+          'Reviewing simulated pool metrics. Capture retries spiked briefly during peak batch settlement.',
         timestamp: '2026-12-24T04:40:00Z',
       },
     ],
@@ -169,11 +165,7 @@ export const INITIAL_INCIDENTS = [
     errorDetails: {
       statusCode: 200,
       message: 'Elevated latency observed (368 ms vs 300 ms warning target).',
-      sampleResponse: JSON.stringify(
-        { status: 'OK', latencyMs: 368, mock: true },
-        null,
-        2
-      ),
+      sampleResponse: JSON.stringify({ status: 'OK', latencyMs: 368, mock: true }, null, 2),
     },
     createdAt: '2026-12-24T01:30:00Z',
     updatedAt: '2026-12-24T04:12:00Z',
@@ -199,7 +191,8 @@ export const INITIAL_INCIDENTS = [
         id: 'cmt-2042-1',
         author: 'Amaya Senanayake',
         role: 'QA Lead',
-        message: 'Latency has stabilized below 370 ms. Keeping under observation for another cycle.',
+        message:
+          'Latency has stabilized below 370 ms. Keeping under observation for another cycle.',
         timestamp: '2026-12-24T04:12:00Z',
       },
     ],
@@ -295,8 +288,7 @@ export const INITIAL_INCIDENTS = [
   {
     id: 'INC-2039',
     title: 'Minor schema formatting drift in KYC staging response',
-    description:
-      'Optional metadata field ordering changed in staging mock contract check.',
+    description: 'Optional metadata field ordering changed in staging mock contract check.',
     affectedApi: 'Verify Customer KYC Document',
     endpointUrl: 'https://api.apiguardian-demo.internal/v2/accounts/verify-kyc',
     environment: 'Staging',
@@ -335,8 +327,7 @@ export const INITIAL_INCIDENTS = [
   {
     id: 'INC-2038',
     title: 'Balance summary cache invalidation delay',
-    description:
-      'Brief staleness observed in Testing environment following ledger batch update.',
+    description: 'Brief staleness observed in Testing environment following ledger batch update.',
     affectedApi: 'Get Account Balance Summary',
     endpointUrl: 'https://api.apiguardian-demo.internal/v2/accounts/{accountId}/balance',
     environment: 'Testing',

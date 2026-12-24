@@ -1,14 +1,6 @@
 import { cn } from '@/utils/cn';
 
-export function ChartCard({
-  title,
-  subtitle,
-  action,
-  footer,
-  children,
-  className,
-  bodyClassName,
-}) {
+export function ChartCard({ title, subtitle, action, footer, children, className, bodyClassName }) {
   return (
     <section className={cn('surface-card flex flex-col', className)}>
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-silver-100 px-5 py-4">

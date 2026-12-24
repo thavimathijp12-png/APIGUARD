@@ -47,11 +47,35 @@ export function ResponseTimeChart({ data, rangeLabel }) {
               </linearGradient>
             </defs>
             <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-            <XAxis dataKey="label" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
-            <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} unit="ms" />
+            <XAxis
+              dataKey="label"
+              tick={{ fill: '#64748B', fontSize: 11 }}
+              axisLine={false}
+              tickLine={false}
+            />
+            <YAxis
+              tick={{ fill: '#64748B', fontSize: 11 }}
+              axisLine={false}
+              tickLine={false}
+              unit="ms"
+            />
             <Tooltip content={<LatencyTooltip />} />
-            <Area type="monotone" dataKey="p95Ms" name="P95" stroke="#7C3AED" strokeWidth={2.2} fill="url(#monP95)" />
-            <Area type="monotone" dataKey="avgMs" name="Average" stroke="#0B132B" strokeWidth={2.2} fill="url(#monAvg)" />
+            <Area
+              type="monotone"
+              dataKey="p95Ms"
+              name="P95"
+              stroke="#7C3AED"
+              strokeWidth={2.2}
+              fill="url(#monP95)"
+            />
+            <Area
+              type="monotone"
+              dataKey="avgMs"
+              name="Average"
+              stroke="#0B132B"
+              strokeWidth={2.2}
+              fill="url(#monAvg)"
+            />
           </AreaChart>
         </ResponsiveContainer>
       </div>

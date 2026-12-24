@@ -18,7 +18,9 @@ export function GeneralSettings({ initialData, onSave }) {
     >
       <div>
         <h2 className="text-base font-bold text-navy-900">General Settings</h2>
-        <p className="mt-1 text-xs text-silver-700">Configure regional formatting, default landing module, and language preferences.</p>
+        <p className="mt-1 text-xs text-silver-700">
+          Configure regional formatting, default landing module, and language preferences.
+        </p>
       </div>
 
       <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

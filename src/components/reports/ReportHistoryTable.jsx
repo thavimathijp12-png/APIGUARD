@@ -19,20 +19,59 @@ export function ReportHistoryTable({ reports = [], onView, onDownload, onDelete 
   );
 
   const columns = [
-    { key: 'id', header: 'Report ID', sortable: true, render: (r) => <span className="font-mono text-xs font-bold text-navy-800">{r.id}</span> },
-    { key: 'name', header: 'Report Name', sortable: true, render: (r) => <span className="text-xs font-semibold text-navy-900">{r.name}</span> },
-    { key: 'type', header: 'Report Type', sortable: true, render: (r) => <span className="text-xs text-silver-700 whitespace-nowrap">{r.type}</span> },
-    { key: 'createdBy', header: 'Created By', sortable: true, render: (r) => <span className="text-xs text-navy-800 whitespace-nowrap">{r.createdBy}</span> },
+    {
+      key: 'id',
+      header: 'Report ID',
+      sortable: true,
+      render: (r) => <span className="font-mono text-xs font-bold text-navy-800">{r.id}</span>,
+    },
+    {
+      key: 'name',
+      header: 'Report Name',
+      sortable: true,
+      render: (r) => <span className="text-xs font-semibold text-navy-900">{r.name}</span>,
+    },
+    {
+      key: 'type',
+      header: 'Report Type',
+      sortable: true,
+      render: (r) => <span className="text-xs text-silver-700 whitespace-nowrap">{r.type}</span>,
+    },
+    {
+      key: 'createdBy',
+      header: 'Created By',
+      sortable: true,
+      render: (r) => <span className="text-xs text-navy-800 whitespace-nowrap">{r.createdBy}</span>,
+    },
     {
       key: 'generatedAt',
       header: 'Generated Date',
       sortable: true,
       sortValue: (r) => new Date(r.generatedAt).getTime(),
-      render: (r) => <span className="text-xs text-silver-600 whitespace-nowrap">{formatRelativeTime(r.generatedAt)}</span>,
+      render: (r) => (
+        <span className="text-xs text-silver-600 whitespace-nowrap">
+          {formatRelativeTime(r.generatedAt)}
+        </span>
+      ),
     },
-    { key: 'dateRange', header: 'Date Range', render: (r) => <span className="font-mono text-xs uppercase text-silver-700">{r.dateRange}</span> },
-    { key: 'format', header: 'Format', sortable: true, render: (r) => <ReportFormatBadge format={r.format} size="xs" /> },
-    { key: 'status', header: 'Status', render: () => <StatusBadge status="healthy" label="Completed" size="xs" /> },
+    {
+      key: 'dateRange',
+      header: 'Date Range',
+      render: (r) => (
+        <span className="font-mono text-xs uppercase text-silver-700">{r.dateRange}</span>
+      ),
+    },
+    {
+      key: 'format',
+      header: 'Format',
+      sortable: true,
+      render: (r) => <ReportFormatBadge format={r.format} size="xs" />,
+    },
+    {
+      key: 'status',
+      header: 'Status',
+      render: () => <StatusBadge status="healthy" label="Completed" size="xs" />,
+    },
     {
       key: 'actions',
       header: 'Actions',
@@ -83,11 +122,28 @@ export function ReportHistoryTable({ reports = [], onView, onDownload, onDelete 
       {reports.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-100 bg-silver-50/60 px-5 py-3 text-xs">
           <span className="text-silver-700 tabular-nums">
-            Page <strong className="text-navy-900">{page}</strong> of {totalPages} · {reports.length} reports
+            Page <strong className="text-navy-900">{page}</strong> of {totalPages} ·{' '}
+            {reports.length} reports
           </span>
           <div className="flex items-center gap-1.5">
-            <Button variant="secondary" size="sm" leftIcon={ChevronLeft} disabled={page <= 1} onClick={() => setPage(page - 1)}>Prev</Button>
-            <Button variant="secondary" size="sm" rightIcon={ChevronRight} disabled={page >= totalPages} onClick={() => setPage(page + 1)}>Next</Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              leftIcon={ChevronLeft}
+              disabled={page <= 1}
+              onClick={() => setPage(page - 1)}
+            >
+              Prev
+            </Button>
+            <Button
+              variant="secondary"
+              size="sm"
+              rightIcon={ChevronRight}
+              disabled={page >= totalPages}
+              onClick={() => setPage(page + 1)}
+            >
+              Next
+            </Button>
           </div>
         </div>
       )}
