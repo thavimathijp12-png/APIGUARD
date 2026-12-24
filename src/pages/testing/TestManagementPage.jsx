@@ -29,6 +29,7 @@ import {
   simulateTestExecution,
 } from '@/data/testingData';
 import { cn } from '@/utils/cn';
+import { useQueryTab } from '@/hooks/useQueryTab';
 
 const PAGE_TABS = [
   { id: 'overview', label: 'Overview', icon: LayoutGrid },
@@ -37,8 +38,10 @@ const PAGE_TABS = [
   { id: 'history', label: 'Execution History', icon: History },
 ];
 
+const VALID_TAB_IDS = PAGE_TABS.map((t) => t.id);
+
 export function TestManagementPage() {
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useQueryTab('overview', VALID_TAB_IDS);
   const [testCases, setTestCases] = useState(INITIAL_TEST_CASES);
   const [suites, setSuites] = useState(INITIAL_TEST_SUITES);
   const [executions, setExecutions] = useState(INITIAL_EXECUTION_HISTORY);
