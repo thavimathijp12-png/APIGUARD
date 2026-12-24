@@ -31,6 +31,7 @@ import {
   simulateMonitoringCheck,
 } from '@/data/monitoringData';
 import { cn } from '@/utils/cn';
+import { useQueryTab } from '@/hooks/useQueryTab';
 import { formatLatency } from '@/utils/formatters';
 
 const TABS = [
@@ -47,8 +48,10 @@ const RANGE_OPTIONS = [
   { value: '30d', label: 'Last 30 days' },
 ];
 
+const VALID_TAB_IDS = ['overview', 'apis', 'history', 'schedules', 'analytics'];
+
 export function MonitoringPage() {
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useQueryTab('overview', VALID_TAB_IDS);
   const [range, setRange] = useState('24h');
 
   const [apis, setApis] = useState(INITIAL_MONITORED_APIS);
