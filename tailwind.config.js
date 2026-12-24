@@ -1,0 +1,78 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      colors: {
+        navy: {
+          950: '#070D1B',
+          900: '#0B132B',
+          850: '#101B38',
+          800: '#162246',
+          700: '#1F305E',
+          600: '#2E437A',
+          500: '#455B96',
+          400: '#6D82B8',
+          300: '#9BAAD3',
+          200: '#C7D0E8',
+          100: '#E5E9F5',
+          50: '#F3F5FB',
+        },
+        violet: {
+          950: '#23104F',
+          900: '#35167A',
+          800: '#491EA8',
+          700: '#5B21B6',
+          600: '#6D28D9',
+          500: '#7C3AED',
+          400: '#9461FB',
+          300: '#B594FC',
+          200: '#D4C2FD',
+          100: '#ECE4FE',
+          50: '#F6F2FF',
+        },
+        silver: {
+          900: '#334155',
+          800: '#475569',
+          700: '#64748B',
+          600: '#7E8BA0',
+          500: '#94A3B8',
+          400: '#AEBACB',
+          300: '#CBD5E1',
+          200: '#E2E8F0',
+          100: '#EEF2F6',
+          50: '#F7F9FC',
+        },
+      },
+      fontFamily: {
+        sans: [
+          'Inter',
+          'system-ui',
+          '-apple-system',
+          'BlinkMacSystemFont',
+          'Segoe UI',
+          'Roboto',
+          'sans-serif',
+        ],
+        mono: [
+          'JetBrains Mono',
+          'ui-monospace',
+          'SFMono-Regular',
+          'Menlo',
+          'monospace',
+        ],
+      },
+      boxShadow: {
+        card: '0 1px 2px rgba(11, 19, 43, 0.04), 0 4px 12px rgba(11, 19, 43, 0.04)',
+        'card-hover': '0 4px 16px rgba(11, 19, 43, 0.08), 0 1px 3px rgba(11, 19, 43, 0.05)',
+        popover: '0 12px 32px rgba(11, 19, 43, 0.14), 0 2px 6px rgba(11, 19, 43, 0.06)',
+        'violet-glow': '0 6px 20px -4px rgba(124, 58, 237, 0.35)',
+      },
+      borderRadius: {
+        card: '14px',
+        control: '10px',
+      },
+    },
+  },
+  plugins: [],
+};
