@@ -10,6 +10,12 @@ export function AppLayout() {
 
   return (
     <div className="flex min-h-screen w-full bg-[#F4F6FB] text-navy-900">
+      <a
+        href="#main-content"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-lg focus:bg-violet-600 focus:px-4 focus:py-2 focus:text-xs focus:font-semibold focus:text-white focus:shadow-lg"
+      >
+        Skip to main content
+      </a>
       <Sidebar />
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -26,7 +32,7 @@ export function AppLayout() {
         </div>
 
         {/* Main Scrollable Content */}
-        <main className="flex-1 px-4 py-5 sm:px-6 lg:px-8">
+        <main id="main-content" tabIndex={-1} className="flex-1 px-4 py-5 sm:px-6 lg:px-8 focus:outline-none">
           <div className="mx-auto max-w-[1440px] space-y-5">
             <Breadcrumbs />
             <Outlet />
@@ -40,7 +46,7 @@ export function AppLayout() {
               <strong className="font-semibold text-navy-900">APIGUARD</strong> · API Quality &
               Monitoring Platform
             </span>
-            <span className="tabular-nums">Phase 1 Frontend Foundation · Mock Data Mode</span>
+            <span className="tabular-nums">Frontend Workspace · Mock Data Mode</span>
           </div>
         </footer>
       </div>
