@@ -1,5 +1,5 @@
-import { ChevronLeft, ChevronRight, Copy, Eye, Pencil, Trash2 } from 'lucide-react';
-import { Button, DataTable } from '@/components/common';
+import { Copy, Eye, Pencil, Trash2 } from 'lucide-react';
+import { DataTable, Pagination } from '@/components/common';
 import { ApiMethodBadge } from './ApiMethodBadge';
 import { EnvironmentBadge } from './EnvironmentBadge';
 import { ApiStatusBadge } from './ApiStatusBadge';
@@ -17,10 +17,6 @@ export function ApiRegistryTable({
   onDeleteApi,
   onCopyUrl,
 }) {
-  const totalPages = Math.max(1, Math.ceil(totalFiltered / pageSize));
-  const startIndex = totalFiltered === 0 ? 0 : (page - 1) * pageSize + 1;
-  const endIndex = Math.min(totalFiltered, page * pageSize);
-
   const columns = [
     {
       key: 'name',
@@ -170,56 +166,14 @@ export function ApiRegistryTable({
         emptyDescription="Try adjusting your search query, clearing active filters, or registering a new API endpoint."
       />
 
-      {/* Pagination Footer */}
-      {totalFiltered > 0 && (
-        <div className="flex flex-col gap-3 border-t border-silver-100 bg-silver-50/60 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="flex items-center gap-3 text-xs text-silver-700">
-            <span className="tabular-nums">
-              Showing{' '}
-              <strong className="font-semibold text-navy-900">
-                {startIndex}–{endIndex}
-              </strong>{' '}
-              of <strong className="font-semibold text-navy-900">{totalFiltered}</strong>
-            </span>
-            <label className="hidden items-center gap-1.5 sm:inline-flex">
-              <span className="text-silver-600">Rows:</span>
-              <select
-                value={pageSize}
-                onChange={(e) => onPageSizeChange(Number(e.target.value))}
-                className="h-7 rounded-md border border-silver-200 bg-white px-2 text-xs font-medium text-navy-900 focus:border-violet-500 focus:outline-none"
-              >
-                <option value={5}>5</option>
-                <option value={8}>8</option>
-                <option value={15}>15</option>
-              </select>
-            </label>
-          </div>
-
-          <div className="flex items-center gap-1.5">
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={ChevronLeft}
-              disabled={page <= 1}
-              onClick={() => onPageChange(page - 1)}
-            >
-              Prev
-            </Button>
-            <span className="px-2.5 text-xs font-medium text-navy-900 tabular-nums">
-              Page {page} of {totalPages}
-            </span>
-            <Button
-              variant="secondary"
-              size="sm"
-              rightIcon={ChevronRight}
-              disabled={page >= totalPages}
-              onClick={() => onPageChange(page + 1)}
-            >
-              Next
-            </Button>
-          </div>
-        </div>
-      )}
+      <Pagination
+        page={page}
+        totalItems={totalFiltered}
+        pageSize={pageSize}
+        onPageChange={onPageChange}
+        onPageSizeChange={onPageSizeChange}
+        itemLabel="endpoints"
+      />
     </div>
   );
 }
