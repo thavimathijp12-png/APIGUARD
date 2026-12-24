@@ -1,4 +1,5 @@
 import { useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, Pencil, RotateCcw, Sparkles, X } from 'lucide-react';
 import { Button, Select } from '@/components/common';
@@ -120,15 +121,23 @@ export function IncidentDetailsDrawer({
                 </div>
                 <div className="flex justify-between gap-2 px-4 py-2.5 bg-silver-50/40">
                   <span className="text-silver-600">Related Monitoring Check</span>
-                  <span className="font-mono font-semibold text-violet-700">
+                  <Link
+                    to="/monitoring?tab=history"
+                    onClick={onClose}
+                    className="font-mono font-semibold text-violet-700 underline-offset-2 hover:underline"
+                  >
                     {incident.relatedCheckId}
-                  </span>
+                  </Link>
                 </div>
                 <div className="flex justify-between gap-2 px-4 py-2.5 bg-white">
                   <span className="text-silver-600">Related Test Execution</span>
-                  <span className="font-mono font-semibold text-violet-700">
+                  <Link
+                    to="/testing?tab=history"
+                    onClick={onClose}
+                    className="font-mono font-semibold text-violet-700 underline-offset-2 hover:underline"
+                  >
                     {incident.relatedExecutionId}
-                  </span>
+                  </Link>
                 </div>
               </div>
 
