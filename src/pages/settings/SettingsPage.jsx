@@ -21,6 +21,7 @@ import {
 } from '@/components/settings';
 import { settingsService } from '@/services';
 import { cn } from '@/utils/cn';
+import { useQueryTab } from '@/hooks/useQueryTab';
 
 const SECTIONS = [
   { id: 'profile', label: 'Profile', icon: User },
@@ -31,8 +32,10 @@ const SECTIONS = [
   { id: 'security', label: 'Security', icon: ShieldCheck },
 ];
 
+const VALID_SECTION_IDS = SECTIONS.map((s) => s.id);
+
 export function SettingsPage() {
-  const [activeSection, setActiveSection] = useState('profile');
+  const [activeSection, setActiveSection] = useQueryTab('profile', VALID_SECTION_IDS, 'section');
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
