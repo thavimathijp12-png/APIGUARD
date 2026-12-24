@@ -1,14 +1,6 @@
 import { useState, useMemo, useCallback } from 'react';
 import { motion } from 'framer-motion';
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-} from 'recharts';
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import {
   BarChart3,
   CalendarClock,
@@ -243,7 +235,11 @@ export function MonitoringPage() {
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
             <span className="truncate">{toast}</span>
           </div>
-          <button type="button" onClick={() => setToast('')} className="shrink-0 font-semibold text-emerald-700 hover:text-emerald-900">
+          <button
+            type="button"
+            onClick={() => setToast('')}
+            className="shrink-0 font-semibold text-emerald-700 hover:text-emerald-900"
+          >
             Dismiss
           </button>
         </div>
@@ -262,13 +258,19 @@ export function MonitoringPage() {
             </span>
           </div>
           <p className="mt-1 text-sm text-silver-700">
-            Track simulated endpoint health, uptime trends, latency percentiles, and monitoring schedules.
+            Track simulated endpoint health, uptime trends, latency percentiles, and monitoring
+            schedules.
           </p>
         </div>
 
         <div className="flex flex-wrap items-center gap-2.5">
           <div className="w-36">
-            <Select aria-label="Time range" value={range} onChange={(e) => setRange(e.target.value)} options={RANGE_OPTIONS} />
+            <Select
+              aria-label="Time range"
+              value={range}
+              onChange={(e) => setRange(e.target.value)}
+              options={RANGE_OPTIONS}
+            />
           </div>
           <Button
             variant="primary"
@@ -288,7 +290,11 @@ export function MonitoringPage() {
       <MonitoringKpiCards apis={apis} />
 
       {/* Module Tabs */}
-      <div role="tablist" aria-label="Monitoring sections" className="flex flex-wrap items-center gap-1.5 border-b border-silver-200">
+      <div
+        role="tablist"
+        aria-label="Monitoring sections"
+        className="flex flex-wrap items-center gap-1.5 border-b border-silver-200"
+      >
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -306,7 +312,9 @@ export function MonitoringPage() {
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
               {tab.label}
-              {active && <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-t-full bg-violet-600" />}
+              {active && (
+                <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-t-full bg-violet-600" />
+              )}
             </button>
           );
         })}
@@ -358,7 +366,9 @@ export function MonitoringPage() {
           schedules={schedules}
           onSaveSchedule={handleSaveSchedule}
           onToggleSchedule={(id) => {
-            setSchedules((prev) => prev.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s)));
+            setSchedules((prev) =>
+              prev.map((s) => (s.id === id ? { ...s, enabled: !s.enabled } : s))
+            );
             showToast('Schedule state updated (simulated).');
           }}
           onDeleteSchedule={(id) => {
@@ -373,50 +383,102 @@ export function MonitoringPage() {
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
             <div className="surface-card p-4">
               <p className="text-xs font-medium text-silver-600">24-Hour Uptime</p>
-              <p className="mt-1.5 text-2xl font-bold text-emerald-700 tabular-nums">{analyticsAvgUptime24h}%</p>
+              <p className="mt-1.5 text-2xl font-bold text-emerald-700 tabular-nums">
+                {analyticsAvgUptime24h}%
+              </p>
             </div>
             <div className="surface-card p-4">
               <p className="text-xs font-medium text-silver-600">7-Day Uptime</p>
-              <p className="mt-1.5 text-2xl font-bold text-emerald-700 tabular-nums">{analyticsAvgUptime7d}%</p>
+              <p className="mt-1.5 text-2xl font-bold text-emerald-700 tabular-nums">
+                {analyticsAvgUptime7d}%
+              </p>
             </div>
             <div className="surface-card p-4">
               <p className="text-xs font-medium text-silver-600">30-Day Uptime</p>
-              <p className="mt-1.5 text-2xl font-bold text-emerald-700 tabular-nums">{analyticsAvgUptime30d}%</p>
+              <p className="mt-1.5 text-2xl font-bold text-emerald-700 tabular-nums">
+                {analyticsAvgUptime30d}%
+              </p>
             </div>
             <div className="surface-card p-4">
               <p className="text-xs font-medium text-silver-600">Avg Response Time</p>
-              <p className="mt-1.5 text-2xl font-bold text-navy-900 tabular-nums">{formatLatency(analyticsAvgLatency)}</p>
+              <p className="mt-1.5 text-2xl font-bold text-navy-900 tabular-nums">
+                {formatLatency(analyticsAvgLatency)}
+              </p>
             </div>
             <div className="surface-card p-4">
               <p className="text-xs font-medium text-silver-600">P95 Response Time</p>
-              <p className="mt-1.5 text-2xl font-bold text-violet-700 tabular-nums">{formatLatency(analyticsP95)}</p>
+              <p className="mt-1.5 text-2xl font-bold text-violet-700 tabular-nums">
+                {formatLatency(analyticsP95)}
+              </p>
             </div>
           </div>
 
           <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-            <ChartCard title="Response Time Distribution" subtitle="Endpoint latency histogram (MOCK DATA)">
+            <ChartCard
+              title="Response Time Distribution"
+              subtitle="Endpoint latency histogram (MOCK DATA)"
+            >
               <div className="h-[250px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={RESPONSE_TIME_DISTRIBUTION} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+                  <BarChart
+                    data={RESPONSE_TIME_DISTRIBUTION}
+                    margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+                  >
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                    <XAxis dataKey="range" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <XAxis
+                      dataKey="range"
+                      tick={{ fill: '#64748B', fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tick={{ fill: '#64748B', fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
                     <Tooltip />
-                    <Bar dataKey="count" name="Endpoints" fill="#7C3AED" radius={[5, 5, 0, 0]} maxBarSize={42} />
+                    <Bar
+                      dataKey="count"
+                      name="Endpoints"
+                      fill="#7C3AED"
+                      radius={[5, 5, 0, 0]}
+                      maxBarSize={42}
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               </div>
             </ChartCard>
 
-            <ChartCard title="Failure Frequency" subtitle="Daily simulated probe failures (Last 7 days)">
+            <ChartCard
+              title="Failure Frequency"
+              subtitle="Daily simulated probe failures (Last 7 days)"
+            >
               <div className="h-[250px] w-full">
                 <ResponsiveContainer width="100%" height="100%">
-                  <BarChart data={FAILURE_FREQUENCY_DATA} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+                  <BarChart
+                    data={FAILURE_FREQUENCY_DATA}
+                    margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+                  >
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                    <XAxis dataKey="label" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <XAxis
+                      dataKey="label"
+                      tick={{ fill: '#64748B', fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tick={{ fill: '#64748B', fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
                     <Tooltip />
-                    <Bar dataKey="failures" name="Failures" fill="#EF4444" radius={[5, 5, 0, 0]} maxBarSize={36} />
+                    <Bar
+                      dataKey="failures"
+                      name="Failures"
+                      fill="#EF4444"
+                      radius={[5, 5, 0, 0]}
+                      maxBarSize={36}
+                    />
                   </BarChart>
                 </ResponsiveContainer>
               </div>

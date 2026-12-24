@@ -27,11 +27,7 @@ const builderSchema = z.object({
 });
 
 export function CustomReportBuilder({ onGenerate }) {
-  const [selectedMetrics, setSelectedMetrics] = useState([
-    'Uptime %',
-    'Avg Latency',
-    'Error Rate',
-  ]);
+  const [selectedMetrics, setSelectedMetrics] = useState(['Uptime %', 'Avg Latency', 'Error Rate']);
   const [metricsError, setMetricsError] = useState('');
 
   const {
@@ -72,15 +68,12 @@ export function CustomReportBuilder({ onGenerate }) {
   };
 
   return (
-    <form
-      onSubmit={handleSubmit(onFormSubmit)}
-      className="surface-card p-6 space-y-5"
-      noValidate
-    >
+    <form onSubmit={handleSubmit(onFormSubmit)} className="surface-card p-6 space-y-5" noValidate>
       <div>
         <h2 className="text-base font-bold text-navy-900">Custom Report Builder</h2>
         <p className="mt-1 text-xs text-silver-700">
-          Configure filters, grouping, chart style, and export format. Generated reports use Phase 8 mock data.
+          Configure filters, grouping, chart style, and export format. Generated reports use Phase 8
+          mock data.
         </p>
       </div>
 

@@ -91,8 +91,9 @@ export function ApiRegistryFilters({
         <div className="flex items-center gap-2 text-silver-700">
           <SlidersHorizontal className="h-3.5 w-3.5 text-silver-500" aria-hidden="true" />
           <span>
-            Showing <strong className="font-semibold text-navy-900 tabular-nums">{resultCount}</strong>{' '}
-            of <strong className="font-semibold text-navy-900 tabular-nums">{totalCount}</strong>{' '}
+            Showing{' '}
+            <strong className="font-semibold text-navy-900 tabular-nums">{resultCount}</strong> of{' '}
+            <strong className="font-semibold text-navy-900 tabular-nums">{totalCount}</strong>{' '}
             registered APIs
           </span>
         </div>

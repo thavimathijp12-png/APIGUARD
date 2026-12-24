@@ -35,7 +35,9 @@ export function EnvironmentBadge({ environment, size = 'sm', dot = true, classNa
         className
       )}
     >
-      {dot && <span className={cn('h-1.5 w-1.5 rounded-full shrink-0', styles.dot)} aria-hidden="true" />}
+      {dot && (
+        <span className={cn('h-1.5 w-1.5 rounded-full shrink-0', styles.dot)} aria-hidden="true" />
+      )}
       {environment}
     </span>
   );

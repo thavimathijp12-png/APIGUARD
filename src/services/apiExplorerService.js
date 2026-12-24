@@ -12,12 +12,10 @@ import apiClient from './apiClient';
  * Do NOT log credentials, tokens, or Authorization headers anywhere here.
  */
 export const apiExplorerService = {
-  executeRequest: (requestPayload) =>
-    apiClient.post('/explorer/execute', requestPayload),
+  executeRequest: (requestPayload) => apiClient.post('/explorer/execute', requestPayload),
   listCollections: () => apiClient.get('/explorer/collections'),
   createCollection: (payload) => apiClient.post('/explorer/collections', payload),
-  renameCollection: (id, payload) =>
-    apiClient.patch(`/explorer/collections/${id}`, payload),
+  renameCollection: (id, payload) => apiClient.patch(`/explorer/collections/${id}`, payload),
   deleteCollection: (id) => apiClient.delete(`/explorer/collections/${id}`),
   saveRequest: (collectionId, payload) =>
     apiClient.post(`/explorer/collections/${collectionId}/requests`, payload),

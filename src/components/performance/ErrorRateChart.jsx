@@ -51,33 +51,72 @@ export function ErrorRateChart({ analytics }) {
 
       {/* Trend & Distribution */}
       <div className="grid grid-cols-1 gap-5 xl:grid-cols-2">
-        <ChartCard title="Error Trends Over Time" subtitle="Simulated 4xx, 5xx, timeout & network errors">
+        <ChartCard
+          title="Error Trends Over Time"
+          subtitle="Simulated 4xx, 5xx, timeout & network errors"
+        >
           <div className="h-[260px] w-full">
             <ResponsiveContainer width="100%" height="100%">
               <BarChart data={analytics.trend} margin={{ top: 8, right: 8, left: -12, bottom: 0 }}>
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                <XAxis dataKey="label" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                <XAxis
+                  dataKey="label"
+                  tick={{ fill: '#64748B', fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                />
                 <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
                 <Tooltip />
                 <Legend wrapperStyle={{ fontSize: 11 }} />
                 <Bar dataKey="err4xx" name="4xx" stackId="a" fill="#F59E0B" />
                 <Bar dataKey="err5xx" name="5xx" stackId="a" fill="#EF4444" />
                 <Bar dataKey="timeouts" name="Timeouts" stackId="a" fill="#7C3AED" />
-                <Bar dataKey="network" name="Network" stackId="a" fill="#0B132B" radius={[4, 4, 0, 0]} />
+                <Bar
+                  dataKey="network"
+                  name="Network"
+                  stackId="a"
+                  fill="#0B132B"
+                  radius={[4, 4, 0, 0]}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
         </ChartCard>
 
-        <ChartCard title="Error Distribution by Status Code" subtitle="Simulated HTTP status code breakdown">
+        <ChartCard
+          title="Error Distribution by Status Code"
+          subtitle="Simulated HTTP status code breakdown"
+        >
           <div className="h-[260px] w-full">
             <ResponsiveContainer width="100%" height="100%">
-              <BarChart data={analytics.byStatusCode} layout="vertical" margin={{ top: 8, right: 16, left: 24, bottom: 0 }}>
+              <BarChart
+                data={analytics.byStatusCode}
+                layout="vertical"
+                margin={{ top: 8, right: 16, left: 24, bottom: 0 }}
+              >
                 <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" horizontal={false} />
-                <XAxis type="number" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
-                <YAxis type="category" dataKey="code" tick={{ fill: '#334155', fontSize: 10 }} axisLine={false} tickLine={false} width={108} />
+                <XAxis
+                  type="number"
+                  tick={{ fill: '#64748B', fontSize: 11 }}
+                  axisLine={false}
+                  tickLine={false}
+                />
+                <YAxis
+                  type="category"
+                  dataKey="code"
+                  tick={{ fill: '#334155', fontSize: 10 }}
+                  axisLine={false}
+                  tickLine={false}
+                  width={108}
+                />
                 <Tooltip />
-                <Bar dataKey="count" name="Count" fill="#EF4444" radius={[0, 4, 4, 0]} maxBarSize={20} />
+                <Bar
+                  dataKey="count"
+                  name="Count"
+                  fill="#EF4444"
+                  radius={[0, 4, 4, 0]}
+                  maxBarSize={20}
+                />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -85,10 +124,16 @@ export function ErrorRateChart({ analytics }) {
       </div>
 
       {/* Most Error-Prone APIs */}
-      <ChartCard title="Most Error-Prone APIs" subtitle="Endpoints ranked by highest simulated error rate">
+      <ChartCard
+        title="Most Error-Prone APIs"
+        subtitle="Endpoints ranked by highest simulated error rate"
+      >
         <div className="space-y-2.5">
           {analytics.errorProneApis.map((api) => (
-            <div key={api.id} className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-silver-200/80 bg-silver-50/60 px-4 py-2.5 text-xs">
+            <div
+              key={api.id}
+              className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-silver-200/80 bg-silver-50/60 px-4 py-2.5 text-xs"
+            >
               <div className="min-w-0">
                 <p className="font-semibold text-navy-900 truncate">{api.name}</p>
                 <p className="font-mono text-[10px] text-silver-600 truncate">{api.endpoint}</p>

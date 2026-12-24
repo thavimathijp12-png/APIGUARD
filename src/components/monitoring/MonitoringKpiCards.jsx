@@ -1,11 +1,4 @@
-import {
-  Activity,
-  AlertOctagon,
-  AlertTriangle,
-  Gauge,
-  Server,
-  ShieldCheck,
-} from 'lucide-react';
+import { Activity, AlertOctagon, AlertTriangle, Gauge, Server, ShieldCheck } from 'lucide-react';
 import { KpiCard } from '@/components/common';
 import { formatLatency } from '@/utils/formatters';
 
@@ -22,7 +15,9 @@ export function MonitoringKpiCards({ apis }) {
   const withLatency = active.filter((a) => a.avgResponseTimeMs > 0);
   const avgLatency =
     withLatency.length > 0
-      ? Math.round(withLatency.reduce((sum, a) => sum + a.avgResponseTimeMs, 0) / withLatency.length)
+      ? Math.round(
+          withLatency.reduce((sum, a) => sum + a.avgResponseTimeMs, 0) / withLatency.length
+        )
       : 0;
 
   return (

@@ -104,7 +104,9 @@ export function IncidentForm({
       description="Record and assign an API disruption or degradation for triage."
       footer={
         <>
-          <Button variant="secondary" size="sm" onClick={onClose}>Cancel</Button>
+          <Button variant="secondary" size="sm" onClick={onClose}>
+            Cancel
+          </Button>
           <Button variant="primary" size="sm" type="submit" form="incident-form">
             {isEditing ? 'Save Changes' : 'Create Incident'}
           </Button>

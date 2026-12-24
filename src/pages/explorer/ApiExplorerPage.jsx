@@ -1,11 +1,6 @@
 import { useState, useCallback, useMemo } from 'react';
 import { motion } from 'framer-motion';
-import {
-  CheckCircle2,
-  Clock,
-  FolderOpen,
-  ShieldCheck,
-} from 'lucide-react';
+import { CheckCircle2, Clock, FolderOpen, ShieldCheck } from 'lucide-react';
 import { Button, Input, Modal, Select } from '@/components/common';
 import {
   RequestBuilder,
@@ -13,11 +8,7 @@ import {
   ResponseViewer,
   SavedCollections,
 } from '@/components/explorer';
-import {
-  buildSimulatedResponse,
-  INITIAL_COLLECTIONS,
-  INITIAL_HISTORY,
-} from '@/data/explorerData';
+import { buildSimulatedResponse, INITIAL_COLLECTIONS, INITIAL_HISTORY } from '@/data/explorerData';
 import { cn } from '@/utils/cn';
 
 const EMPTY_AUTH = {
@@ -38,7 +29,12 @@ const SENSITIVE_HEADER_KEYS = new Set([
 
 function stripSensitiveHeaders(headers = []) {
   return headers.filter(
-    (h) => !SENSITIVE_HEADER_KEYS.has(String(h.key || '').trim().toLowerCase())
+    (h) =>
+      !SENSITIVE_HEADER_KEYS.has(
+        String(h.key || '')
+          .trim()
+          .toLowerCase()
+      )
   );
 }
 
@@ -105,9 +101,7 @@ export function ApiExplorerPage() {
   // Save Request modal
   const [isSaveOpen, setIsSaveOpen] = useState(false);
   const [saveName, setSaveName] = useState('');
-  const [saveCollectionId, setSaveCollectionId] = useState(
-    INITIAL_COLLECTIONS[0]?.id || ''
-  );
+  const [saveCollectionId, setSaveCollectionId] = useState(INITIAL_COLLECTIONS[0]?.id || '');
 
   // Inline feedback toast
   const [toast, setToast] = useState('');
@@ -295,8 +289,7 @@ export function ApiExplorerPage() {
     const trimmedName = saveName.trim();
     if (!trimmedName) return;
 
-    const targetCollectionId =
-      saveCollectionId || collections[0]?.id;
+    const targetCollectionId = saveCollectionId || collections[0]?.id;
 
     if (!targetCollectionId) {
       showToast('Create a collection first before saving a request.');
@@ -320,9 +313,7 @@ export function ApiExplorerPage() {
 
     setCollections((prev) =>
       prev.map((col) =>
-        col.id === targetCollectionId
-          ? { ...col, requests: [newReq, ...col.requests] }
-          : col
+        col.id === targetCollectionId ? { ...col, requests: [newReq, ...col.requests] } : col
       )
     );
 
@@ -345,9 +336,7 @@ export function ApiExplorerPage() {
   };
 
   const handleRenameCollection = (id, name) => {
-    setCollections((prev) =>
-      prev.map((col) => (col.id === id ? { ...col, name } : col))
-    );
+    setCollections((prev) => prev.map((col) => (col.id === id ? { ...col, name } : col)));
     showToast(`Renamed collection to "${name}".`);
   };
 
@@ -368,9 +357,7 @@ export function ApiExplorerPage() {
 
     setCollections(
       withoutSource.map((col) =>
-        col.id === toColId
-          ? { ...col, requests: [movedReq, ...col.requests] }
-          : col
+        col.id === toColId ? { ...col, requests: [movedReq, ...col.requests] } : col
       )
     );
     showToast(`Moved "${movedReq.name}" to new collection.`);
@@ -409,9 +396,7 @@ export function ApiExplorerPage() {
           <h1 className="text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">
             API Explorer
           </h1>
-          <p className="mt-1 text-sm text-silver-700">
-            Build, send and inspect API requests.
-          </p>
+          <p className="mt-1 text-sm text-silver-700">Build, send and inspect API requests.</p>
         </div>
 
         <div className="inline-flex items-center gap-2 rounded-full border border-violet-200 bg-violet-50 px-3 py-1 text-[11px] font-semibold text-violet-800 self-start sm:self-auto">

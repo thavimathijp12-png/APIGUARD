@@ -27,22 +27,38 @@ function formatDate(iso) {
   });
 }
 
-export function ReportPreview({
-  report,
-  isOpen,
-  onClose,
-  onExportCsv,
-  onExportJson,
-  onPrint,
-}) {
+export function ReportPreview({ report, isOpen, onClose, onExportCsv, onExportJson, onPrint }) {
   if (!report) return null;
 
   const columns = [
-    { key: 'endpoint', header: 'Endpoint', render: (r) => <span className="text-xs font-semibold text-navy-900">{r.endpoint}</span> },
-    { key: 'method', header: 'Method', render: (r) => <ApiMethodBadge method={r.method} size="xs" /> },
-    { key: 'uptime', header: 'Uptime', align: 'right', render: (r) => <span className="font-mono text-xs tabular-nums">{r.uptime}</span> },
-    { key: 'avgLatency', header: 'Avg Latency', align: 'right', render: (r) => <span className="font-mono text-xs tabular-nums">{r.avgLatency}</span> },
-    { key: 'errorRate', header: 'Error Rate', align: 'right', render: (r) => <span className="font-mono text-xs tabular-nums">{r.errorRate}</span> },
+    {
+      key: 'endpoint',
+      header: 'Endpoint',
+      render: (r) => <span className="text-xs font-semibold text-navy-900">{r.endpoint}</span>,
+    },
+    {
+      key: 'method',
+      header: 'Method',
+      render: (r) => <ApiMethodBadge method={r.method} size="xs" />,
+    },
+    {
+      key: 'uptime',
+      header: 'Uptime',
+      align: 'right',
+      render: (r) => <span className="font-mono text-xs tabular-nums">{r.uptime}</span>,
+    },
+    {
+      key: 'avgLatency',
+      header: 'Avg Latency',
+      align: 'right',
+      render: (r) => <span className="font-mono text-xs tabular-nums">{r.avgLatency}</span>,
+    },
+    {
+      key: 'errorRate',
+      header: 'Error Rate',
+      align: 'right',
+      render: (r) => <span className="font-mono text-xs tabular-nums">{r.errorRate}</span>,
+    },
     { key: 'status', header: 'Status', render: (r) => <StatusBadge status={r.status} size="xs" /> },
   ];
 
@@ -59,10 +75,20 @@ export function ReportPreview({
             Print / Save PDF
           </Button>
           <div className="flex flex-wrap items-center gap-2">
-            <Button variant="secondary" size="sm" leftIcon={Download} onClick={() => onExportCsv(report)}>
+            <Button
+              variant="secondary"
+              size="sm"
+              leftIcon={Download}
+              onClick={() => onExportCsv(report)}
+            >
               Export CSV
             </Button>
-            <Button variant="primary" size="sm" leftIcon={Download} onClick={() => onExportJson(report)}>
+            <Button
+              variant="primary"
+              size="sm"
+              leftIcon={Download}
+              onClick={() => onExportJson(report)}
+            >
               Export JSON
             </Button>
           </div>
@@ -95,7 +121,9 @@ export function ReportPreview({
           </div>
           <div>
             <p className="text-[10px] font-semibold uppercase text-silver-500">Format</p>
-            <div className="mt-0.5"><ReportFormatBadge format={report.format} size="xs" /></div>
+            <div className="mt-0.5">
+              <ReportFormatBadge format={report.format} size="xs" />
+            </div>
           </div>
         </div>
 
@@ -111,11 +139,15 @@ export function ReportPreview({
         <div className="grid grid-cols-2 gap-3 sm:grid-cols-3">
           <div className="rounded-xl border border-silver-200 bg-white p-3">
             <p className="text-[10px] text-silver-600">Endpoints Included</p>
-            <p className="mt-1 text-lg font-bold text-navy-900 tabular-nums">{report.rows?.length ?? 0}</p>
+            <p className="mt-1 text-lg font-bold text-navy-900 tabular-nums">
+              {report.rows?.length ?? 0}
+            </p>
           </div>
           <div className="rounded-xl border border-silver-200 bg-white p-3">
             <p className="text-[10px] text-silver-600">Selected Metrics</p>
-            <p className="mt-1 text-lg font-bold text-violet-700 tabular-nums">{report.metrics?.length ?? 0}</p>
+            <p className="mt-1 text-lg font-bold text-violet-700 tabular-nums">
+              {report.metrics?.length ?? 0}
+            </p>
           </div>
           <div className="rounded-xl border border-silver-200 bg-white p-3 col-span-2 sm:col-span-1">
             <p className="text-[10px] text-silver-600">Workspace</p>
@@ -130,18 +162,42 @@ export function ReportPreview({
             <div className="h-[190px] w-full">
               <ResponsiveContainer width="100%" height="100%">
                 {report.chartType === 'line' ? (
-                  <LineChart data={report.chartData} margin={{ top: 6, right: 10, left: -16, bottom: 0 }}>
+                  <LineChart
+                    data={report.chartData}
+                    margin={{ top: 6, right: 10, left: -16, bottom: 0 }}
+                  >
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                    <XAxis dataKey="label" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <XAxis
+                      dataKey="label"
+                      tick={{ fill: '#64748B', fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tick={{ fill: '#64748B', fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
                     <Tooltip />
                     <Line type="monotone" dataKey="value" stroke="#7C3AED" strokeWidth={2.2} />
                   </LineChart>
                 ) : (
-                  <BarChart data={report.chartData} margin={{ top: 6, right: 10, left: -16, bottom: 0 }}>
+                  <BarChart
+                    data={report.chartData}
+                    margin={{ top: 6, right: 10, left: -16, bottom: 0 }}
+                  >
                     <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                    <XAxis dataKey="label" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
-                    <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                    <XAxis
+                      dataKey="label"
+                      tick={{ fill: '#64748B', fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
+                    <YAxis
+                      tick={{ fill: '#64748B', fontSize: 11 }}
+                      axisLine={false}
+                      tickLine={false}
+                    />
                     <Tooltip />
                     <Bar dataKey="value" fill="#7C3AED" radius={[5, 5, 0, 0]} maxBarSize={36} />
                   </BarChart>

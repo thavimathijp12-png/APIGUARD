@@ -19,7 +19,8 @@ export function AppearanceSettings({ initialData, onSave }) {
       <div>
         <h2 className="text-base font-bold text-navy-900">Appearance Settings</h2>
         <p className="mt-1 text-xs text-silver-700">
-          Preview theme and density preferences before applying. Harmless display preferences are persisted in localStorage.
+          Preview theme and density preferences before applying. Harmless display preferences are
+          persisted in localStorage.
         </p>
       </div>
 
@@ -79,10 +80,20 @@ export function AppearanceSettings({ initialData, onSave }) {
             : 'border-silver-200 bg-silver-50 text-navy-900'
         )}
       >
-        <p className="text-[10px] font-semibold uppercase tracking-wider opacity-70">Live Preview</p>
-        <div className={cn('mt-2 flex items-center justify-between rounded-lg border', draft.density === 'compact' ? 'p-2' : 'p-3.5', draft.theme === 'dark' ? 'border-navy-800 bg-navy-900' : 'border-silver-200 bg-white')}>
+        <p className="text-[10px] font-semibold uppercase tracking-wider opacity-70">
+          Live Preview
+        </p>
+        <div
+          className={cn(
+            'mt-2 flex items-center justify-between rounded-lg border',
+            draft.density === 'compact' ? 'p-2' : 'p-3.5',
+            draft.theme === 'dark' ? 'border-navy-800 bg-navy-900' : 'border-silver-200 bg-white'
+          )}
+        >
           <span className="text-xs font-semibold">APIGUARD Surface Card</span>
-          <span className="rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-semibold text-white">Active</span>
+          <span className="rounded-full bg-violet-600 px-2 py-0.5 text-[10px] font-semibold text-white">
+            Active
+          </span>
         </div>
       </div>
 

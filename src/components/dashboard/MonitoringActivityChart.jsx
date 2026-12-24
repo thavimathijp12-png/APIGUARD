@@ -1,12 +1,4 @@
-import {
-  ResponsiveContainer,
-  BarChart,
-  Bar,
-  XAxis,
-  YAxis,
-  CartesianGrid,
-  Tooltip,
-} from 'recharts';
+import { ResponsiveContainer, BarChart, Bar, XAxis, YAxis, CartesianGrid, Tooltip } from 'recharts';
 import { ChartCard } from '@/components/common';
 
 function CustomTooltip({ active, payload, label }) {
@@ -19,10 +11,7 @@ function CustomTooltip({ active, payload, label }) {
         {payload.map((entry) => (
           <div key={entry.dataKey} className="flex items-center justify-between gap-4">
             <span className="flex items-center gap-1.5 text-silver-700">
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: entry.color }}
-              />
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: entry.color }} />
               {entry.name}
             </span>
             <span className="font-semibold text-navy-900 tabular-nums">
@@ -68,15 +57,29 @@ export function MonitoringActivityChart({ data, rangeLabel }) {
               tickLine={false}
               dy={8}
             />
-            <YAxis
-              tick={{ fill: '#64748B', fontSize: 11 }}
-              axisLine={false}
-              tickLine={false}
-            />
+            <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
             <Tooltip content={<CustomTooltip />} cursor={{ fill: '#F1F5F9' }} />
-            <Bar dataKey="successful" name="Successful" fill="#162246" radius={[5, 5, 0, 0]} maxBarSize={32} />
-            <Bar dataKey="warnings" name="Warnings" fill="#F59E0B" radius={[5, 5, 0, 0]} maxBarSize={16} />
-            <Bar dataKey="failed" name="Failed" fill="#EF4444" radius={[5, 5, 0, 0]} maxBarSize={16} />
+            <Bar
+              dataKey="successful"
+              name="Successful"
+              fill="#162246"
+              radius={[5, 5, 0, 0]}
+              maxBarSize={32}
+            />
+            <Bar
+              dataKey="warnings"
+              name="Warnings"
+              fill="#F59E0B"
+              radius={[5, 5, 0, 0]}
+              maxBarSize={16}
+            />
+            <Bar
+              dataKey="failed"
+              name="Failed"
+              fill="#EF4444"
+              radius={[5, 5, 0, 0]}
+              maxBarSize={16}
+            />
           </BarChart>
         </ResponsiveContainer>
       </div>

@@ -98,13 +98,37 @@ export function TestManagementOverview({
           >
             <div className="h-[250px] w-full">
               <ResponsiveContainer width="100%" height="100%">
-                <BarChart data={EXECUTION_TREND_DATA} margin={{ top: 8, right: 8, left: -16, bottom: 0 }}>
+                <BarChart
+                  data={EXECUTION_TREND_DATA}
+                  margin={{ top: 8, right: 8, left: -16, bottom: 0 }}
+                >
                   <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-                  <XAxis dataKey="label" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
-                  <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
+                  <XAxis
+                    dataKey="label"
+                    tick={{ fill: '#64748B', fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
+                  <YAxis
+                    tick={{ fill: '#64748B', fontSize: 11 }}
+                    axisLine={false}
+                    tickLine={false}
+                  />
                   <Tooltip content={<TrendTooltip />} cursor={{ fill: '#F1F5F9' }} />
-                  <Bar dataKey="passed" name="Passed" fill="#10B981" radius={[5, 5, 0, 0]} maxBarSize={28} />
-                  <Bar dataKey="failed" name="Failed" fill="#EF4444" radius={[5, 5, 0, 0]} maxBarSize={20} />
+                  <Bar
+                    dataKey="passed"
+                    name="Passed"
+                    fill="#10B981"
+                    radius={[5, 5, 0, 0]}
+                    maxBarSize={28}
+                  />
+                  <Bar
+                    dataKey="failed"
+                    name="Failed"
+                    fill="#EF4444"
+                    radius={[5, 5, 0, 0]}
+                    maxBarSize={20}
+                  />
                 </BarChart>
               </ResponsiveContainer>
             </div>
@@ -143,7 +167,10 @@ export function TestManagementOverview({
               {pieData.map((item) => (
                 <div key={item.name} className="flex items-center justify-between">
                   <span className="flex items-center gap-2 text-navy-900">
-                    <span className="h-2.5 w-2.5 rounded-full" style={{ backgroundColor: item.color }} />
+                    <span
+                      className="h-2.5 w-2.5 rounded-full"
+                      style={{ backgroundColor: item.color }}
+                    />
                     {item.name}
                   </span>
                   <span className="font-semibold text-navy-900 tabular-nums">{item.value}</span>
@@ -176,7 +203,9 @@ export function TestManagementOverview({
                 className="w-full rounded-xl border border-silver-200/80 bg-white p-3 text-left transition-colors hover:border-violet-300 hover:bg-violet-50/40"
               >
                 <div className="flex items-center justify-between gap-2">
-                  <span className="font-mono text-[11px] font-semibold text-navy-700">{exe.id}</span>
+                  <span className="font-mono text-[11px] font-semibold text-navy-700">
+                    {exe.id}
+                  </span>
                   <TestResultBadge result={exe.result} size="xs" />
                 </div>
                 <p className="mt-1 truncate text-xs font-semibold text-navy-900">{exe.testName}</p>

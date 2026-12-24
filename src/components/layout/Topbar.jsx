@@ -128,10 +128,7 @@ export function Topbar() {
       </div>
 
       {/* Center: Global Search */}
-      <div
-        ref={searchWrapperRef}
-        className="hidden md:block flex-1 max-w-md mx-2"
-      >
+      <div ref={searchWrapperRef} className="hidden md:block flex-1 max-w-md mx-2">
         <SearchInput
           value={globalSearch}
           onChange={setGlobalSearch}
@@ -208,9 +205,7 @@ export function Topbar() {
                         >
                           {item.title}
                         </p>
-                        <span className="shrink-0 text-[10px] text-silver-500">
-                          {item.time}
-                        </span>
+                        <span className="shrink-0 text-[10px] text-silver-500">{item.time}</span>
                       </div>
                       <p className="mt-1 text-[11px] leading-relaxed text-silver-600">
                         {item.description}
@@ -252,7 +247,10 @@ export function Topbar() {
                   {user.role}
                 </div>
               </div>
-              <ChevronDown className="hidden h-3.5 w-3.5 text-silver-500 sm:block" aria-hidden="true" />
+              <ChevronDown
+                className="hidden h-3.5 w-3.5 text-silver-500 sm:block"
+                aria-hidden="true"
+              />
             </div>
           }
         >

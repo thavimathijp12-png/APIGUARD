@@ -85,9 +85,20 @@ export function SettingsPage() {
       className="space-y-5"
     >
       {toast && (
-        <div role="status" className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-900 shadow-sm">
-          <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600" /> {toast}</span>
-          <button type="button" onClick={() => setToast('')} className="font-semibold text-emerald-700 hover:text-emerald-900">Dismiss</button>
+        <div
+          role="status"
+          className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-900 shadow-sm"
+        >
+          <span className="flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 text-emerald-600" /> {toast}
+          </span>
+          <button
+            type="button"
+            onClick={() => setToast('')}
+            className="font-semibold text-emerald-700 hover:text-emerald-900"
+          >
+            Dismiss
+          </button>
         </div>
       )}
 
@@ -99,18 +110,28 @@ export function SettingsPage() {
           </span>
         </div>
         <p className="mt-1 text-sm text-silver-700">
-          Manage your profile, workspace defaults, appearance preferences, notifications, and security overview.
+          Manage your profile, workspace defaults, appearance preferences, notifications, and
+          security overview.
         </p>
       </div>
 
       {errorMessage ? (
-        <ErrorState title="Unable to load settings" description={errorMessage} onRetry={loadSettings} />
+        <ErrorState
+          title="Unable to load settings"
+          description={errorMessage}
+          onRetry={loadSettings}
+        />
       ) : isLoading ? (
-        <div className="surface-card"><TableSkeleton rows={5} /></div>
+        <div className="surface-card">
+          <TableSkeleton rows={5} />
+        </div>
       ) : (
         <div className="grid grid-cols-1 gap-5 lg:grid-cols-12 items-start">
           {/* Left Settings Navigation */}
-          <nav aria-label="Settings sections" className="surface-card p-2 lg:col-span-3 flex flex-row gap-1 overflow-x-auto lg:flex-col custom-scrollbar">
+          <nav
+            aria-label="Settings sections"
+            className="surface-card p-2 lg:col-span-3 flex flex-row gap-1 overflow-x-auto lg:flex-col custom-scrollbar"
+          >
             {SECTIONS.map((sec) => {
               const Icon = sec.icon;
               const active = activeSection === sec.id;

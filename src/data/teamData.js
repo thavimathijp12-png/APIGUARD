@@ -6,11 +6,7 @@
 
 export const TEAM_ROLES = ['Admin', 'Team Lead', 'Developer', 'Tester', 'Viewer'];
 
-export const TEAM_WORKSPACES = [
-  'Core Banking APIs',
-  'Payments & Checkout',
-  'Platform Staging',
-];
+export const TEAM_WORKSPACES = ['Core Banking APIs', 'Payments & Checkout', 'Platform Staging'];
 
 export const PERMISSION_MODULES = [
   'Dashboard',
@@ -199,9 +195,39 @@ export const TEAM_ACTIVITY_CHART_DATA = [
 ];
 
 export const INITIAL_TEAM_ACTIVITY = [
-  { id: 'ta-1', type: 'invited', actor: 'Thavisha Perera', message: 'Invited isha.karunaratne@example.internal as Developer.', timestamp: '2026-12-23T12:00:00Z' },
-  { id: 'ta-2', type: 'invited', actor: 'Amaya Senanayake', message: 'Invited mahesh.ratnayake@example.internal as Tester.', timestamp: '2026-12-22T09:30:00Z' },
-  { id: 'ta-3', type: 'status', actor: 'Kasun Fernando', message: 'Deactivated Sanduni De Silva in Platform Staging.', timestamp: '2026-12-12T16:10:00Z' },
-  { id: 'ta-4', type: 'role', actor: 'Thavisha Perera', message: 'Changed Dinithi Jayawardena role to Team Lead.', timestamp: '2026-12-08T10:45:00Z' },
-  { id: 'ta-5', type: 'added', actor: 'Kasun Fernando', message: 'Added Chathura Bandara as Viewer in Core Banking APIs.', timestamp: '2026-09-01T10:00:00Z' },
+  {
+    id: 'ta-1',
+    type: 'invited',
+    actor: 'Thavisha Perera',
+    message: 'Invited isha.karunaratne@example.internal as Developer.',
+    timestamp: '2026-12-23T12:00:00Z',
+  },
+  {
+    id: 'ta-2',
+    type: 'invited',
+    actor: 'Amaya Senanayake',
+    message: 'Invited mahesh.ratnayake@example.internal as Tester.',
+    timestamp: '2026-12-22T09:30:00Z',
+  },
+  {
+    id: 'ta-3',
+    type: 'status',
+    actor: 'Kasun Fernando',
+    message: 'Deactivated Sanduni De Silva in Platform Staging.',
+    timestamp: '2026-12-12T16:10:00Z',
+  },
+  {
+    id: 'ta-4',
+    type: 'role',
+    actor: 'Thavisha Perera',
+    message: 'Changed Dinithi Jayawardena role to Team Lead.',
+    timestamp: '2026-12-08T10:45:00Z',
+  },
+  {
+    id: 'ta-5',
+    type: 'added',
+    actor: 'Kasun Fernando',
+    message: 'Added Chathura Bandara as Viewer in Core Banking APIs.',
+    timestamp: '2026-09-01T10:00:00Z',
+  },
 ];

@@ -78,13 +78,13 @@ export function DropdownItem({ icon: Icon, children, onClick, danger = false, cl
       onClick={onClick}
       className={cn(
         'flex w-full items-center gap-2.5 rounded-lg px-3 py-2 text-left text-xs font-medium transition-colors',
-        danger
-          ? 'text-rose-600 hover:bg-rose-50'
-          : 'text-navy-900 hover:bg-silver-100',
+        danger ? 'text-rose-600 hover:bg-rose-50' : 'text-navy-900 hover:bg-silver-100',
         className
       )}
     >
-      {Icon && <Icon className={cn('h-4 w-4 shrink-0', danger ? 'text-rose-500' : 'text-silver-600')} />}
+      {Icon && (
+        <Icon className={cn('h-4 w-4 shrink-0', danger ? 'text-rose-500' : 'text-silver-600')} />
+      )}
       <span className="truncate">{children}</span>
     </button>
   );

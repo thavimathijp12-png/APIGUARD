@@ -1,11 +1,4 @@
-import {
-  ChevronLeft,
-  ChevronRight,
-  Copy,
-  Eye,
-  Pencil,
-  Trash2,
-} from 'lucide-react';
+import { ChevronLeft, ChevronRight, Copy, Eye, Pencil, Trash2 } from 'lucide-react';
 import { Button, DataTable } from '@/components/common';
 import { ApiMethodBadge } from './ApiMethodBadge';
 import { EnvironmentBadge } from './EnvironmentBadge';
@@ -36,9 +29,7 @@ export function ApiRegistryTable({
       render: (row) => (
         <div className="min-w-[190px] max-w-[260px]">
           <div className="flex items-center gap-2">
-            <span className="truncate text-xs font-semibold text-navy-900">
-              {row.name}
-            </span>
+            <span className="truncate text-xs font-semibold text-navy-900">{row.name}</span>
           </div>
           {row.tags?.length > 0 && (
             <div className="mt-1 flex flex-wrap items-center gap-1">
@@ -51,9 +42,7 @@ export function ApiRegistryTable({
                 </span>
               ))}
               {row.tags.length > 2 && (
-                <span className="text-[10px] text-silver-500">
-                  +{row.tags.length - 2}
-                </span>
+                <span className="text-[10px] text-silver-500">+{row.tags.length - 2}</span>
               )}
             </div>
           )}
@@ -71,7 +60,10 @@ export function ApiRegistryTable({
       header: 'Endpoint URL',
       sortable: true,
       render: (row) => (
-        <div className="max-w-[250px] truncate font-mono text-[11px] text-silver-800" title={row.url}>
+        <div
+          className="max-w-[250px] truncate font-mono text-[11px] text-silver-800"
+          title={row.url}
+        >
           {row.url}
         </div>
       ),
@@ -81,9 +73,7 @@ export function ApiRegistryTable({
       header: 'Project',
       sortable: true,
       render: (row) => (
-        <span className="text-xs font-medium text-navy-800 whitespace-nowrap">
-          {row.project}
-        </span>
+        <span className="text-xs font-medium text-navy-800 whitespace-nowrap">{row.project}</span>
       ),
     },
     {
@@ -185,7 +175,10 @@ export function ApiRegistryTable({
         <div className="flex flex-col gap-3 border-t border-silver-100 bg-silver-50/60 px-5 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-center gap-3 text-xs text-silver-700">
             <span className="tabular-nums">
-              Showing <strong className="font-semibold text-navy-900">{startIndex}–{endIndex}</strong>{' '}
+              Showing{' '}
+              <strong className="font-semibold text-navy-900">
+                {startIndex}–{endIndex}
+              </strong>{' '}
               of <strong className="font-semibold text-navy-900">{totalFiltered}</strong>
             </span>
             <label className="hidden items-center gap-1.5 sm:inline-flex">

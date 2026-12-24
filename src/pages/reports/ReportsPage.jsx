@@ -20,11 +20,7 @@ import {
   ReportTemplates,
   ScheduledReports,
 } from '@/components/reports';
-import {
-  exportReportAsCsv,
-  exportReportAsJson,
-  reportService,
-} from '@/services';
+import { exportReportAsCsv, exportReportAsJson, reportService } from '@/services';
 import { cn } from '@/utils/cn';
 
 const TABS = [
@@ -145,9 +141,30 @@ export function ReportsPage() {
       metrics: tpl.metrics,
       summary: tpl.description,
       rows: [
-        { endpoint: 'Get Account Balance Summary', method: 'GET', uptime: '99.96%', avgLatency: '92 ms', errorRate: '0.18%', status: 'Healthy' },
-        { endpoint: 'Capture Payment Authorization', method: 'POST', uptime: '97.40%', avgLatency: '684 ms', errorRate: '4.80%', status: 'Critical' },
-        { endpoint: 'Issue OAuth2 Access Token', method: 'POST', uptime: '99.94%', avgLatency: '118 ms', errorRate: '0.24%', status: 'Healthy' },
+        {
+          endpoint: 'Get Account Balance Summary',
+          method: 'GET',
+          uptime: '99.96%',
+          avgLatency: '92 ms',
+          errorRate: '0.18%',
+          status: 'Healthy',
+        },
+        {
+          endpoint: 'Capture Payment Authorization',
+          method: 'POST',
+          uptime: '97.40%',
+          avgLatency: '684 ms',
+          errorRate: '4.80%',
+          status: 'Critical',
+        },
+        {
+          endpoint: 'Issue OAuth2 Access Token',
+          method: 'POST',
+          uptime: '99.94%',
+          avgLatency: '118 ms',
+          errorRate: '0.24%',
+          status: 'Healthy',
+        },
       ],
       chartData: [
         { label: 'Mon', value: 142 },
@@ -189,7 +206,11 @@ export function ReportsPage() {
             <CheckCircle2 className="h-4 w-4 shrink-0 text-emerald-600" />
             <span className="truncate">{toast}</span>
           </div>
-          <button type="button" onClick={() => setToast('')} className="shrink-0 font-semibold text-emerald-700 hover:text-emerald-900">
+          <button
+            type="button"
+            onClick={() => setToast('')}
+            className="shrink-0 font-semibold text-emerald-700 hover:text-emerald-900"
+          >
             Dismiss
           </button>
         </div>
@@ -208,7 +229,8 @@ export function ReportsPage() {
             </span>
           </div>
           <p className="mt-1 text-sm text-silver-700">
-            Generate executive summaries, export CSV/JSON snapshots, print layouts, and manage mock report schedules.
+            Generate executive summaries, export CSV/JSON snapshots, print layouts, and manage mock
+            report schedules.
           </p>
         </div>
       </div>
@@ -216,14 +238,20 @@ export function ReportsPage() {
       {/* KPIs */}
       {isLoading ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
-          {Array.from({ length: 5 }).map((_, i) => <KpiCardSkeleton key={i} />)}
+          {Array.from({ length: 5 }).map((_, i) => (
+            <KpiCardSkeleton key={i} />
+          ))}
         </div>
       ) : (
         <ReportKpiCards overview={overview} />
       )}
 
       {/* Tabs */}
-      <div role="tablist" aria-label="Reports sections" className="flex flex-wrap items-center gap-1.5 border-b border-silver-200">
+      <div
+        role="tablist"
+        aria-label="Reports sections"
+        className="flex flex-wrap items-center gap-1.5 border-b border-silver-200"
+      >
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -241,7 +269,9 @@ export function ReportsPage() {
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
               {tab.label}
-              {active && <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-t-full bg-violet-600" />}
+              {active && (
+                <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-t-full bg-violet-600" />
+              )}
             </button>
           );
         })}
@@ -249,9 +279,15 @@ export function ReportsPage() {
 
       {/* Content */}
       {errorMessage ? (
-        <ErrorState title="Unable to load reports" description={errorMessage} onRetry={refreshData} />
+        <ErrorState
+          title="Unable to load reports"
+          description={errorMessage}
+          onRetry={refreshData}
+        />
       ) : isLoading ? (
-        <div className="surface-card"><TableSkeleton rows={5} /></div>
+        <div className="surface-card">
+          <TableSkeleton rows={5} />
+        </div>
       ) : (
         <>
           {activeTab === 'overview' && (
@@ -343,7 +379,11 @@ export function ReportsPage() {
         onClose={() => setDeletingReport(null)}
         onConfirm={handleDeleteReport}
         title="Delete report?"
-        description={deletingReport ? `Remove "${deletingReport.name}" (${deletingReport.id}) from report history?` : ''}
+        description={
+          deletingReport
+            ? `Remove "${deletingReport.name}" (${deletingReport.id}) from report history?`
+            : ''
+        }
         confirmLabel="Delete Report"
       />
     </motion.div>

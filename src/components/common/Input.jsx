@@ -22,10 +22,7 @@ export const Input = forwardRef(function Input(
   return (
     <div className={cn('w-full', className)}>
       {label && (
-        <label
-          htmlFor={inputId}
-          className="mb-1.5 block text-xs font-medium text-navy-900"
-        >
+        <label htmlFor={inputId} className="mb-1.5 block text-xs font-medium text-navy-900">
           {label}
           {required && <span className="ml-0.5 text-rose-500">*</span>}
         </label>
@@ -48,14 +45,14 @@ export const Input = forwardRef(function Input(
             'disabled:bg-silver-100 disabled:text-silver-500 disabled:cursor-not-allowed',
             LeftIcon && 'pl-9',
             rightElement && 'pr-9',
-            error ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20' : 'border-silver-200 hover:border-silver-300',
+            error
+              ? 'border-rose-400 focus:border-rose-500 focus:ring-rose-500/20'
+              : 'border-silver-200 hover:border-silver-300',
             inputClassName
           )}
           {...props}
         />
-        {rightElement && (
-          <div className="absolute right-2.5 flex items-center">{rightElement}</div>
-        )}
+        {rightElement && <div className="absolute right-2.5 flex items-center">{rightElement}</div>}
       </div>
       {error ? (
         <p id={`${inputId}-error`} className="mt-1 text-xs text-rose-600">

@@ -1,14 +1,13 @@
 import { useState, useEffect, useMemo, useCallback } from 'react';
 import { motion } from 'framer-motion';
+import { AlertTriangle, BarChart3, CheckCircle2, LayoutGrid, Plus, Sparkles } from 'lucide-react';
 import {
-  AlertTriangle,
-  BarChart3,
-  CheckCircle2,
-  LayoutGrid,
-  Plus,
-  Sparkles,
-} from 'lucide-react';
-import { Button, ConfirmDialog, ErrorState, KpiCardSkeleton, TableSkeleton } from '@/components/common';
+  Button,
+  ConfirmDialog,
+  ErrorState,
+  KpiCardSkeleton,
+  TableSkeleton,
+} from '@/components/common';
 import {
   IncidentAnalytics,
   IncidentDetailsDrawer,
@@ -214,7 +213,8 @@ export function IncidentsPage() {
             </span>
           </div>
           <p className="mt-1 text-sm text-silver-700">
-            Triage, assign, collaborate on, and resolve simulated API incidents with full timeline visibility.
+            Triage, assign, collaborate on, and resolve simulated API incidents with full timeline
+            visibility.
           </p>
         </div>
 
@@ -234,14 +234,20 @@ export function IncidentsPage() {
       {/* KPI Summary Cards */}
       {isLoading ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          {Array.from({ length: 6 }).map((_, i) => <KpiCardSkeleton key={i} />)}
+          {Array.from({ length: 6 }).map((_, i) => (
+            <KpiCardSkeleton key={i} />
+          ))}
         </div>
       ) : (
         <IncidentKpiCards incidents={incidents} />
       )}
 
       {/* Tabs */}
-      <div role="tablist" aria-label="Incident Management tabs" className="flex flex-wrap items-center gap-1.5 border-b border-silver-200">
+      <div
+        role="tablist"
+        aria-label="Incident Management tabs"
+        className="flex flex-wrap items-center gap-1.5 border-b border-silver-200"
+      >
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -259,7 +265,9 @@ export function IncidentsPage() {
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
               {tab.label}
-              {active && <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-t-full bg-violet-600" />}
+              {active && (
+                <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-t-full bg-violet-600" />
+              )}
             </button>
           );
         })}
@@ -267,9 +275,15 @@ export function IncidentsPage() {
 
       {/* Error / Loading / Content */}
       {errorMessage ? (
-        <ErrorState title="Unable to load incidents" description={errorMessage} onRetry={loadIncidents} />
+        <ErrorState
+          title="Unable to load incidents"
+          description={errorMessage}
+          onRetry={loadIncidents}
+        />
       ) : isLoading ? (
-        <div className="surface-card"><TableSkeleton rows={5} /></div>
+        <div className="surface-card">
+          <TableSkeleton rows={5} />
+        </div>
       ) : (
         <>
           {activeTab === 'overview' && (
@@ -363,9 +377,7 @@ export function IncidentsPage() {
         variant="primary"
         title="Resolve this incident?"
         description={
-          pendingResolve
-            ? `Mark ${pendingResolve.id} ("${pendingResolve.title}") as Resolved?`
-            : ''
+          pendingResolve ? `Mark ${pendingResolve.id} ("${pendingResolve.title}") as Resolved?` : ''
         }
         confirmLabel="Yes, resolve"
       />

@@ -161,13 +161,26 @@ export function TestExecutionHistory({ executions, onSelectExecution }) {
         {filtered.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-100 bg-silver-50/60 px-5 py-3 text-xs">
             <span className="text-silver-700 tabular-nums">
-              Page <strong className="text-navy-900">{page}</strong> of {totalPages} · {filtered.length} records
+              Page <strong className="text-navy-900">{page}</strong> of {totalPages} ·{' '}
+              {filtered.length} records
             </span>
             <div className="flex items-center gap-1.5">
-              <Button variant="secondary" size="sm" leftIcon={ChevronLeft} disabled={page <= 1} onClick={() => setPage(page - 1)}>
+              <Button
+                variant="secondary"
+                size="sm"
+                leftIcon={ChevronLeft}
+                disabled={page <= 1}
+                onClick={() => setPage(page - 1)}
+              >
                 Prev
               </Button>
-              <Button variant="secondary" size="sm" rightIcon={ChevronRight} disabled={page >= totalPages} onClick={() => setPage(page + 1)}>
+              <Button
+                variant="secondary"
+                size="sm"
+                rightIcon={ChevronRight}
+                disabled={page >= totalPages}
+                onClick={() => setPage(page + 1)}
+              >
                 Next
               </Button>
             </div>

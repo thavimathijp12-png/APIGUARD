@@ -16,7 +16,9 @@ export function ApiMethodBadge({ method, size = 'sm', className }) {
     <span
       className={cn(
         'inline-flex items-center justify-center rounded-md border font-mono font-semibold uppercase tracking-wide whitespace-nowrap',
-        size === 'xs' ? 'min-w-[50px] px-1.5 py-0.5 text-[10px]' : 'min-w-[58px] px-2 py-0.5 text-[11px]',
+        size === 'xs'
+          ? 'min-w-[50px] px-1.5 py-0.5 text-[10px]'
+          : 'min-w-[58px] px-2 py-0.5 text-[11px]',
         styles,
         className
       )}

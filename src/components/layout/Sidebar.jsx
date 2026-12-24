@@ -148,9 +148,7 @@ function SidebarContent({ collapsed, onNavigate, showClose = false, onClose }) {
                 Phase 1
               </span>
             </div>
-            <p className="mt-1.5 truncate text-xs font-medium text-white">
-              {activeWorkspace.name}
-            </p>
+            <p className="mt-1.5 truncate text-xs font-medium text-white">{activeWorkspace.name}</p>
             <p className="mt-0.5 text-[11px] text-silver-400">
               {activeWorkspace.apiCount} APIs · {activeWorkspace.region}
             </p>

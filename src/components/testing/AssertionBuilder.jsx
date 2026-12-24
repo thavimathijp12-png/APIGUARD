@@ -169,7 +169,9 @@ export function AssertionBuilder({ assertions = [], onChange }) {
                       aria-label="Edit assertion operator"
                     >
                       {ASSERTION_OPERATORS.map((op) => (
-                        <option key={op} value={op}>{op}</option>
+                        <option key={op} value={op}>
+                          {op}
+                        </option>
                       ))}
                     </select>
                     {needsExpectedValue(editOperator) && (

@@ -21,17 +21,14 @@ const testCaseSchema = z.object({
     .string()
     .trim()
     .min(1, 'API endpoint URL is required.')
-    .refine(
-      (val) => {
-        try {
-          const parsed = new URL(val);
-          return parsed.protocol === 'http:' || parsed.protocol === 'https:';
-        } catch {
-          return false;
-        }
-      },
-      'Enter a valid http:// or https:// endpoint URL.'
-    ),
+    .refine((val) => {
+      try {
+        const parsed = new URL(val);
+        return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }, 'Enter a valid http:// or https:// endpoint URL.'),
   apiName: z.string().trim().min(2, 'Associated API name is required.'),
   testType: z.enum(TEST_TYPES),
   priority: z.enum(TEST_PRIORITIES),
@@ -140,7 +137,12 @@ export function TestCaseForm({ isOpen, onClose, onSave, initialData = null }) {
         </>
       }
     >
-      <form id="test-case-form" onSubmit={handleSubmit(onFormSubmit)} className="space-y-4" noValidate>
+      <form
+        id="test-case-form"
+        onSubmit={handleSubmit(onFormSubmit)}
+        className="space-y-4"
+        noValidate
+      >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Input
@@ -153,7 +155,10 @@ export function TestCaseForm({ isOpen, onClose, onSave, initialData = null }) {
           </div>
 
           <div className="sm:col-span-2">
-            <label htmlFor="tc-description" className="mb-1.5 block text-xs font-medium text-navy-900">
+            <label
+              htmlFor="tc-description"
+              className="mb-1.5 block text-xs font-medium text-navy-900"
+            >
               Description
             </label>
             <textarea
@@ -251,7 +256,9 @@ export function TestCaseForm({ isOpen, onClose, onSave, initialData = null }) {
         <div className="flex items-center justify-between rounded-xl border border-silver-200 bg-silver-50/70 px-4 py-2.5">
           <div>
             <p className="text-xs font-semibold text-navy-900">Test Case Enabled</p>
-            <p className="text-[11px] text-silver-600">Disabled tests are skipped during suite runs.</p>
+            <p className="text-[11px] text-silver-600">
+              Disabled tests are skipped during suite runs.
+            </p>
           </div>
           <label className="relative inline-flex cursor-pointer items-center">
             <input type="checkbox" className="peer sr-only" {...register('enabled')} />

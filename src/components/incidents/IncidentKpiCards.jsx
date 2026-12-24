@@ -13,7 +13,9 @@ export function IncidentKpiCards({ incidents }) {
   const open = incidents.filter((i) => i.status === 'Open').length;
   const investigating = incidents.filter((i) => i.status === 'Investigating').length;
   const resolved = incidents.filter((i) => i.status === 'Resolved').length;
-  const critical = incidents.filter((i) => i.severity === 'Critical' && i.status !== 'Resolved').length;
+  const critical = incidents.filter(
+    (i) => i.severity === 'Critical' && i.status !== 'Resolved'
+  ).length;
 
   const resolvedWithTime = incidents.filter((i) => i.status === 'Resolved' && i.resolutionMinutes);
   const avgResolution =

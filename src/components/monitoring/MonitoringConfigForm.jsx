@@ -17,17 +17,14 @@ const configSchema = z.object({
     .string()
     .trim()
     .min(1, 'API endpoint URL is required.')
-    .refine(
-      (val) => {
-        try {
-          const parsed = new URL(val);
-          return parsed.protocol === 'http:' || parsed.protocol === 'https:';
-        } catch {
-          return false;
-        }
-      },
-      'Enter a valid http:// or https:// URL.'
-    ),
+    .refine((val) => {
+      try {
+        const parsed = new URL(val);
+        return parsed.protocol === 'http:' || parsed.protocol === 'https:';
+      } catch {
+        return false;
+      }
+    }, 'Enter a valid http:// or https:// URL.'),
   environment: z.enum(['Development', 'Testing', 'Staging', 'Production']),
   method: z.enum(['GET', 'POST', 'PUT', 'PATCH', 'DELETE']),
   checkInterval: z.enum(['1m', '5m', '10m', '15m', '30m', '1h']),
@@ -127,7 +124,12 @@ export function MonitoringConfigForm({ isOpen, onClose, onSave, initialData = nu
         </>
       }
     >
-      <form id="monitoring-config-form" onSubmit={handleSubmit(onSave)} className="space-y-4" noValidate>
+      <form
+        id="monitoring-config-form"
+        onSubmit={handleSubmit(onSave)}
+        className="space-y-4"
+        noValidate
+      >
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
           <div className="sm:col-span-2">
             <Input
@@ -147,21 +149,65 @@ export function MonitoringConfigForm({ isOpen, onClose, onSave, initialData = nu
               {...register('url')}
             />
           </div>
-          <Select label="Environment" required options={ENVIRONMENT_OPTIONS} error={errors.environment?.message} {...register('environment')} />
-          <Select label="HTTP Method" required options={METHOD_OPTIONS} error={errors.method?.message} {...register('method')} />
-          <Select label="Check Interval" required options={CHECK_INTERVAL_OPTIONS} error={errors.checkInterval?.message} {...register('checkInterval')} />
-          <Input label="Request Timeout (ms)" type="number" required error={errors.requestTimeoutMs?.message} {...register('requestTimeoutMs')} />
-          <Input label="Expected Status Code" type="number" required error={errors.expectedStatusCode?.message} {...register('expectedStatusCode')} />
-          <Input label="Retry Count (0–5)" type="number" required error={errors.retryCount?.message} {...register('retryCount')} />
+          <Select
+            label="Environment"
+            required
+            options={ENVIRONMENT_OPTIONS}
+            error={errors.environment?.message}
+            {...register('environment')}
+          />
+          <Select
+            label="HTTP Method"
+            required
+            options={METHOD_OPTIONS}
+            error={errors.method?.message}
+            {...register('method')}
+          />
+          <Select
+            label="Check Interval"
+            required
+            options={CHECK_INTERVAL_OPTIONS}
+            error={errors.checkInterval?.message}
+            {...register('checkInterval')}
+          />
+          <Input
+            label="Request Timeout (ms)"
+            type="number"
+            required
+            error={errors.requestTimeoutMs?.message}
+            {...register('requestTimeoutMs')}
+          />
+          <Input
+            label="Expected Status Code"
+            type="number"
+            required
+            error={errors.expectedStatusCode?.message}
+            {...register('expectedStatusCode')}
+          />
+          <Input
+            label="Retry Count (0–5)"
+            type="number"
+            required
+            error={errors.retryCount?.message}
+            {...register('retryCount')}
+          />
           <div className="sm:col-span-2">
-            <Input label="Alert Latency Threshold (ms)" type="number" required error={errors.alertThresholdMs?.message} {...register('alertThresholdMs')} />
+            <Input
+              label="Alert Latency Threshold (ms)"
+              type="number"
+              required
+              error={errors.alertThresholdMs?.message}
+              {...register('alertThresholdMs')}
+            />
           </div>
         </div>
 
         <div className="flex items-center justify-between rounded-xl border border-silver-200 bg-silver-50/70 px-4 py-3">
           <div>
             <p className="text-xs font-semibold text-navy-900">Monitoring Enabled</p>
-            <p className="text-[11px] text-silver-600">Simulated checks run in frontend demo state only.</p>
+            <p className="text-[11px] text-silver-600">
+              Simulated checks run in frontend demo state only.
+            </p>
           </div>
           <label className="relative inline-flex cursor-pointer items-center">
             <input type="checkbox" className="peer sr-only" {...register('monitoringEnabled')} />

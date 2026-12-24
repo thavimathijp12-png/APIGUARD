@@ -10,7 +10,13 @@ import {
   Sparkles,
   Users,
 } from 'lucide-react';
-import { Button, ConfirmDialog, ErrorState, KpiCardSkeleton, TableSkeleton } from '@/components/common';
+import {
+  Button,
+  ConfirmDialog,
+  ErrorState,
+  KpiCardSkeleton,
+  TableSkeleton,
+} from '@/components/common';
 import {
   RolePermissionMatrix,
   TeamActivity,
@@ -96,12 +102,17 @@ export function TeamManagementPage() {
       if (roleFilter !== 'ALL' && m.role !== roleFilter) return false;
       if (workspaceFilter !== 'ALL' && m.workspace !== workspaceFilter) return false;
       if (statusFilter !== 'ALL' && m.status !== statusFilter) return false;
-      if (q && !m.name.toLowerCase().includes(q) && !m.email.toLowerCase().includes(q)) return false;
+      if (q && !m.name.toLowerCase().includes(q) && !m.email.toLowerCase().includes(q))
+        return false;
       return true;
     });
   }, [members, search, roleFilter, workspaceFilter, statusFilter]);
 
-  const hasFilters = Boolean(search.trim()) || roleFilter !== 'ALL' || workspaceFilter !== 'ALL' || statusFilter !== 'ALL';
+  const hasFilters =
+    Boolean(search.trim()) ||
+    roleFilter !== 'ALL' ||
+    workspaceFilter !== 'ALL' ||
+    statusFilter !== 'ALL';
 
   return (
     <motion.div
@@ -111,38 +122,66 @@ export function TeamManagementPage() {
       className="space-y-5"
     >
       {toast && (
-        <div role="status" className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-900 shadow-sm">
-          <span className="flex items-center gap-2"><CheckCircle2 className="h-4 w-4 text-emerald-600" /> {toast}</span>
-          <button type="button" onClick={() => setToast('')} className="font-semibold text-emerald-700 hover:text-emerald-900">Dismiss</button>
+        <div
+          role="status"
+          className="flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-2.5 text-xs font-medium text-emerald-900 shadow-sm"
+        >
+          <span className="flex items-center gap-2">
+            <CheckCircle2 className="h-4 w-4 text-emerald-600" /> {toast}
+          </span>
+          <button
+            type="button"
+            onClick={() => setToast('')}
+            className="font-semibold text-emerald-700 hover:text-emerald-900"
+          >
+            Dismiss
+          </button>
         </div>
       )}
 
       <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <div className="flex flex-wrap items-center gap-2.5">
-            <h1 className="text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">Team Management</h1>
+            <h1 className="text-xl font-bold tracking-tight text-navy-900 sm:text-2xl">
+              Team Management
+            </h1>
             <span className="inline-flex items-center gap-1 rounded-full border border-violet-200 bg-violet-50 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-violet-700">
               <Sparkles className="h-3 w-3" /> SIMULATED DATA
             </span>
           </div>
           <p className="mt-1 text-sm text-silver-700">
-            Manage workspace members, simulated invitations, RBAC role permissions, and team activity.
+            Manage workspace members, simulated invitations, RBAC role permissions, and team
+            activity.
           </p>
         </div>
-        <Button variant="primary" size="md" leftIcon={Plus} onClick={() => { setEditingMember(null); setFormOpen(true); }}>
+        <Button
+          variant="primary"
+          size="md"
+          leftIcon={Plus}
+          onClick={() => {
+            setEditingMember(null);
+            setFormOpen(true);
+          }}
+        >
           Add Member
         </Button>
       </div>
 
       {isLoading ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-6">
-          {Array.from({ length: 6 }).map((_, i) => <KpiCardSkeleton key={i} />)}
+          {Array.from({ length: 6 }).map((_, i) => (
+            <KpiCardSkeleton key={i} />
+          ))}
         </div>
       ) : (
         <TeamKpiCards members={members} invitations={invitations} />
       )}
 
-      <div role="tablist" aria-label="Team Management tabs" className="flex flex-wrap items-center gap-1.5 border-b border-silver-200">
+      <div
+        role="tablist"
+        aria-label="Team Management tabs"
+        className="flex flex-wrap items-center gap-1.5 border-b border-silver-200"
+      >
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -160,16 +199,24 @@ export function TeamManagementPage() {
             >
               <Icon className="h-4 w-4" aria-hidden="true" />
               {tab.label}
-              {active && <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-t-full bg-violet-600" />}
+              {active && (
+                <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-t-full bg-violet-600" />
+              )}
             </button>
           );
         })}
       </div>
 
       {errorMessage ? (
-        <ErrorState title="Unable to load team management" description={errorMessage} onRetry={refreshAll} />
+        <ErrorState
+          title="Unable to load team management"
+          description={errorMessage}
+          onRetry={refreshAll}
+        />
       ) : isLoading ? (
-        <div className="surface-card"><TableSkeleton rows={5} /></div>
+        <div className="surface-card">
+          <TableSkeleton rows={5} />
+        </div>
       ) : (
         <>
           {activeTab === 'overview' && (
@@ -186,13 +233,21 @@ export function TeamManagementPage() {
                 onWorkspaceChange={setWorkspaceFilter}
                 statusFilter={statusFilter}
                 onStatusChange={setStatusFilter}
-                onClear={() => { setSearch(''); setRoleFilter('ALL'); setWorkspaceFilter('ALL'); setStatusFilter('ALL'); }}
+                onClear={() => {
+                  setSearch('');
+                  setRoleFilter('ALL');
+                  setWorkspaceFilter('ALL');
+                  setStatusFilter('ALL');
+                }}
                 hasActive={hasFilters}
               />
               <TeamMemberTable
                 members={filteredMembers}
                 onView={(m) => setViewingId(m.id)}
-                onEdit={(m) => { setEditingMember(m); setFormOpen(true); }}
+                onEdit={(m) => {
+                  setEditingMember(m);
+                  setFormOpen(true);
+                }}
                 onToggleStatus={async (m) => {
                   const next = m.status === 'Active' ? 'Inactive' : 'Active';
                   await teamService.updateMemberStatus(m.id, next);
@@ -239,7 +294,10 @@ export function TeamManagementPage() {
 
       <TeamMemberForm
         isOpen={formOpen}
-        onClose={() => { setFormOpen(false); setEditingMember(null); }}
+        onClose={() => {
+          setFormOpen(false);
+          setEditingMember(null);
+        }}
         initialData={editingMember}
         onSave={async (values) => {
           if (editingMember) {

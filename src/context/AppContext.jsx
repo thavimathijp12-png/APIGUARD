@@ -29,10 +29,7 @@ export function AppProvider({ children }) {
     [activeWorkspaceId]
   );
 
-  const unreadCount = useMemo(
-    () => notifications.filter((n) => !n.read).length,
-    [notifications]
-  );
+  const unreadCount = useMemo(() => notifications.filter((n) => !n.read).length, [notifications]);
 
   const markNotificationRead = useCallback((id) => {
     setNotifications((prev) =>

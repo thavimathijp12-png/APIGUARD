@@ -108,9 +108,7 @@ export function TestManagementPage() {
   // Suite CRUD
   const handleSaveSuite = (payload) => {
     if (editingSuite) {
-      setSuites((prev) =>
-        prev.map((s) => (s.id === editingSuite.id ? { ...s, ...payload } : s))
-      );
+      setSuites((prev) => prev.map((s) => (s.id === editingSuite.id ? { ...s, ...payload } : s)));
       showToast(`Updated suite "${payload.name}".`);
     } else {
       const created = {
@@ -215,9 +213,7 @@ export function TestManagementPage() {
       setExecutions((prev) => [res, ...prev]);
       setTestCases((prev) =>
         prev.map((item) =>
-          item.id === tc.id
-            ? { ...item, result: res.result, lastExecution: res.startedAt }
-            : item
+          item.id === tc.id ? { ...item, result: res.result, lastExecution: res.startedAt } : item
         )
       );
 
@@ -301,7 +297,8 @@ export function TestManagementPage() {
             </span>
           </div>
           <p className="mt-1 text-sm text-silver-700">
-            Author automated API test cases, configure assertions, manage suites, and inspect simulated executions.
+            Author automated API test cases, configure assertions, manage suites, and inspect
+            simulated executions.
           </p>
         </div>
 
@@ -416,10 +413,7 @@ export function TestManagementPage() {
       )}
 
       {activeTab === 'history' && (
-        <TestExecutionHistory
-          executions={executions}
-          onSelectExecution={setSelectedExecution}
-        />
+        <TestExecutionHistory executions={executions} onSelectExecution={setSelectedExecution} />
       )}
 
       {/* Test Case Create / Edit Modal */}

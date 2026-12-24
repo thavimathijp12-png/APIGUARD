@@ -78,7 +78,8 @@ export const teamService = {
   async updateMemberStatus(id, status) {
     const target = membersStore.find((m) => m.id === id);
     membersStore = membersStore.map((m) => (m.id === id ? { ...m, status } : m));
-    if (target) logActivity('status', `${status === 'Active' ? 'Activated' : 'Deactivated'} ${target.name}.`);
+    if (target)
+      logActivity('status', `${status === 'Active' ? 'Activated' : 'Deactivated'} ${target.name}.`);
     return this.getMemberById(id);
   },
 

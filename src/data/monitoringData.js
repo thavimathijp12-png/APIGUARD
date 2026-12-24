@@ -25,7 +25,23 @@ function mapHealthStatus(registryStatus, monitoringEnabled) {
   return 'Healthy';
 }
 
-const DEFAULT_INTERVALS = ['1m', '5m', '5m', '1m', '10m', '15m', '5m', '10m', '5m', '1m', '30m', '15m', '5m', '1h', '10m'];
+const DEFAULT_INTERVALS = [
+  '1m',
+  '5m',
+  '5m',
+  '1m',
+  '10m',
+  '15m',
+  '5m',
+  '10m',
+  '5m',
+  '1m',
+  '30m',
+  '15m',
+  '5m',
+  '1h',
+  '10m',
+];
 
 export const INITIAL_MONITORED_APIS = INITIAL_REGISTERED_APIS.map((api, idx) => {
   const healthStatus = mapHealthStatus(api.status, api.monitoringEnabled);
@@ -284,10 +300,34 @@ export const INITIAL_MONITORING_SCHEDULES = [
 ];
 
 export const RECENT_MONITORING_ACTIVITY = [
-  { id: 'ma-1', type: 'down', title: 'Capture Payment Authorization marked Down', detail: 'Simulated 504 timeout (684 ms)', time: '2m ago' },
-  { id: 'ma-2', type: 'degraded', title: 'FX Reference Rates latency elevated', detail: 'Response time reached 412 ms', time: '6m ago' },
-  { id: 'ma-3', type: 'healthy', title: 'OAuth2 Token probe recovered', detail: 'Returned 200 OK in 118 ms', time: '14m ago' },
-  { id: 'ma-4', type: 'healthy', title: 'Core Production Heartbeat completed', detail: '6/8 simulated checks healthy', time: '21m ago' },
+  {
+    id: 'ma-1',
+    type: 'down',
+    title: 'Capture Payment Authorization marked Down',
+    detail: 'Simulated 504 timeout (684 ms)',
+    time: '2m ago',
+  },
+  {
+    id: 'ma-2',
+    type: 'degraded',
+    title: 'FX Reference Rates latency elevated',
+    detail: 'Response time reached 412 ms',
+    time: '6m ago',
+  },
+  {
+    id: 'ma-3',
+    type: 'healthy',
+    title: 'OAuth2 Token probe recovered',
+    detail: 'Returned 200 OK in 118 ms',
+    time: '14m ago',
+  },
+  {
+    id: 'ma-4',
+    type: 'healthy',
+    title: 'Core Production Heartbeat completed',
+    detail: '6/8 simulated checks healthy',
+    time: '21m ago',
+  },
 ];
 
 /**
@@ -297,7 +337,10 @@ export function simulateMonitoringCheck(monitoredApi) {
   const roll = Math.random();
   let result = 'Healthy';
   let statusCode = monitoredApi.expectedStatusCode || 200;
-  let responseTimeMs = Math.max(45, Math.round(monitoredApi.avgResponseTimeMs * (0.85 + Math.random() * 0.3)) || 120);
+  let responseTimeMs = Math.max(
+    45,
+    Math.round(monitoredApi.avgResponseTimeMs * (0.85 + Math.random() * 0.3)) || 120
+  );
   let errorMessage = '';
 
   if (monitoredApi.healthStatus === 'Down' || roll < 0.12) {

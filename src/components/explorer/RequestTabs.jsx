@@ -25,9 +25,7 @@ export function RequestTabs({ activeTab, onChange, counts = {} }) {
             onClick={() => onChange(tab.id)}
             className={cn(
               'relative inline-flex items-center gap-1.5 px-3.5 py-2.5 text-xs font-semibold transition-colors',
-              isActive
-                ? 'text-violet-700'
-                : 'text-silver-700 hover:text-navy-900'
+              isActive ? 'text-violet-700' : 'text-silver-700 hover:text-navy-900'
             )}
           >
             <span>{tab.label}</span>

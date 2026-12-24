@@ -29,7 +29,9 @@ export function ReportsOverview({ recentReports = [], onPreviewReport, onNavigat
                 >
                   <div className="min-w-0">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-mono text-[11px] font-bold text-navy-700">{rpt.id}</span>
+                      <span className="font-mono text-[11px] font-bold text-navy-700">
+                        {rpt.id}
+                      </span>
                       <ReportFormatBadge format={rpt.format} size="xs" />
                     </div>
                     <p className="mt-1 truncate text-xs font-semibold text-navy-900">{rpt.name}</p>
@@ -56,7 +58,12 @@ export function ReportsOverview({ recentReports = [], onPreviewReport, onNavigat
         title="Generation Activity"
         subtitle="Recent simulated report & schedule events"
         action={
-          <Button variant="subtle" size="sm" leftIcon={Plus} onClick={() => onNavigateTab('builder')}>
+          <Button
+            variant="subtle"
+            size="sm"
+            leftIcon={Plus}
+            onClick={() => onNavigateTab('builder')}
+          >
             New
           </Button>
         }

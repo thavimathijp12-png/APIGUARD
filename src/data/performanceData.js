@@ -95,8 +95,7 @@ export function buildOverviewForRange(range = '24h') {
     ENDPOINT_PERFORMANCE_DATA.reduce((sum, ep) => sum + ep.p99Ms, 0) /
       ENDPOINT_PERFORMANCE_DATA.length
   );
-  const errorRate =
-    range === '1h' ? 1.12 : range === '24h' ? 1.28 : range === '7d' ? 1.18 : 1.05;
+  const errorRate = range === '1h' ? 1.12 : range === '24h' ? 1.28 : range === '7d' ? 1.18 : 1.05;
   const failedRequests = Math.round((totalRequests * errorRate) / 100);
   const successfulRequests = totalRequests - failedRequests;
   const successRate = Number((100 - errorRate).toFixed(2));
@@ -126,9 +125,7 @@ const WAVE = [0.91, 0.86, 1.05, 1.18, 1.02, 0.94, 0.89];
 export function buildLatencyTrends(range = '24h', apiId = 'ALL') {
   const labels = LABELS_BY_RANGE[range] || LABELS_BY_RANGE['24h'];
   const selected =
-    apiId && apiId !== 'ALL'
-      ? ENDPOINT_PERFORMANCE_DATA.find((e) => e.id === apiId)
-      : null;
+    apiId && apiId !== 'ALL' ? ENDPOINT_PERFORMANCE_DATA.find((e) => e.id === apiId) : null;
 
   const baseAvg = selected ? selected.avgLatencyMs : 158;
 
@@ -151,9 +148,7 @@ export function buildLatencyTrends(range = '24h', apiId = 'ALL') {
 export function buildThroughputSeries(range = '24h', apiId = 'ALL') {
   const labels = LABELS_BY_RANGE[range] || LABELS_BY_RANGE['24h'];
   const selected =
-    apiId && apiId !== 'ALL'
-      ? ENDPOINT_PERFORMANCE_DATA.find((e) => e.id === apiId)
-      : null;
+    apiId && apiId !== 'ALL' ? ENDPOINT_PERFORMANCE_DATA.find((e) => e.id === apiId) : null;
   const baseRps = selected ? Math.max(0.8, selected.rps) : 34.5;
   const scale = range === '1h' ? 1 : range === '24h' ? 1.15 : range === '7d' ? 1.08 : 1.22;
 

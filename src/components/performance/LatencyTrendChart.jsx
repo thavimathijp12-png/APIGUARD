@@ -40,17 +40,63 @@ export function LatencyTrendChart({
         <ResponsiveContainer width="100%" height="100%">
           <LineChart data={data} margin={{ top: 10, right: 12, left: -12, bottom: 0 }}>
             <CartesianGrid strokeDasharray="3 3" stroke="#E2E8F0" vertical={false} />
-            <XAxis dataKey="label" tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} />
-            <YAxis tick={{ fill: '#64748B', fontSize: 11 }} axisLine={false} tickLine={false} unit="ms" />
+            <XAxis
+              dataKey="label"
+              tick={{ fill: '#64748B', fontSize: 11 }}
+              axisLine={false}
+              tickLine={false}
+            />
+            <YAxis
+              tick={{ fill: '#64748B', fontSize: 11 }}
+              axisLine={false}
+              tickLine={false}
+              unit="ms"
+            />
             <Tooltip content={<LatencyTooltip />} />
             <Legend wrapperStyle={{ fontSize: 11 }} />
-            <Line type="monotone" dataKey="avgMs" name="Avg" stroke="#0B132B" strokeWidth={2.2} dot={{ r: 2.5 }} />
+            <Line
+              type="monotone"
+              dataKey="avgMs"
+              name="Avg"
+              stroke="#0B132B"
+              strokeWidth={2.2}
+              dot={{ r: 2.5 }}
+            />
             {showPercentiles && (
               <>
-                <Line type="monotone" dataKey="p50Ms" name="P50" stroke="#10B981" strokeWidth={1.8} dot={false} />
-                <Line type="monotone" dataKey="p90Ms" name="P90" stroke="#0EA5E9" strokeWidth={1.8} dot={false} />
-                <Line type="monotone" dataKey="p95Ms" name="P95" stroke="#7C3AED" strokeWidth={2.2} dot={{ r: 2.5 }} />
-                <Line type="monotone" dataKey="p99Ms" name="P99" stroke="#EF4444" strokeWidth={1.8} strokeDasharray="4 4" dot={false} />
+                <Line
+                  type="monotone"
+                  dataKey="p50Ms"
+                  name="P50"
+                  stroke="#10B981"
+                  strokeWidth={1.8}
+                  dot={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="p90Ms"
+                  name="P90"
+                  stroke="#0EA5E9"
+                  strokeWidth={1.8}
+                  dot={false}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="p95Ms"
+                  name="P95"
+                  stroke="#7C3AED"
+                  strokeWidth={2.2}
+                  dot={{ r: 2.5 }}
+                />
+                <Line
+                  type="monotone"
+                  dataKey="p99Ms"
+                  name="P99"
+                  stroke="#EF4444"
+                  strokeWidth={1.8}
+                  strokeDasharray="4 4"
+                  dot={false}
+                />
               </>
             )}
           </LineChart>

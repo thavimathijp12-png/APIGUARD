@@ -6,7 +6,10 @@ export function ReportTemplates({ templates = [], onPreviewTemplate, onGenerateT
   return (
     <div className="grid grid-cols-1 gap-4 md:grid-cols-2 xl:grid-cols-3">
       {templates.map((tpl) => (
-        <div key={tpl.id} className="surface-card flex flex-col justify-between p-5 hover:shadow-card-hover hover:border-silver-300 transition-all">
+        <div
+          key={tpl.id}
+          className="surface-card flex flex-col justify-between p-5 hover:shadow-card-hover hover:border-silver-300 transition-all"
+        >
           <div>
             <div className="flex items-center justify-between gap-2">
               <span className="rounded-full bg-violet-50 border border-violet-200 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-violet-700">

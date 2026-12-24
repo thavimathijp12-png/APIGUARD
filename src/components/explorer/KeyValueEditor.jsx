@@ -22,9 +22,7 @@ export function KeyValueEditor({
   };
 
   const handleUpdateRow = (id, field, nextValue) => {
-    onChange(
-      rows.map((row) => (row.id === id ? { ...row, [field]: nextValue } : row))
-    );
+    onChange(rows.map((row) => (row.id === id ? { ...row, [field]: nextValue } : row)));
   };
 
   const handleRemoveRow = (id) => {

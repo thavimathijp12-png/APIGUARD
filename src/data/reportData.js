@@ -39,7 +39,8 @@ export const REPORT_TEMPLATES = [
   {
     id: 'tpl-health',
     name: 'API Health Report',
-    description: 'Snapshot of healthy, degraded, down, and paused API endpoints across environments.',
+    description:
+      'Snapshot of healthy, degraded, down, and paused API endpoints across environments.',
     category: 'Health',
     metrics: ['Uptime %', 'Success Rate', 'Error Rate', 'Open Incidents'],
     defaultFormat: 'JSON',
@@ -47,7 +48,8 @@ export const REPORT_TEMPLATES = [
   {
     id: 'tpl-performance',
     name: 'API Performance Report',
-    description: 'Detailed latency percentiles (Avg/P95/P99), throughput trends, and slowest endpoints.',
+    description:
+      'Detailed latency percentiles (Avg/P95/P99), throughput trends, and slowest endpoints.',
     category: 'Performance',
     metrics: ['Avg Latency', 'P95 Latency', 'P99 Latency', 'Total Requests'],
     defaultFormat: 'CSV',
@@ -111,10 +113,38 @@ export const INITIAL_REPORT_HISTORY = [
     summary:
       'Simulated 7-day executive summary showing 99.91% average uptime across 15 registered endpoints.',
     rows: [
-      { endpoint: 'Get Account Balance Summary', method: 'GET', uptime: '99.96%', avgLatency: '92 ms', errorRate: '0.18%', status: 'Healthy' },
-      { endpoint: 'Issue OAuth2 Access Token', method: 'POST', uptime: '99.94%', avgLatency: '118 ms', errorRate: '0.24%', status: 'Healthy' },
-      { endpoint: 'Capture Payment Authorization', method: 'POST', uptime: '97.40%', avgLatency: '684 ms', errorRate: '4.80%', status: 'Critical' },
-      { endpoint: 'Update Webhook Subscription', method: 'PUT', uptime: '99.18%', avgLatency: '368 ms', errorRate: '1.90%', status: 'Degraded' },
+      {
+        endpoint: 'Get Account Balance Summary',
+        method: 'GET',
+        uptime: '99.96%',
+        avgLatency: '92 ms',
+        errorRate: '0.18%',
+        status: 'Healthy',
+      },
+      {
+        endpoint: 'Issue OAuth2 Access Token',
+        method: 'POST',
+        uptime: '99.94%',
+        avgLatency: '118 ms',
+        errorRate: '0.24%',
+        status: 'Healthy',
+      },
+      {
+        endpoint: 'Capture Payment Authorization',
+        method: 'POST',
+        uptime: '97.40%',
+        avgLatency: '684 ms',
+        errorRate: '4.80%',
+        status: 'Critical',
+      },
+      {
+        endpoint: 'Update Webhook Subscription',
+        method: 'PUT',
+        uptime: '99.18%',
+        avgLatency: '368 ms',
+        errorRate: '1.90%',
+        status: 'Degraded',
+      },
     ],
     chartData: [
       { label: 'Mon', value: 99.92 },
@@ -142,9 +172,30 @@ export const INITIAL_REPORT_HISTORY = [
     summary:
       'Simulated 30-day latency benchmark highlighting elevated P95 times on payment capture and refund endpoints.',
     rows: [
-      { endpoint: 'Capture Payment Authorization', method: 'POST', uptime: '97.40%', avgLatency: '684 ms', errorRate: '4.80%', status: 'Critical' },
-      { endpoint: 'Process Order Refund', method: 'POST', uptime: '97.80%', avgLatency: '912 ms', errorRate: '5.50%', status: 'Critical' },
-      { endpoint: 'List Merchant Settlement Batches', method: 'GET', uptime: '99.92%', avgLatency: '146 ms', errorRate: '0.29%', status: 'Good' },
+      {
+        endpoint: 'Capture Payment Authorization',
+        method: 'POST',
+        uptime: '97.40%',
+        avgLatency: '684 ms',
+        errorRate: '4.80%',
+        status: 'Critical',
+      },
+      {
+        endpoint: 'Process Order Refund',
+        method: 'POST',
+        uptime: '97.80%',
+        avgLatency: '912 ms',
+        errorRate: '5.50%',
+        status: 'Critical',
+      },
+      {
+        endpoint: 'List Merchant Settlement Batches',
+        method: 'GET',
+        uptime: '99.92%',
+        avgLatency: '146 ms',
+        errorRate: '0.29%',
+        status: 'Good',
+      },
     ],
     chartData: [
       { label: 'Wk 1', value: 176 },
@@ -166,11 +217,24 @@ export const INITIAL_REPORT_HISTORY = [
     project: 'Core Banking',
     environment: 'Staging',
     metrics: ['Test Pass Rate', 'Total Requests', 'Error Rate'],
-    summary:
-      'Simulated QA summary across contract and schema validation suites.',
+    summary: 'Simulated QA summary across contract and schema validation suites.',
     rows: [
-      { endpoint: 'Verify Customer KYC Document', method: 'POST', uptime: '99.88%', avgLatency: '214 ms', errorRate: '0.32%', status: 'Good' },
-      { endpoint: 'Patch User Notification Preferences', method: 'PATCH', uptime: '99.90%', avgLatency: '105 ms', errorRate: '0.21%', status: 'Excellent' },
+      {
+        endpoint: 'Verify Customer KYC Document',
+        method: 'POST',
+        uptime: '99.88%',
+        avgLatency: '214 ms',
+        errorRate: '0.32%',
+        status: 'Good',
+      },
+      {
+        endpoint: 'Patch User Notification Preferences',
+        method: 'PATCH',
+        uptime: '99.90%',
+        avgLatency: '105 ms',
+        errorRate: '0.21%',
+        status: 'Excellent',
+      },
     ],
     chartData: [
       { label: 'Mon', value: 94.2 },
@@ -193,11 +257,24 @@ export const INITIAL_REPORT_HISTORY = [
     project: 'Identity & Access',
     environment: 'Production',
     metrics: ['Open Incidents', 'MTTR', 'Error Rate'],
-    summary:
-      'Simulated incident summary with average MTTR of 45 minutes across resolved alerts.',
+    summary: 'Simulated incident summary with average MTTR of 45 minutes across resolved alerts.',
     rows: [
-      { endpoint: 'Issue OAuth2 Access Token', method: 'POST', uptime: '99.94%', avgLatency: '118 ms', errorRate: '0.24%', status: 'Healthy' },
-      { endpoint: 'Delete Expired API Session', method: 'DELETE', uptime: '99.97%', avgLatency: '74 ms', errorRate: '0.18%', status: 'Excellent' },
+      {
+        endpoint: 'Issue OAuth2 Access Token',
+        method: 'POST',
+        uptime: '99.94%',
+        avgLatency: '118 ms',
+        errorRate: '0.24%',
+        status: 'Healthy',
+      },
+      {
+        endpoint: 'Delete Expired API Session',
+        method: 'DELETE',
+        uptime: '99.97%',
+        avgLatency: '74 ms',
+        errorRate: '0.18%',
+        status: 'Excellent',
+      },
     ],
     chartData: [
       { label: 'Wk 1', value: 9 },

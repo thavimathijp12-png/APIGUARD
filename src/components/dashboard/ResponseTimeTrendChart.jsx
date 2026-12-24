@@ -20,15 +20,10 @@ function CustomTooltip({ active, payload, label }) {
         {payload.map((entry) => (
           <div key={entry.dataKey} className="flex items-center justify-between gap-4">
             <span className="flex items-center gap-1.5 text-silver-700">
-              <span
-                className="h-2 w-2 rounded-full"
-                style={{ backgroundColor: entry.color }}
-              />
+              <span className="h-2 w-2 rounded-full" style={{ backgroundColor: entry.color }} />
               {entry.name}
             </span>
-            <span className="font-semibold text-navy-900 tabular-nums">
-              {entry.value} ms
-            </span>
+            <span className="font-semibold text-navy-900 tabular-nums">{entry.value} ms</span>
           </div>
         ))}
       </div>
@@ -88,11 +83,7 @@ export function ResponseTimeTrendChart({ data, rangeLabel }) {
               unit="ms"
             />
             <Tooltip content={<CustomTooltip />} />
-            <ReferenceLine
-              y={data[0]?.baselineMs ?? 150}
-              stroke="#94A3B8"
-              strokeDasharray="4 4"
-            />
+            <ReferenceLine y={data[0]?.baselineMs ?? 150} stroke="#94A3B8" strokeDasharray="4 4" />
             <Area
               type="monotone"
               dataKey="p95Ms"

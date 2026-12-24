@@ -145,7 +145,9 @@ export function DashboardPage() {
       method: 'GET',
       environment: activeWorkspace.environment,
     });
-    showToast(`Draft API "${values.method} ${values.endpoint}" validated (backend integration pending).`);
+    showToast(
+      `Draft API "${values.method} ${values.endpoint}" validated (backend integration pending).`
+    );
   };
 
   const handleAcknowledgeConfirm = () => {
@@ -415,12 +417,7 @@ export function DashboardPage() {
             <Button variant="secondary" size="sm" onClick={() => setIsRegisterOpen(false)}>
               Cancel
             </Button>
-            <Button
-              variant="primary"
-              size="sm"
-              type="submit"
-              form="register-api-form"
-            >
+            <Button variant="primary" size="sm" type="submit" form="register-api-form">
               Validate & Save Draft
             </Button>
           </>
@@ -487,11 +484,7 @@ export function DashboardPage() {
               Close
             </Button>
             {selectedIncident?.status !== 'Resolved' && (
-              <Button
-                variant="primary"
-                size="sm"
-                onClick={() => setConfirmAckOpen(true)}
-              >
+              <Button variant="primary" size="sm" onClick={() => setConfirmAckOpen(true)}>
                 Acknowledge Incident
               </Button>
             )}

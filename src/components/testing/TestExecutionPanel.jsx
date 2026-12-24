@@ -4,8 +4,7 @@ import { Button } from '@/components/common';
 export function TestExecutionPanel({ state, onStop, onDismiss }) {
   if (!state) return null;
 
-  const progress =
-    state.total > 0 ? Math.round((state.completed / state.total) * 100) : 0;
+  const progress = state.total > 0 ? Math.round((state.completed / state.total) * 100) : 0;
 
   return (
     <div className="surface-card border-violet-200 bg-violet-50/40 p-4 space-y-3">
@@ -20,9 +19,7 @@ export function TestExecutionPanel({ state, onStop, onDismiss }) {
           )}
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 className="text-xs font-bold text-navy-900 truncate">
-                {state.title}
-              </h3>
+              <h3 className="text-xs font-bold text-navy-900 truncate">{state.title}</h3>
               <span className="rounded-full border border-violet-200 bg-white px-2 py-0.5 text-[10px] font-bold uppercase tracking-wider text-violet-700">
                 MOCK EXECUTION
               </span>

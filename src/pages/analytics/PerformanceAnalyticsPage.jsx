@@ -130,7 +130,9 @@ export function PerformanceAnalyticsPage() {
   const throughputSummary = useMemo(() => {
     if (!throughputData.length) return { peakRps: 0, avgRpm: 0 };
     const peakRps = Math.max(...throughputData.map((d) => d.rps));
-    const avgRpm = Math.round(throughputData.reduce((s, d) => s + d.rpm, 0) / throughputData.length);
+    const avgRpm = Math.round(
+      throughputData.reduce((s, d) => s + d.rpm, 0) / throughputData.length
+    );
     return { peakRps, avgRpm };
   }, [throughputData]);
 
@@ -160,7 +162,8 @@ export function PerformanceAnalyticsPage() {
             </span>
           </div>
           <p className="mt-1 text-sm text-silver-700">
-            Analyze simulated latency percentiles, throughput, error trends, and side-by-side API performance.
+            Analyze simulated latency percentiles, throughput, error trends, and side-by-side API
+            performance.
           </p>
         </div>
 
@@ -189,14 +192,20 @@ export function PerformanceAnalyticsPage() {
       {/* KPI Row */}
       {isLoading ? (
         <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {Array.from({ length: 8 }).map((_, i) => <KpiCardSkeleton key={i} />)}
+          {Array.from({ length: 8 }).map((_, i) => (
+            <KpiCardSkeleton key={i} />
+          ))}
         </div>
       ) : (
         <PerformanceKpiCards overview={overview} />
       )}
 
       {/* Tabs */}
-      <div role="tablist" aria-label="Performance analytics tabs" className="flex flex-wrap items-center gap-1 border-b border-silver-200">
+      <div
+        role="tablist"
+        aria-label="Performance analytics tabs"
+        className="flex flex-wrap items-center gap-1 border-b border-silver-200"
+      >
         {TABS.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.id;
@@ -214,7 +223,9 @@ export function PerformanceAnalyticsPage() {
             >
               <Icon className="h-3.5 w-3.5" aria-hidden="true" />
               {tab.label}
-              {active && <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-t-full bg-violet-600" />}
+              {active && (
+                <span className="absolute bottom-0 left-0 right-0 h-0.5 rounded-t-full bg-violet-600" />
+              )}
             </button>
           );
         })}
@@ -234,15 +245,21 @@ export function PerformanceAnalyticsPage() {
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                 <div className="surface-card p-4">
                   <p className="text-xs font-medium text-silver-600">Minimum Response Time</p>
-                  <p className="mt-1.5 text-2xl font-bold text-emerald-700 tabular-nums">{formatLatency(latencySummary.min)}</p>
+                  <p className="mt-1.5 text-2xl font-bold text-emerald-700 tabular-nums">
+                    {formatLatency(latencySummary.min)}
+                  </p>
                 </div>
                 <div className="surface-card p-4">
                   <p className="text-xs font-medium text-silver-600">Window Average</p>
-                  <p className="mt-1.5 text-2xl font-bold text-navy-900 tabular-nums">{formatLatency(latencySummary.avg)}</p>
+                  <p className="mt-1.5 text-2xl font-bold text-navy-900 tabular-nums">
+                    {formatLatency(latencySummary.avg)}
+                  </p>
                 </div>
                 <div className="surface-card p-4">
                   <p className="text-xs font-medium text-silver-600">Maximum Response Time</p>
-                  <p className="mt-1.5 text-2xl font-bold text-rose-600 tabular-nums">{formatLatency(latencySummary.max)}</p>
+                  <p className="mt-1.5 text-2xl font-bold text-rose-600 tabular-nums">
+                    {formatLatency(latencySummary.max)}
+                  </p>
                 </div>
               </div>
               <LatencyTrendChart
@@ -258,12 +275,20 @@ export function PerformanceAnalyticsPage() {
             <div className="space-y-5">
               <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                 <div className="surface-card p-4">
-                  <p className="text-xs font-medium text-silver-600">Peak Requests / Second (RPS)</p>
-                  <p className="mt-1.5 text-2xl font-bold text-violet-700 tabular-nums">{throughputSummary.peakRps} RPS</p>
+                  <p className="text-xs font-medium text-silver-600">
+                    Peak Requests / Second (RPS)
+                  </p>
+                  <p className="mt-1.5 text-2xl font-bold text-violet-700 tabular-nums">
+                    {throughputSummary.peakRps} RPS
+                  </p>
                 </div>
                 <div className="surface-card p-4">
-                  <p className="text-xs font-medium text-silver-600">Average Requests / Minute (RPM)</p>
-                  <p className="mt-1.5 text-2xl font-bold text-navy-900 tabular-nums">{throughputSummary.avgRpm.toLocaleString()} RPM</p>
+                  <p className="text-xs font-medium text-silver-600">
+                    Average Requests / Minute (RPM)
+                  </p>
+                  <p className="mt-1.5 text-2xl font-bold text-navy-900 tabular-nums">
+                    {throughputSummary.avgRpm.toLocaleString()} RPM
+                  </p>
                 </div>
               </div>
               <ThroughputChart data={throughputData} mode="rps" />

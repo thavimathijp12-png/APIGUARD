@@ -22,7 +22,10 @@ export function Breadcrumbs() {
         <>
           <ChevronRight className="h-3.5 w-3.5 text-silver-400" aria-hidden="true" />
           <span className="hidden sm:inline text-silver-600">{activeItem.section}</span>
-          <ChevronRight className="hidden sm:inline h-3.5 w-3.5 text-silver-400" aria-hidden="true" />
+          <ChevronRight
+            className="hidden sm:inline h-3.5 w-3.5 text-silver-400"
+            aria-hidden="true"
+          />
           <span className="font-semibold text-navy-900" aria-current="page">
             {activeItem.label}
           </span>

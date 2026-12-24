@@ -16,7 +16,8 @@ export const DEFAULT_PROFILE_SETTINGS = {
 
 export const DEFAULT_WORKSPACE_SETTINGS = {
   workspaceName: 'Core Banking APIs',
-  description: 'Primary enterprise workspace for core banking REST APIs, SLA tracking, and automated contract suites.',
+  description:
+    'Primary enterprise workspace for core banking REST APIs, SLA tracking, and automated contract suites.',
   initials: 'CB',
   defaultEnvironment: 'Production',
   autoTagNewApis: true,
@@ -48,8 +49,18 @@ export const MOCK_SECURITY_OVERVIEW = {
   authStatus: 'Demo Session (Frontend Mock Mode)',
   role: 'Admin (Simulated)',
   sessions: [
-    { id: 'sess-1', device: 'Chrome · Windows 11', location: 'Colombo, LK (mock)', lastActive: 'Active now' },
-    { id: 'sess-2', device: 'Edge · Windows 11', location: 'Colombo, LK (mock)', lastActive: '2 days ago' },
+    {
+      id: 'sess-1',
+      device: 'Chrome · Windows 11',
+      location: 'Colombo, LK (mock)',
+      lastActive: 'Active now',
+    },
+    {
+      id: 'sess-2',
+      device: 'Edge · Windows 11',
+      location: 'Colombo, LK (mock)',
+      lastActive: '2 days ago',
+    },
   ],
   recentActivity: [
     { id: 'sec-1', event: 'Signed into mock frontend workspace', time: 'Today, 10:00 AM' },

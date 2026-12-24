@@ -68,9 +68,7 @@ export function RequestBuilder({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-[11px] font-medium text-silver-600">
-            Mock Scenario:
-          </span>
+          <span className="text-[11px] font-medium text-silver-600">Mock Scenario:</span>
           <div className="w-44">
             <Select
               aria-label="Select simulated response scenario"
@@ -96,12 +94,7 @@ export function RequestBuilder({
       <div className="p-4 border-b border-silver-100 space-y-2">
         <div className="flex flex-col gap-2.5 sm:flex-row sm:items-center">
           <RequestMethodSelector value={method} onChange={onMethodChange} />
-          <RequestUrlInput
-            value={url}
-            onChange={onUrlChange}
-            error={urlError}
-            onSubmit={onSend}
-          />
+          <RequestUrlInput value={url} onChange={onUrlChange} error={urlError} onSubmit={onSend} />
           <div className="flex items-center gap-2 shrink-0">
             <Button
               variant="primary"
@@ -144,12 +137,8 @@ export function RequestBuilder({
       />
 
       <div className="p-4 sm:p-5">
-        {activeTab === 'params' && (
-          <ParamsEditor params={params} onChange={onParamsChange} />
-        )}
-        {activeTab === 'headers' && (
-          <HeadersEditor headers={headers} onChange={onHeadersChange} />
-        )}
+        {activeTab === 'params' && <ParamsEditor params={params} onChange={onParamsChange} />}
+        {activeTab === 'headers' && <HeadersEditor headers={headers} onChange={onHeadersChange} />}
         {activeTab === 'body' && (
           <RequestBodyEditor
             bodyType={bodyType}
@@ -164,11 +153,7 @@ export function RequestBuilder({
           />
         )}
         {activeTab === 'auth' && (
-          <AuthorizationPanel
-            auth={auth}
-            onChange={onAuthChange}
-            onClear={onClearAuth}
-          />
+          <AuthorizationPanel auth={auth} onChange={onAuthChange} onClear={onClearAuth} />
         )}
       </div>
     </section>

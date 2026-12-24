@@ -2,20 +2,10 @@ import { useState } from 'react';
 import { CalendarClock, Mail, Pencil, Plus, Trash2 } from 'lucide-react';
 import { Button, ConfirmDialog, Input, Modal, Select } from '@/components/common';
 import { ReportFormatBadge } from './ReportFormatBadge';
-import {
-  REPORT_FORMATS,
-  REPORT_TEMPLATES,
-  SCHEDULE_FREQUENCIES,
-} from '@/data/reportData';
+import { REPORT_FORMATS, REPORT_TEMPLATES, SCHEDULE_FREQUENCIES } from '@/data/reportData';
 import { formatRelativeTime } from '@/utils/formatters';
 
-export function ScheduledReports({
-  schedules = [],
-  onCreate,
-  onUpdate,
-  onToggle,
-  onDelete,
-}) {
+export function ScheduledReports({ schedules = [], onCreate, onUpdate, onToggle, onDelete }) {
   const [modalOpen, setModalOpen] = useState(false);
   const [editing, setEditing] = useState(null);
   const [deleting, setDeleting] = useState(null);
@@ -71,7 +61,8 @@ export function ScheduledReports({
     <div className="space-y-4">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-violet-200 bg-violet-50/50 px-4 py-3 text-xs text-violet-900">
         <span>
-          <strong>Simulated Schedules Only:</strong> No emails are sent and no automated backend jobs execute in Phase 8.
+          <strong>Simulated Schedules Only:</strong> No emails are sent and no automated backend
+          jobs execute in Phase 8.
         </span>
         <Button variant="primary" size="sm" leftIcon={Plus} onClick={openCreate}>
           New Schedule
@@ -84,7 +75,9 @@ export function ScheduledReports({
             <div>
               <div className="flex items-start justify-between gap-2">
                 <div className="flex flex-wrap items-center gap-2">
-                  <span className="font-mono text-[11px] font-semibold text-silver-500">{sch.id}</span>
+                  <span className="font-mono text-[11px] font-semibold text-silver-500">
+                    {sch.id}
+                  </span>
                   <ReportFormatBadge format={sch.format} size="xs" />
                 </div>
                 <label className="relative inline-flex cursor-pointer items-center shrink-0">
@@ -103,7 +96,8 @@ export function ScheduledReports({
               <div className="mt-3 space-y-1.5 text-[11px] text-silver-600">
                 <p className="inline-flex items-center gap-1.5">
                   <CalendarClock className="h-3.5 w-3.5 text-violet-600" />
-                  {sch.frequency} · Next: {sch.enabled ? formatRelativeTime(sch.nextRunAt) : 'Paused'}
+                  {sch.frequency} · Next:{' '}
+                  {sch.enabled ? formatRelativeTime(sch.nextRunAt) : 'Paused'}
                 </p>
                 <p className="flex items-center gap-1.5 truncate" title={sch.recipients}>
                   <Mail className="h-3.5 w-3.5 text-silver-500 shrink-0" />
@@ -142,17 +136,51 @@ export function ScheduledReports({
         description="Display-only mock scheduling configuration."
         footer={
           <>
-            <Button variant="secondary" size="sm" onClick={() => setModalOpen(false)}>Cancel</Button>
-            <Button variant="primary" size="sm" type="submit" form="report-schedule-form">Save Schedule</Button>
+            <Button variant="secondary" size="sm" onClick={() => setModalOpen(false)}>
+              Cancel
+            </Button>
+            <Button variant="primary" size="sm" type="submit" form="report-schedule-form">
+              Save Schedule
+            </Button>
           </>
         }
       >
         <form id="report-schedule-form" onSubmit={handleSubmit} className="space-y-4">
-          <Input label="Schedule Name" required value={name} onChange={(e) => { setName(e.target.value); setError(''); }} error={error} placeholder="e.g. Weekly SRE Digest" />
-          <Select label="Report Template" value={templateName} onChange={(e) => setTemplateName(e.target.value)} options={REPORT_TEMPLATES.map((t) => ({ value: t.name, label: t.name }))} />
-          <Select label="Frequency" value={frequency} onChange={(e) => setFrequency(e.target.value)} options={SCHEDULE_FREQUENCIES} />
-          <Select label="Export Format" value={format} onChange={(e) => setFormat(e.target.value)} options={REPORT_FORMATS.map((f) => ({ value: f, label: f }))} />
-          <Input label="Recipients (Display-Only Mock)" value={recipients} onChange={(e) => setRecipients(e.target.value)} placeholder="team@example.internal" />
+          <Input
+            label="Schedule Name"
+            required
+            value={name}
+            onChange={(e) => {
+              setName(e.target.value);
+              setError('');
+            }}
+            error={error}
+            placeholder="e.g. Weekly SRE Digest"
+          />
+          <Select
+            label="Report Template"
+            value={templateName}
+            onChange={(e) => setTemplateName(e.target.value)}
+            options={REPORT_TEMPLATES.map((t) => ({ value: t.name, label: t.name }))}
+          />
+          <Select
+            label="Frequency"
+            value={frequency}
+            onChange={(e) => setFrequency(e.target.value)}
+            options={SCHEDULE_FREQUENCIES}
+          />
+          <Select
+            label="Export Format"
+            value={format}
+            onChange={(e) => setFormat(e.target.value)}
+            options={REPORT_FORMATS.map((f) => ({ value: f, label: f }))}
+          />
+          <Input
+            label="Recipients (Display-Only Mock)"
+            value={recipients}
+            onChange={(e) => setRecipients(e.target.value)}
+            placeholder="team@example.internal"
+          />
         </form>
       </Modal>
 

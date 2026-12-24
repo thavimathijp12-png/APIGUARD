@@ -5,12 +5,7 @@ import { ApiMethodBadge, EnvironmentBadge } from '@/components/registry';
 import { MonitoringStatusBadge } from './MonitoringStatusBadge';
 import { formatLatency, formatRelativeTime } from '@/utils/formatters';
 
-export function MonitoredApiTable({
-  apis,
-  onSelectApi,
-  onToggleMonitoring,
-  onSimulateCheck,
-}) {
+export function MonitoredApiTable({ apis, onSelectApi, onToggleMonitoring, onSimulateCheck }) {
   const [page, setPage] = useState(1);
   const pageSize = 7;
 
@@ -19,10 +14,7 @@ export function MonitoredApiTable({
   }, [apis.length]);
 
   const totalPages = Math.max(1, Math.ceil(apis.length / pageSize));
-  const paginated = useMemo(
-    () => apis.slice((page - 1) * pageSize, page * pageSize),
-    [apis, page]
-  );
+  const paginated = useMemo(() => apis.slice((page - 1) * pageSize, page * pageSize), [apis, page]);
 
   const columns = [
     {
@@ -41,7 +33,10 @@ export function MonitoredApiTable({
       header: 'Endpoint URL',
       sortable: true,
       render: (row) => (
-        <div className="max-w-[220px] truncate font-mono text-[11px] text-silver-800" title={row.url}>
+        <div
+          className="max-w-[220px] truncate font-mono text-[11px] text-silver-800"
+          title={row.url}
+        >
           {row.url}
         </div>
       ),
@@ -132,7 +127,11 @@ export function MonitoredApiTable({
             aria-label={row.monitoringEnabled ? `Pause ${row.name}` : `Resume ${row.name}`}
             className="rounded-lg p-1.5 text-silver-600 hover:bg-silver-100 hover:text-navy-900"
           >
-            {row.monitoringEnabled ? <Pause className="h-4 w-4" /> : <Play className="h-4 w-4 text-emerald-600" />}
+            {row.monitoringEnabled ? (
+              <Pause className="h-4 w-4" />
+            ) : (
+              <Play className="h-4 w-4 text-emerald-600" />
+            )}
           </button>
           <Button
             variant="ghost"
@@ -160,13 +159,26 @@ export function MonitoredApiTable({
       {apis.length > 0 && (
         <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-100 bg-silver-50/60 px-5 py-3 text-xs">
           <span className="text-silver-700 tabular-nums">
-            Page <strong className="text-navy-900">{page}</strong> of {totalPages} · {apis.length} endpoints
+            Page <strong className="text-navy-900">{page}</strong> of {totalPages} · {apis.length}{' '}
+            endpoints
           </span>
           <div className="flex items-center gap-1.5">
-            <Button variant="secondary" size="sm" leftIcon={ChevronLeft} disabled={page <= 1} onClick={() => setPage(page - 1)}>
+            <Button
+              variant="secondary"
+              size="sm"
+              leftIcon={ChevronLeft}
+              disabled={page <= 1}
+              onClick={() => setPage(page - 1)}
+            >
               Prev
             </Button>
-            <Button variant="secondary" size="sm" rightIcon={ChevronRight} disabled={page >= totalPages} onClick={() => setPage(page + 1)}>
+            <Button
+              variant="secondary"
+              size="sm"
+              rightIcon={ChevronRight}
+              disabled={page >= totalPages}
+              onClick={() => setPage(page + 1)}
+            >
               Next
             </Button>
           </div>

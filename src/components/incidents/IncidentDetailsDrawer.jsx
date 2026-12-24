@@ -1,23 +1,13 @@
 import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
-import {
-  CheckCircle2,
-  Pencil,
-  RotateCcw,
-  Sparkles,
-  X,
-} from 'lucide-react';
+import { CheckCircle2, Pencil, RotateCcw, Sparkles, X } from 'lucide-react';
 import { Button, Select } from '@/components/common';
 import { EnvironmentBadge } from '@/components/registry';
 import { IncidentSeverityBadge } from './IncidentSeverityBadge';
 import { IncidentStatusBadge } from './IncidentStatusBadge';
 import { IncidentTimeline } from './IncidentTimeline';
 import { IncidentComments } from './IncidentComments';
-import {
-  INCIDENT_SEVERITIES,
-  INCIDENT_STATUSES,
-  INCIDENT_TEAM_MEMBERS,
-} from '@/data/incidentData';
+import { INCIDENT_SEVERITIES, INCIDENT_STATUSES, INCIDENT_TEAM_MEMBERS } from '@/data/incidentData';
 import { formatRelativeTime } from '@/utils/formatters';
 
 export function IncidentDetailsDrawer({
@@ -72,7 +62,9 @@ export function IncidentDetailsDrawer({
                   </span>
                 </div>
                 <h2 className="mt-2 text-base font-bold text-navy-900">{incident.title}</h2>
-                <p className="mt-1 text-xs leading-relaxed text-silver-700">{incident.description}</p>
+                <p className="mt-1 text-xs leading-relaxed text-silver-700">
+                  {incident.description}
+                </p>
               </div>
               <button
                 type="button"
@@ -116,28 +108,39 @@ export function IncidentDetailsDrawer({
                 </div>
                 <div className="flex justify-between gap-2 px-4 py-2.5 bg-silver-50/40">
                   <span className="text-silver-600">First Detected</span>
-                  <span className="font-medium text-navy-900">{formatRelativeTime(incident.createdAt)}</span>
+                  <span className="font-medium text-navy-900">
+                    {formatRelativeTime(incident.createdAt)}
+                  </span>
                 </div>
                 <div className="flex justify-between gap-2 px-4 py-2.5 bg-white">
                   <span className="text-silver-600">Last Updated</span>
-                  <span className="font-medium text-navy-900">{formatRelativeTime(incident.updatedAt)}</span>
+                  <span className="font-medium text-navy-900">
+                    {formatRelativeTime(incident.updatedAt)}
+                  </span>
                 </div>
                 <div className="flex justify-between gap-2 px-4 py-2.5 bg-silver-50/40">
                   <span className="text-silver-600">Related Monitoring Check</span>
-                  <span className="font-mono font-semibold text-violet-700">{incident.relatedCheckId}</span>
+                  <span className="font-mono font-semibold text-violet-700">
+                    {incident.relatedCheckId}
+                  </span>
                 </div>
                 <div className="flex justify-between gap-2 px-4 py-2.5 bg-white">
                   <span className="text-silver-600">Related Test Execution</span>
-                  <span className="font-mono font-semibold text-violet-700">{incident.relatedExecutionId}</span>
+                  <span className="font-mono font-semibold text-violet-700">
+                    {incident.relatedExecutionId}
+                  </span>
                 </div>
               </div>
 
               {/* Error & Mock Response */}
               {incident.errorDetails && (
                 <div className="space-y-2">
-                  <h3 className="text-xs font-bold text-navy-900">Error & Sample Response (Mock Data)</h3>
+                  <h3 className="text-xs font-bold text-navy-900">
+                    Error & Sample Response (Mock Data)
+                  </h3>
                   <div className="rounded-xl border border-rose-200 bg-rose-50 px-3.5 py-2.5 text-xs text-rose-800">
-                    <strong>HTTP {incident.errorDetails.statusCode}:</strong> {incident.errorDetails.message}
+                    <strong>HTTP {incident.errorDetails.statusCode}:</strong>{' '}
+                    {incident.errorDetails.message}
                   </div>
                   <pre className="overflow-x-auto rounded-xl bg-navy-950 p-3.5 font-mono text-[11px] text-emerald-200 custom-scrollbar">
                     {incident.errorDetails.sampleResponse}
@@ -165,7 +168,12 @@ export function IncidentDetailsDrawer({
 
             {/* Footer Actions */}
             <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-200 bg-silver-50/70 px-6 py-4">
-              <Button variant="secondary" size="sm" leftIcon={Pencil} onClick={() => onEdit(incident)}>
+              <Button
+                variant="secondary"
+                size="sm"
+                leftIcon={Pencil}
+                onClick={() => onEdit(incident)}
+              >
                 Edit Details
               </Button>
               <div className="flex items-center gap-2">
