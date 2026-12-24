@@ -19,6 +19,7 @@ import {
 } from '@/components/incidents';
 import { incidentService } from '@/services';
 import { cn } from '@/utils/cn';
+import { useQueryTab } from '@/hooks/useQueryTab';
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: LayoutGrid },
@@ -26,8 +27,10 @@ const TABS = [
   { id: 'analytics', label: 'Analytics', icon: BarChart3 },
 ];
 
+const VALID_TAB_IDS = TABS.map((t) => t.id);
+
 export function IncidentsPage() {
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useQueryTab('overview', VALID_TAB_IDS);
   const [incidents, setIncidents] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
