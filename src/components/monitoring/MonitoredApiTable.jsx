@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
-import { ChevronLeft, ChevronRight, Eye, Pause, Play } from 'lucide-react';
-import { Button, DataTable } from '@/components/common';
+import { Eye, Pause, Play } from 'lucide-react';
+import { Button, DataTable, Pagination } from '@/components/common';
 import { ApiMethodBadge, EnvironmentBadge } from '@/components/registry';
 import { MonitoringStatusBadge } from './MonitoringStatusBadge';
 import { formatLatency, formatRelativeTime } from '@/utils/formatters';
@@ -13,7 +13,6 @@ export function MonitoredApiTable({ apis, onSelectApi, onToggleMonitoring, onSim
     setPage(1);
   }, [apis.length]);
 
-  const totalPages = Math.max(1, Math.ceil(apis.length / pageSize));
   const paginated = useMemo(() => apis.slice((page - 1) * pageSize, page * pageSize), [apis, page]);
 
   const columns = [
@@ -156,34 +155,13 @@ export function MonitoredApiTable({ apis, onSelectApi, onToggleMonitoring, onSim
         emptyTitle="No monitored APIs found"
         emptyDescription="Adjust filters or create a monitoring configuration to begin tracking."
       />
-      {apis.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-100 bg-silver-50/60 px-5 py-3 text-xs">
-          <span className="text-silver-700 tabular-nums">
-            Page <strong className="text-navy-900">{page}</strong> of {totalPages} · {apis.length}{' '}
-            endpoints
-          </span>
-          <div className="flex items-center gap-1.5">
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={ChevronLeft}
-              disabled={page <= 1}
-              onClick={() => setPage(page - 1)}
-            >
-              Prev
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              rightIcon={ChevronRight}
-              disabled={page >= totalPages}
-              onClick={() => setPage(page + 1)}
-            >
-              Next
-            </Button>
-          </div>
-        </div>
-      )}
+      <Pagination
+        page={page}
+        totalItems={apis.length}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        itemLabel="endpoints"
+      />
     </div>
   );
 }
