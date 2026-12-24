@@ -1,6 +1,6 @@
 import { useState, useMemo } from 'react';
 import { Clock, Trash2 } from 'lucide-react';
-import { Button, ConfirmDialog, SearchInput, Select } from '@/components/common';
+import { ConfirmDialog, SearchInput, Select } from '@/components/common';
 import { ApiMethodBadge } from '@/components/registry';
 import { formatLatency, formatRelativeTime } from '@/utils/formatters';
 import { cn } from '@/utils/cn';
