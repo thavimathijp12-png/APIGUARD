@@ -30,6 +30,7 @@ import {
 } from '@/components/team';
 import { teamService } from '@/services';
 import { cn } from '@/utils/cn';
+import { useQueryTab } from '@/hooks/useQueryTab';
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: LayoutGrid },
@@ -39,8 +40,10 @@ const TABS = [
   { id: 'activity', label: 'Activity', icon: Activity },
 ];
 
+const VALID_TAB_IDS = TABS.map((t) => t.id);
+
 export function TeamManagementPage() {
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useQueryTab('overview', VALID_TAB_IDS);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
