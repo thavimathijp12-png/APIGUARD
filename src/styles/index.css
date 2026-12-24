@@ -73,3 +73,42 @@
     background-color: rgba(100, 116, 139, 0.65);
   }
 }
+
+@media print {
+  aside,
+  header,
+  footer,
+  nav[aria-label='Breadcrumb'],
+  .no-print {
+    display: none !important;
+  }
+
+  body,
+  #root,
+  main {
+    background-color: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .surface-card {
+    box-shadow: none !important;
+    border-color: #cbd5e1 !important;
+    break-inside: avoid;
+  }
+
+  [role='dialog'] {
+    position: static !important;
+    padding: 0 !important;
+  }
+
+  [role='dialog'] > div:first-child {
+    display: none !important;
+  }
+
+  [role='dialog'] > div:last-child {
+    max-width: 100% !important;
+    box-shadow: none !important;
+    border: none !important;
+  }
+}
