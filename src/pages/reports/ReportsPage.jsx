@@ -22,6 +22,7 @@ import {
 } from '@/components/reports';
 import { exportReportAsCsv, exportReportAsJson, reportService } from '@/services';
 import { cn } from '@/utils/cn';
+import { useQueryTab } from '@/hooks/useQueryTab';
 
 const TABS = [
   { id: 'overview', label: 'Overview', icon: LayoutGrid },
@@ -31,8 +32,10 @@ const TABS = [
   { id: 'schedules', label: 'Scheduled Reports', icon: CalendarClock },
 ];
 
+const VALID_TAB_IDS = TABS.map((t) => t.id);
+
 export function ReportsPage() {
-  const [activeTab, setActiveTab] = useState('overview');
+  const [activeTab, setActiveTab] = useQueryTab('overview', VALID_TAB_IDS);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState('');
 
