@@ -1,6 +1,13 @@
 import { useState, useMemo, useEffect } from 'react';
-import { ChevronLeft, ChevronRight, Eye, Pencil, Play, RotateCcw, Trash2 } from 'lucide-react';
-import { Button, DataTable, SearchInput, Select, StatusBadge } from '@/components/common';
+import { Eye, Pencil, Play, RotateCcw, Trash2 } from 'lucide-react';
+import {
+  Button,
+  DataTable,
+  Pagination,
+  SearchInput,
+  Select,
+  StatusBadge,
+} from '@/components/common';
 import { ApiMethodBadge } from '@/components/registry';
 import { TestResultBadge } from './TestResultBadge';
 import { TEST_PRIORITIES, TEST_TYPES } from '@/data/testingData';
@@ -41,7 +48,6 @@ export function TestCaseTable({
 
   useEffect(() => setPage(1), [search, statusFilter, priorityFilter, typeFilter]);
 
-  const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
   const paginated = filtered.slice((page - 1) * pageSize, page * pageSize);
 
   const hasFilters =
@@ -255,34 +261,13 @@ export function TestCaseTable({
           emptyDescription="Adjust your filters or create a new test case to begin validation."
         />
 
-        {filtered.length > 0 && (
-          <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-100 bg-silver-50/60 px-5 py-3 text-xs">
-            <span className="text-silver-700 tabular-nums">
-              Page <strong className="text-navy-900">{page}</strong> of {totalPages} ·{' '}
-              {filtered.length} total
-            </span>
-            <div className="flex items-center gap-1.5">
-              <Button
-                variant="secondary"
-                size="sm"
-                leftIcon={ChevronLeft}
-                disabled={page <= 1}
-                onClick={() => setPage(page - 1)}
-              >
-                Prev
-              </Button>
-              <Button
-                variant="secondary"
-                size="sm"
-                rightIcon={ChevronRight}
-                disabled={page >= totalPages}
-                onClick={() => setPage(page + 1)}
-              >
-                Next
-              </Button>
-            </div>
-          </div>
-        )}
+        <Pagination
+          page={page}
+          totalItems={filtered.length}
+          pageSize={pageSize}
+          onPageChange={setPage}
+          itemLabel="test cases"
+        />
       </div>
     </div>
   );
