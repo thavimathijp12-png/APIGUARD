@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
-import { ChevronLeft, ChevronRight, Download, Eye, Trash2 } from 'lucide-react';
-import { Button, DataTable, StatusBadge } from '@/components/common';
+import { Download, Eye, Trash2 } from 'lucide-react';
+import { DataTable, Pagination, StatusBadge } from '@/components/common';
 import { ReportFormatBadge } from './ReportFormatBadge';
 import { formatRelativeTime } from '@/utils/formatters';
 
@@ -12,7 +12,6 @@ export function ReportHistoryTable({ reports = [], onView, onDownload, onDelete 
     setPage(1);
   }, [reports.length]);
 
-  const totalPages = Math.max(1, Math.ceil(reports.length / pageSize));
   const paginated = useMemo(
     () => reports.slice((page - 1) * pageSize, page * pageSize),
     [reports, page]
@@ -119,34 +118,13 @@ export function ReportHistoryTable({ reports = [], onView, onDownload, onDelete 
         emptyTitle="No reports found"
         emptyDescription="Generate a report from Templates or the Custom Builder to populate history."
       />
-      {reports.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-100 bg-silver-50/60 px-5 py-3 text-xs">
-          <span className="text-silver-700 tabular-nums">
-            Page <strong className="text-navy-900">{page}</strong> of {totalPages} ·{' '}
-            {reports.length} reports
-          </span>
-          <div className="flex items-center gap-1.5">
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={ChevronLeft}
-              disabled={page <= 1}
-              onClick={() => setPage(page - 1)}
-            >
-              Prev
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              rightIcon={ChevronRight}
-              disabled={page >= totalPages}
-              onClick={() => setPage(page + 1)}
-            >
-              Next
-            </Button>
-          </div>
-        </div>
-      )}
+      <Pagination
+        page={page}
+        totalItems={reports.length}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        itemLabel="reports"
+      />
     </div>
   );
 }

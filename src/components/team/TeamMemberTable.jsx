@@ -1,6 +1,6 @@
 import { useState, useEffect, useMemo } from 'react';
-import { ChevronLeft, ChevronRight, Eye, Pencil, Power, Trash2 } from 'lucide-react';
-import { Button, DataTable, StatusBadge } from '@/components/common';
+import { Eye, Pencil, Power, Trash2 } from 'lucide-react';
+import { DataTable, Pagination, StatusBadge } from '@/components/common';
 import { formatRelativeTime } from '@/utils/formatters';
 
 function getInitials(name) {
@@ -18,7 +18,6 @@ export function TeamMemberTable({ members = [], onView, onEdit, onToggleStatus, 
 
   useEffect(() => setPage(1), [members.length]);
 
-  const totalPages = Math.max(1, Math.ceil(members.length / pageSize));
   const paginated = useMemo(
     () => members.slice((page - 1) * pageSize, page * pageSize),
     [members, page]
@@ -157,34 +156,13 @@ export function TeamMemberTable({ members = [], onView, onEdit, onToggleStatus, 
         emptyTitle="No team members found"
         emptyDescription="Adjust filters or add a new team member."
       />
-      {members.length > 0 && (
-        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-silver-100 bg-silver-50/60 px-5 py-3 text-xs">
-          <span className="text-silver-700 tabular-nums">
-            Page <strong className="text-navy-900">{page}</strong> of {totalPages} ·{' '}
-            {members.length} members
-          </span>
-          <div className="flex items-center gap-1.5">
-            <Button
-              variant="secondary"
-              size="sm"
-              leftIcon={ChevronLeft}
-              disabled={page <= 1}
-              onClick={() => setPage(page - 1)}
-            >
-              Prev
-            </Button>
-            <Button
-              variant="secondary"
-              size="sm"
-              rightIcon={ChevronRight}
-              disabled={page >= totalPages}
-              onClick={() => setPage(page + 1)}
-            >
-              Next
-            </Button>
-          </div>
-        </div>
-      )}
+      <Pagination
+        page={page}
+        totalItems={members.length}
+        pageSize={pageSize}
+        onPageChange={setPage}
+        itemLabel="members"
+      />
     </div>
   );
 }
