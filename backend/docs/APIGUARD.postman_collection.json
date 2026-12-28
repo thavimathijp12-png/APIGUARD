@@ -1,0 +1,200 @@
+{
+  "info": {
+    "name": "APIGUARD Backend API v1",
+    "description": "Complete Postman collection for APIGUARD Spring Boot 3.3.x backend (http://localhost:8080/api/v1).",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    { "key": "baseUrl", "value": "http://localhost:8080/api/v1" },
+    { "key": "accessToken", "value": "" },
+    { "key": "refreshToken", "value": "" },
+    { "key": "workspaceId", "value": "" }
+  ],
+  "auth": {
+    "type": "bearer",
+    "bearer": [
+      { "key": "token", "value": "{{accessToken}}", "type": "string" }
+    ]
+  },
+  "item": [
+    {
+      "name": "Health",
+      "item": [
+        { "name": "Public Health", "request": { "method": "GET", "url": "{{baseUrl}}/health" } },
+        { "name": "Admin/Lead Diagnostics", "request": { "method": "GET", "url": "{{baseUrl}}/health/diagnostics" } }
+      ]
+    },
+    {
+      "name": "Authentication",
+      "item": [
+        {
+          "name": "Register",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/register",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"fullName\": \"Platform Admin\",\n  \"email\": \"admin@example.com\",\n  \"password\": \"ChangeMe123!\",\n  \"jobTitle\": \"Engineering Lead\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Login",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/login",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"email\": \"admin@example.com\",\n  \"password\": \"ChangeMe123!\"\n}"
+            }
+          }
+        },
+        {
+          "name": "Refresh Token",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/refresh",
+            "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" }
+          }
+        },
+        {
+          "name": "Me",
+          "request": { "method": "GET", "url": "{{baseUrl}}/auth/me" }
+        },
+        {
+          "name": "Logout",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/auth/logout",
+            "body": { "mode": "raw", "raw": "{\n  \"refreshToken\": \"{{refreshToken}}\"\n}" }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Dashboard",
+      "item": [
+        { "name": "Overview", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/overview?period=24h" } },
+        { "name": "Response Trends", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/response-trends?period=24h" } },
+        { "name": "Monitoring Activity", "request": { "method": "GET", "url": "{{baseUrl}}/dashboard/monitoring-activity" } },
+        { "name": "Recent Activity", "request": { "method": "GET", "url": "{{baseUrl}}/activity/recent" } }
+      ]
+    },
+    {
+      "name": "API Registry",
+      "item": [
+        { "name": "List APIs", "request": { "method": "GET", "url": "{{baseUrl}}/apis?page=0&size=20" } },
+        {
+          "name": "Register API",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/apis",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"JSONPlaceholder Posts\",\n  \"method\": \"GET\",\n  \"baseUrl\": \"https://jsonplaceholder.typicode.com\",\n  \"path\": \"/posts/1\",\n  \"expectedStatus\": 200,\n  \"monitoringEnabled\": true\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "API Explorer",
+      "item": [
+        {
+          "name": "Execute Request",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/explorer/execute",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"method\": \"GET\",\n  \"url\": \"https://jsonplaceholder.typicode.com/posts/1\",\n  \"headers\": { \"Accept\": \"application/json\" },\n  \"saveToHistory\": true\n}"
+            }
+          }
+        },
+        { "name": "Collections", "request": { "method": "GET", "url": "{{baseUrl}}/explorer/collections" } },
+        { "name": "History", "request": { "method": "GET", "url": "{{baseUrl}}/explorer/history" } }
+      ]
+    },
+    {
+      "name": "Testing",
+      "item": [
+        { "name": "List Test Cases", "request": { "method": "GET", "url": "{{baseUrl}}/tests/cases" } },
+        {
+          "name": "Create Test Case",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/tests/cases",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"name\": \"Verify Post #1\",\n  \"httpMethod\": \"GET\",\n  \"requestUrl\": \"https://jsonplaceholder.typicode.com/posts/1\",\n  \"expectedStatus\": 200,\n  \"assertions\": [\n    { \"assertionType\": \"JSON_PATH\", \"fieldPath\": \"$.id\", \"operator\": \"EQUALS\", \"expectedValue\": \"1\" }\n  ]\n}"
+            }
+          }
+        },
+        { "name": "List Test Suites", "request": { "method": "GET", "url": "{{baseUrl}}/tests/suites" } },
+        { "name": "Recent Executions", "request": { "method": "GET", "url": "{{baseUrl}}/tests/executions/recent" } }
+      ]
+    },
+    {
+      "name": "Monitoring",
+      "item": [
+        { "name": "Monitored APIs", "request": { "method": "GET", "url": "{{baseUrl}}/monitoring/apis" } },
+        { "name": "Schedules", "request": { "method": "GET", "url": "{{baseUrl}}/monitoring/schedules" } },
+        { "name": "History", "request": { "method": "GET", "url": "{{baseUrl}}/monitoring/history" } }
+      ]
+    },
+    {
+      "name": "Incidents",
+      "item": [
+        { "name": "List Incidents", "request": { "method": "GET", "url": "{{baseUrl}}/incidents" } },
+        { "name": "Recent Incidents", "request": { "method": "GET", "url": "{{baseUrl}}/incidents/recent" } },
+        {
+          "name": "Create Incident",
+          "request": {
+            "method": "POST",
+            "header": [{ "key": "Content-Type", "value": "application/json" }],
+            "url": "{{baseUrl}}/incidents",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"title\": \"Elevated latency on Checkout API\",\n  \"description\": \"P95 exceeded 1500ms\",\n  \"severity\": \"High\"\n}"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "Analytics",
+      "item": [
+        { "name": "Overview", "request": { "method": "GET", "url": "{{baseUrl}}/analytics/overview?period=24h" } },
+        { "name": "Latency Trends", "request": { "method": "GET", "url": "{{baseUrl}}/analytics/latency?period=24h" } },
+        { "name": "Throughput", "request": { "method": "GET", "url": "{{baseUrl}}/analytics/throughput?period=24h" } },
+        { "name": "Errors", "request": { "method": "GET", "url": "{{baseUrl}}/analytics/errors?period=24h" } }
+      ]
+    },
+    {
+      "name": "Reports",
+      "item": [
+        { "name": "Summary", "request": { "method": "GET", "url": "{{baseUrl}}/reports/summary?period=24h" } },
+        { "name": "List Reports", "request": { "method": "GET", "url": "{{baseUrl}}/reports" } },
+        { "name": "Export CSV", "request": { "method": "GET", "url": "{{baseUrl}}/reports/export/csv?period=24h" } },
+        { "name": "Export PDF", "request": { "method": "GET", "url": "{{baseUrl}}/reports/export/pdf?period=24h" } }
+      ]
+    },
+    {
+      "name": "Team & Settings",
+      "item": [
+        { "name": "Team Members", "request": { "method": "GET", "url": "{{baseUrl}}/team/members" } },
+        { "name": "Invitations", "request": { "method": "GET", "url": "{{baseUrl}}/team/invitations" } },
+        { "name": "Profile Settings", "request": { "method": "GET", "url": "{{baseUrl}}/settings/profile" } },
+        { "name": "Workspace Settings", "request": { "method": "GET", "url": "{{baseUrl}}/settings/workspace" } },
+        { "name": "Notification Preferences", "request": { "method": "GET", "url": "{{baseUrl}}/settings/notifications" } }
+      ]
+    }
+  ]
+}
