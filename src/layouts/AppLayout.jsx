@@ -32,7 +32,11 @@ export function AppLayout() {
         </div>
 
         {/* Main Scrollable Content */}
-        <main id="main-content" tabIndex={-1} className="flex-1 px-4 py-5 sm:px-6 lg:px-8 focus:outline-none">
+        <main
+          id="main-content"
+          tabIndex={-1}
+          className="flex-1 px-4 py-5 sm:px-6 lg:px-8 focus:outline-none"
+        >
           <div className="mx-auto max-w-[1440px] space-y-5">
             <Breadcrumbs />
             <Outlet />
