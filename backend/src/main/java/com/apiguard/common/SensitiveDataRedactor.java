@@ -90,13 +90,21 @@ public final class SensitiveDataRedactor {
         return result;
     }
 
+    private static final String TRUNCATED_SUFFIX = "...[truncated]";
+
     public static String truncate(String text, int maxLength) {
         if (text == null) {
             return null;
         }
+        if (maxLength <= 0) {
+            return "";
+        }
         if (text.length() <= maxLength) {
             return text;
         }
-        return text.substring(0, maxLength) + "...[truncated]";
+        if (maxLength <= TRUNCATED_SUFFIX.length()) {
+            return text.substring(0, maxLength);
+        }
+        return text.substring(0, maxLength - TRUNCATED_SUFFIX.length()) + TRUNCATED_SUFFIX;
     }
 }

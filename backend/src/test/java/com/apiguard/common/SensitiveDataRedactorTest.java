@@ -28,6 +28,16 @@ class SensitiveDataRedactorTest {
         String longText = "a".repeat(200);
         String truncated = SensitiveDataRedactor.truncate(longText, 50);
         assertTrue(truncated.endsWith("...[truncated]"));
-        assertTrue(truncated.length() < longText.length());
+        assertEquals(50, truncated.length());
+    }
+
+    @Test
+    void truncateHandlesBoundaryLengthsAndNull() {
+        assertEquals(null, SensitiveDataRedactor.truncate(null, 50));
+        assertEquals("", SensitiveDataRedactor.truncate("hello", 0));
+        assertEquals("hello", SensitiveDataRedactor.truncate("hello", 5));
+        assertEquals("hello", SensitiveDataRedactor.truncate("hello", 10));
+        assertEquals("abcdefghij", SensitiveDataRedactor.truncate("abcdefghijklmnop", 10));
+        assertEquals(500, SensitiveDataRedactor.truncate("x".repeat(600), 500).length());
     }
 }
