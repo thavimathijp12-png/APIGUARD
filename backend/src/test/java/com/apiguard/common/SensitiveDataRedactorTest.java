@@ -24,6 +24,23 @@ class SensitiveDataRedactorTest {
     }
 
     @Test
+    void redactsUnderscoreAndHyphenSensitiveVariantsWithoutHidingRegularKeys() {
+        Map<String, String> values = new LinkedHashMap<>();
+        values.put("API_KEY", "secret-1");
+        values.put("X_API_KEY", "secret-2");
+        values.put("client_secret", "secret-3");
+        values.put("REGION", "ap-southeast-1");
+        values.put("Accept", "application/json");
+
+        Map<String, String> redacted = SensitiveDataRedactor.redactHeaders(values);
+        assertEquals(SensitiveDataRedactor.REDACTED, redacted.get("API_KEY"));
+        assertEquals(SensitiveDataRedactor.REDACTED, redacted.get("X_API_KEY"));
+        assertEquals(SensitiveDataRedactor.REDACTED, redacted.get("client_secret"));
+        assertEquals("ap-southeast-1", redacted.get("REGION"));
+        assertEquals("application/json", redacted.get("Accept"));
+    }
+
+    @Test
     void truncatesLongStringsSafely() {
         String longText = "a".repeat(200);
         String truncated = SensitiveDataRedactor.truncate(longText, 50);

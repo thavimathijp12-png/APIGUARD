@@ -65,7 +65,7 @@ public final class SensitiveDataRedactor {
         if (name == null) {
             return false;
         }
-        String normalized = name.trim().toLowerCase(Locale.ROOT);
+        String normalized = name.trim().toLowerCase(Locale.ROOT).replace('_', '-');
         return SENSITIVE_HEADERS.contains(normalized)
                 || normalized.contains("secret")
                 || normalized.contains("password")
