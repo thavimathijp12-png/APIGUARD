@@ -198,9 +198,9 @@ public class IncidentService {
 
     @Transactional
     public IncidentDtos.IncidentResponse resolve(String workspaceId, String id, UserPrincipal user) {
+        accessService.requireMember(workspaceId, user);
         Incident inc = incidentRepository.findByIdAndWorkspaceId(id, workspaceId)
                 .orElseThrow(() -> new ResourceNotFoundException("Incident", id));
-        accessService.requireMember(workspaceId, user);
         String oldStatus = inc.getStatus();
         inc.setStatus(IncidentStatus.Resolved.name());
         inc.setResolvedAt(Instant.now());
@@ -217,9 +217,9 @@ public class IncidentService {
 
     @Transactional
     public IncidentDtos.IncidentResponse reopen(String workspaceId, String id, UserPrincipal user) {
+        accessService.requireMember(workspaceId, user);
         Incident inc = incidentRepository.findByIdAndWorkspaceId(id, workspaceId)
                 .orElseThrow(() -> new ResourceNotFoundException("Incident", id));
-        accessService.requireMember(workspaceId, user);
         String oldStatus = inc.getStatus();
         inc.setStatus(IncidentStatus.Open.name());
         inc.setResolvedAt(null);
