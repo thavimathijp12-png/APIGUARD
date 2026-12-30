@@ -4,10 +4,12 @@ import com.apiguard.audit.AuditService;
 import com.apiguard.common.BadRequestException;
 import com.apiguard.common.PagedResponse;
 import com.apiguard.common.ResourceNotFoundException;
+import com.apiguard.endpoint.ApiEndpointRepository;
 import com.apiguard.notification.NotificationService;
 import com.apiguard.security.RoleName;
 import com.apiguard.security.UserPrincipal;
 import com.apiguard.workspace.WorkspaceAccessService;
+import com.apiguard.workspace.WorkspaceMemberRepository;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.stereotype.Service;
@@ -23,6 +25,8 @@ public class IncidentService {
     private final IncidentRepository incidentRepository;
     private final IncidentCommentRepository commentRepository;
     private final IncidentTimelineRepository timelineRepository;
+    private final ApiEndpointRepository endpointRepository;
+    private final WorkspaceMemberRepository memberRepository;
     private final WorkspaceAccessService accessService;
     private final NotificationService notificationService;
     private final AuditService auditService;
@@ -30,12 +34,16 @@ public class IncidentService {
     public IncidentService(IncidentRepository incidentRepository,
                            IncidentCommentRepository commentRepository,
                            IncidentTimelineRepository timelineRepository,
+                           ApiEndpointRepository endpointRepository,
+                           WorkspaceMemberRepository memberRepository,
                            WorkspaceAccessService accessService,
                            NotificationService notificationService,
                            AuditService auditService) {
         this.incidentRepository = incidentRepository;
         this.commentRepository = commentRepository;
         this.timelineRepository = timelineRepository;
+        this.endpointRepository = endpointRepository;
+        this.memberRepository = memberRepository;
         this.accessService = accessService;
         this.notificationService = notificationService;
         this.auditService = auditService;
@@ -47,16 +55,20 @@ public class IncidentService {
                                                 UserPrincipal user) {
         accessService.requireMember(workspaceId, user);
         IncidentSeverity severity = parseSeverity(req.severity());
+        String apiEndpointId = blankToNull(req.apiEndpointId());
+        String assignedTo = blankToNull(req.assignedTo());
+        validateEndpointOwnership(workspaceId, apiEndpointId);
+        validateAssigneeMembership(workspaceId, assignedTo);
 
         Incident inc = new Incident();
         inc.setWorkspaceId(workspaceId);
-        inc.setApiEndpointId(blankToNull(req.apiEndpointId()));
+        inc.setApiEndpointId(apiEndpointId);
         inc.setTitle(req.title().trim());
         inc.setDescription(req.description());
         inc.setSeverity(severity.name());
         inc.setStatus(IncidentStatus.Open.name());
         inc.setSource("MANUAL");
-        inc.setAssignedTo(blankToNull(req.assignedTo()));
+        inc.setAssignedTo(assignedTo);
         inc.setReportedBy(user.getId());
         Incident saved = incidentRepository.save(inc);
 
@@ -184,6 +196,7 @@ public class IncidentService {
         if (req.assignedTo() != null) {
             String oldAssignee = inc.getAssignedTo();
             String newAssignee = blankToNull(req.assignedTo());
+            validateAssigneeMembership(workspaceId, newAssignee);
             inc.setAssignedTo(newAssignee);
             recordTimeline(id, user.getId(), "ASSIGNED",
                     newAssignee == null ? "Incident unassigned" : "Incident assigned to team member",
@@ -272,6 +285,19 @@ public class IncidentService {
             return IncidentStatus.fromString(raw);
         } catch (IllegalArgumentException e) {
             throw new BadRequestException("INVALID_STATUS", e.getMessage());
+        }
+    }
+
+    private void validateEndpointOwnership(String workspaceId, String apiEndpointId) {
+        if (apiEndpointId != null) {
+            endpointRepository.findByIdAndWorkspaceId(apiEndpointId, workspaceId)
+                    .orElseThrow(() -> new ResourceNotFoundException("ApiEndpoint", apiEndpointId));
+        }
+    }
+
+    private void validateAssigneeMembership(String workspaceId, String assigneeId) {
+        if (assigneeId != null && !memberRepository.existsByWorkspaceIdAndUserId(workspaceId, assigneeId)) {
+            throw new BadRequestException("INVALID_ASSIGNEE", "Assignee must be a member of this workspace");
         }
     }
 
