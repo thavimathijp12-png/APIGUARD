@@ -64,24 +64,44 @@ class RateLimitFilterTest {
     }
 
     @Test
-    void explorerBucketIsIsolatedPerForwardedClientIp() throws Exception {
+    void explorerBucketIsIsolatedPerRemoteAddr() throws Exception {
         MockHttpServletRequest req1 = new MockHttpServletRequest("POST", "/api/v1/explorer/execute");
-        req1.addHeader("X-Forwarded-For", "203.0.113.1, 10.0.0.1");
+        req1.setRemoteAddr("203.0.113.1");
         MockHttpServletResponse res1 = new MockHttpServletResponse();
         filter.doFilter(req1, res1, new MockFilterChain());
         assertEquals(200, res1.getStatus());
 
         MockHttpServletRequest req1Blocked = new MockHttpServletRequest("POST", "/api/v1/explorer/execute");
-        req1Blocked.addHeader("X-Forwarded-For", "203.0.113.1");
+        req1Blocked.setRemoteAddr("203.0.113.1");
         MockHttpServletResponse res1Blocked = new MockHttpServletResponse();
         filter.doFilter(req1Blocked, res1Blocked, new MockFilterChain());
         assertEquals(429, res1Blocked.getStatus());
 
         MockHttpServletRequest req2 = new MockHttpServletRequest("POST", "/api/v1/explorer/execute");
-        req2.addHeader("X-Forwarded-For", "203.0.113.2");
+        req2.setRemoteAddr("203.0.113.2");
         MockHttpServletResponse res2 = new MockHttpServletResponse();
         filter.doFilter(req2, res2, new MockFilterChain());
         assertEquals(200, res2.getStatus());
+    }
+
+    @Test
+    void spoofedXForwardedForHeaderCannotBypassRateLimit() throws Exception {
+        MockHttpServletRequest first = new MockHttpServletRequest("POST", "/api/v1/explorer/execute");
+        first.setRemoteAddr("198.51.100.50");
+        first.addHeader("X-Forwarded-For", "203.0.113.10");
+        MockHttpServletResponse firstRes = new MockHttpServletResponse();
+        filter.doFilter(first, firstRes, new MockFilterChain());
+        assertEquals(200, firstRes.getStatus());
+
+        MockHttpServletRequest spoofed = new MockHttpServletRequest("POST", "/api/v1/explorer/execute");
+        spoofed.setRemoteAddr("198.51.100.50");
+        spoofed.addHeader("X-Forwarded-For", "203.0.113.99");
+        MockHttpServletResponse spoofedRes = new MockHttpServletResponse();
+        MockFilterChain spoofedChain = new MockFilterChain();
+        filter.doFilter(spoofed, spoofedRes, spoofedChain);
+
+        assertEquals(429, spoofedRes.getStatus());
+        assertNull(spoofedChain.getRequest());
     }
 
     @Test
