@@ -1,6 +1,7 @@
 package com.apiguard.incident;
 
 import com.apiguard.audit.AuditService;
+import com.apiguard.common.ForbiddenException;
 import com.apiguard.notification.NotificationService;
 import com.apiguard.security.UserPrincipal;
 import com.apiguard.workspace.WorkspaceAccessService;
@@ -15,9 +16,12 @@ import java.util.Optional;
 import static org.junit.jupiter.api.Assertions.assertEquals;
 import static org.junit.jupiter.api.Assertions.assertNotNull;
 import static org.junit.jupiter.api.Assertions.assertNull;
+import static org.junit.jupiter.api.Assertions.assertThrows;
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 @ExtendWith(MockitoExtension.class)
@@ -66,5 +70,25 @@ class IncidentServiceTest {
         IncidentDtos.IncidentResponse reopened = incidentService.reopen("ws-1", "inc-1", user);
         assertEquals("Open", reopened.status());
         assertNull(reopened.resolvedAt());
+    }
+
+    @Test
+    void resolveChecksMembershipBeforeFetchingIncident() {
+        UserPrincipal outsider = new UserPrincipal("u-2", "Bob", "b@example.com", "h", "DEVELOPER", true);
+        doThrow(new ForbiddenException("Access denied to this workspace"))
+                .when(accessService).requireMember("ws-other", outsider);
+
+        assertThrows(ForbiddenException.class, () -> incidentService.resolve("ws-other", "inc-1", outsider));
+        verifyNoInteractions(incidentRepository);
+    }
+
+    @Test
+    void reopenChecksMembershipBeforeFetchingIncident() {
+        UserPrincipal outsider = new UserPrincipal("u-2", "Bob", "b@example.com", "h", "DEVELOPER", true);
+        doThrow(new ForbiddenException("Access denied to this workspace"))
+                .when(accessService).requireMember("ws-other", outsider);
+
+        assertThrows(ForbiddenException.class, () -> incidentService.reopen("ws-other", "inc-1", outsider));
+        verifyNoInteractions(incidentRepository);
     }
 }
